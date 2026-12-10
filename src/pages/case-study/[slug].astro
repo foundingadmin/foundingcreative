@@ -172,7 +172,7 @@ const jsonLd = [
           ) : (
             <figure class:list={['case-cover__card', data.hero && 'case-cover__card--clear']} data-reveal="color">
               <Img class="case-cover__image" src={hero.src} alt={hero.alt} {...caseCover} loading="eager" fetchpriority="high" />
-              {data.logo && !data.hero && <Img class="case-cover__logo" src={data.logo} alt={data.logoAlt ?? ''} height={96} />}
+              {data.logo && !data.hero && <Img class:list={['case-cover__logo', data.logo.width / data.logo.height > 7 && 'case-cover__logo--wide']} src={data.logo} alt={data.logoAlt ?? ''} height={96} />}
             </figure>
           )
         }
@@ -425,6 +425,11 @@ const jsonLd = [
     max-width: min(22rem, 50%);
     height: auto;
     max-height: 9rem;
+  }
+
+  /* Two logos in one lockup: wider, so each logo is as tall as a single one */
+  .case-cover__logo--wide {
+    max-width: min(36rem, 80%);
   }
 
   @supports (animation-timeline: view()) {

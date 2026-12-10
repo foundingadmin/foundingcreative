@@ -82,7 +82,6 @@ showcase:
       - { src: "./trinkler.webp", alt: "Trinkler Law website on a laptop and a phone: the services section with residential and commercial cards, and the mobile hero reading Trusted Legal Representation for Real Estate Transactions" }
   - type: numbers
     heading: "By the numbers"
-    credit: "From the SOW (signed Nov 3, 2026) and the launch dates (Nov 18 and 20)."
   - type: mockup
     tone: white
     heading: "Edited in house"
