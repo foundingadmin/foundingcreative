@@ -541,10 +541,23 @@ const values = [
     }
   }
 
-  /* About and testimonials: one band that runs down into dark gray, so the
-     page's lifting edge reads clearly against the CTA and footer beneath it */
-  .about-band {
-    background: linear-gradient(var(--color-night), var(--color-ink));
+  /* About and testimonials: one band that lifts from black to a lighter grey
+     at "Proof is better than a pitch", settles to dark grey behind the bento,
+     and returns to black, so the page fades straight into the footer. Each
+     gradient runs the full window width (border-image outset) behind its
+     centered container. */
+  .about {
+    border-image: linear-gradient(var(--color-night), var(--color-neutral-darker)) fill 0 / / 0 100vw;
+  }
+
+  .proof {
+    border-image: linear-gradient(
+        var(--color-neutral-darker),
+        var(--color-ink) 25%,
+        var(--color-ink) 80%,
+        var(--color-night)
+      )
+      fill 0 / / 0 100vw;
   }
 
   .section__intro--wide {

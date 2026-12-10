@@ -11,23 +11,19 @@ import { getCaseStudies, getPosts, caseStudyUrl, postUrl } from '../lib/content'
 const latestWork = (await getCaseStudies()).slice(0, 5).map((s) => ({ label: s.data.title, href: caseStudyUrl(s) }));
 const latestPosts = (await getPosts()).slice(0, 3).map((p) => ({ label: p.data.title, href: postUrl(p) }));
 
-// Column headings put one phrase in mint, as on the live footer.
+// Column headings in the live footer's pearl gradient.
 const columns = [
-  { id: 'company', before: '', accent: 'Company', after: '', links: companyLinks },
-  { id: 'services', before: '', accent: 'What', after: ' we do', links: footerServices },
+  { id: 'company', heading: 'Company', links: companyLinks },
+  { id: 'services', heading: 'What we do', links: footerServices },
   {
     id: 'work',
-    before: 'Our ',
-    accent: 'latest',
-    after: ' work',
+    heading: 'Our latest work',
     links: latestWork,
     viewAll: { href: '/case-studies/', label: 'case studies' },
   },
   {
     id: 'posts',
-    before: '',
-    accent: 'Field Notes',
-    after: ' blog',
+    heading: 'Field Notes blog',
     links: latestPosts,
     viewAll: { href: '/blog/', label: 'blog posts' },
   },
@@ -59,9 +55,7 @@ const year = new Date().getFullYear();
         columns.map((column) => (
           <section class="footer-column" aria-labelledby={`footer-${column.id}`}>
             <h2 class="footer-column__heading" id={`footer-${column.id}`}>
-              {column.before}
-              <span class="footer-column__accent">{column.accent}</span>
-              {column.after}
+              {column.heading}
             </h2>
             <ul class="footer-column__list">
               {column.links.map((link) => (
@@ -111,7 +105,7 @@ const year = new Date().getFullYear();
             ))
           }
           <li>
-            <button type="button" class="footer-bottom__consent" data-consent-open>Cookie settings</button>
+            <button type="button" class="footer-bottom__consent" data-consent-open>Manage consent</button>
           </li>
         </ul>
       </nav>
@@ -123,8 +117,8 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  /* Its background (the wave) is on BaseLayout's .page-end, so it also runs
-   * under anything a page puts above the footer there */
+  /* Its background (black fading into the grey wave) is on BaseLayout's
+   * .page-end, in global.css */
   .site-footer {
     padding-block: var(--space-2xl) var(--space-lg);
   }
@@ -152,7 +146,8 @@ const year = new Date().getFullYear();
     font-weight: var(--font-weight-regular);
     line-height: 1;
     letter-spacing: var(--tracking-display);
-    background: linear-gradient(90deg, var(--color-cyan), var(--color-holo-mint), var(--color-lavender-light));
+    /* The live footer's pearl sweep, softer than the neon linear one */
+    background: var(--holo-radial);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -166,11 +161,41 @@ const year = new Date().getFullYear();
     margin-top: var(--space-md);
   }
 
-  .footer-contact__card {
-    padding: var(--space-lg);
+  /* Glass cards, lifting a shade on hover as on the live footer */
+  .footer-contact__card,
+  .footer-linkedin {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
-    background-color: var(--color-surface);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+  }
+
+  .footer-contact__card {
+    padding: var(--space-lg);
+    background-color: var(--color-glass-ink);
+  }
+
+  .footer-contact__card:is(:hover, :focus-within) {
+    background-color: var(--color-glass-ink-hover);
+  }
+
+  .footer-linkedin {
+    border-color: var(--color-glass-edge);
+    background-color: var(--color-glass-night);
+  }
+
+  .footer-linkedin:is(:hover, :focus-within) {
+    border-color: var(--color-white);
+    background-color: var(--color-glass-ink-hover);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .footer-contact__card,
+    .footer-linkedin {
+      transition:
+        background-color 300ms var(--ease-out),
+        border-color 300ms var(--ease-out);
+    }
   }
 
   .footer-contact__prompt {
@@ -190,14 +215,15 @@ const year = new Date().getFullYear();
   }
 
   .footer-column__heading {
+    width: fit-content;
     margin-bottom: var(--space-md);
     font-family: var(--font-body);
     font-size: var(--font-size-lg);
     font-weight: var(--font-weight-semibold);
-  }
-
-  .footer-column__accent {
-    color: var(--color-mint);
+    background: var(--holo-radial);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   .footer-column__list {
@@ -236,8 +262,6 @@ const year = new Date().getFullYear();
     gap: var(--space-xs) var(--space-lg);
     align-items: end;
     padding: var(--space-lg);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
   }
 
   .footer-linkedin__icon {

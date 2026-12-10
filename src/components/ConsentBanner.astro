@@ -1,19 +1,57 @@
 ---
-// Cookie consent, shown until the visitor chooses. Accepting loads GA4
-// (analytics cookies only; no advertising cookies are set). The footer's
-// "Cookie settings" button reopens it. Logic is in src/scripts/analytics.ts.
+// Cookie consent, shown until the visitor chooses. Three categories:
+// necessary (always on), analytics (GA4) and marketing (LinkedIn Insight
+// Tag). Nothing in a category loads until it is accepted. The footer's
+// "Manage consent" button reopens it on the preferences. Logic is in
+// src/scripts/analytics.ts.
 ---
 
 <section class="consent" aria-labelledby="consent-heading" data-consent-banner hidden>
   <h2 class="consent__heading" id="consent-heading">Cookies</h2>
   <p class="consent__text">
-    We'd like to use analytics cookies to see how people use this site. Nothing loads unless you accept. See our <a
-      href="/opt-out-preferences/">cookie policy</a
-    >.
+    We'd like to use analytics and marketing cookies to see how people find and use this site. Nothing loads unless
+    you accept. See our <a href="/opt-out-preferences/">cookie policy</a>.
   </p>
+
+  <fieldset class="consent__panel" id="consent-panel" data-consent-panel hidden>
+    <legend class="visually-hidden">Cookie categories</legend>
+    <div class="consent__option">
+      <input type="checkbox" id="consent-necessary" checked disabled />
+      <label for="consent-necessary">
+        <strong>Necessary</strong>
+        <span>Remembers this choice. Always on.</span>
+      </label>
+    </div>
+    <div class="consent__option">
+      <input type="checkbox" id="consent-analytics" data-consent-category="analytics" />
+      <label for="consent-analytics">
+        <strong>Analytics</strong>
+        <span>Google Analytics: which pages people visit.</span>
+      </label>
+    </div>
+    <div class="consent__option">
+      <input type="checkbox" id="consent-marketing" data-consent-category="marketing" />
+      <label for="consent-marketing">
+        <strong>Marketing</strong>
+        <span>LinkedIn Insight Tag: measures our LinkedIn campaigns.</span>
+      </label>
+    </div>
+    <p class="consent__signal" data-consent-signal hidden>
+      Your browser sends a Global Privacy Control or Do Not Track signal, so marketing stays off.
+    </p>
+  </fieldset>
+
   <div class="consent__actions">
-    <button type="button" class="button button--primary consent__button" data-consent-accept>Accept analytics</button>
-    <button type="button" class="button consent__button consent__decline" data-consent-decline>Decline</button>
+    <button type="button" class="button button--primary consent__button" data-consent-accept>Accept all</button>
+    <button type="button" class="button consent__button consent__plain" data-consent-decline>Reject all</button>
+    <button
+      type="button"
+      class="button consent__button consent__plain"
+      aria-controls="consent-panel"
+      aria-expanded="false"
+      data-consent-manage>Manage preferences</button
+    >
+    <button type="button" class="button consent__button consent__plain" data-consent-save hidden>Save preferences</button>
   </div>
 </section>
 
@@ -27,7 +65,9 @@
     right: var(--space-sm);
     bottom: var(--space-sm);
     z-index: 60;
-    width: min(26rem, calc(100% - 2 * var(--space-sm)));
+    width: min(28rem, calc(100% - 2 * var(--space-sm)));
+    max-height: calc(100dvh - 2 * var(--space-sm));
+    overflow-y: auto;
     padding: var(--space-md);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
@@ -35,7 +75,8 @@
     box-shadow: 0 12px 32px rgb(0 4 7 / 0.5);
   }
 
-  .consent[hidden] {
+  .consent[hidden],
+  .consent [hidden] {
     display: none;
   }
 
@@ -51,6 +92,43 @@
     font-size: var(--font-size-sm);
   }
 
+  .consent__panel {
+    display: grid;
+    gap: var(--space-xs);
+    margin: 0 0 var(--space-sm);
+    padding: 0;
+    border: 0;
+  }
+
+  .consent__option {
+    display: flex;
+    gap: var(--space-xs);
+    align-items: flex-start;
+    font-size: var(--font-size-sm);
+  }
+
+  .consent__option input {
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.2rem;
+    accent-color: var(--color-mint);
+  }
+
+  .consent__option label {
+    display: grid;
+  }
+
+  .consent__option span,
+  .consent__signal {
+    color: var(--color-text-muted);
+  }
+
+  .consent__signal {
+    margin: 0;
+    font-size: var(--font-size-xs);
+  }
+
   .consent__actions {
     display: flex;
     flex-wrap: wrap;
@@ -63,10 +141,10 @@
     cursor: pointer;
   }
 
-  /* The outline button's gradient text doesn't paint on a <button>, so
-   * Decline is plain white on the glass fill */
-  .consent__decline,
-  .consent__decline:hover {
+  /* The outline button's gradient text doesn't paint on a <button>, so the
+   * secondary choices are plain white on the glass fill */
+  .consent__plain,
+  .consent__plain:hover {
     background: var(--color-glass);
     color: var(--color-white);
   }

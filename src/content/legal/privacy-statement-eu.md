@@ -4,10 +4,10 @@ seoTitle: "Privacy Statement (EU) - Founding Creative"
 description: "How Founding Creative collects, uses, and protects personal data from visitors in the European Economic Area and Switzerland."
 ogDescription: "How Founding Creative collects, uses, and protects personal data from visitors in the European Economic Area and Switzerland."
 ogTitle: "Privacy Statement (EU)"
-updated: 2026-07-06
+updated: 2026-12-10
 ---
 
-_This privacy statement was last updated on July 6, 2026 and applies to citizens and legal permanent residents of the European Economic Area and Switzerland._  
+_This privacy statement was last updated on December 10, 2026 and applies to citizens and legal permanent residents of the European Economic Area and Switzerland._  
   
 
 In this privacy statement, we explain what we do with the data we obtain about you via [https://foundingcreative.com](/). We recommend you carefully read this statement. In our processing we comply with the requirements of privacy legislation. That means, among other things, that:
@@ -22,109 +22,140 @@ If you have any questions, or want to know exactly what data we keep of you, ple
 
 ## 1\. Purpose, data and retention period
 
-We may collect or receive personal information for a number of purposes connected with our business operations which may include the following: (click to expand)
+We collect or receive personal information for the following purposes connected with our business operations:
 
-### 1.1 To sell or share data with a third party
-
-### For this purpose we use the following data:
-
--   A first and last name
--   An email address
--   Geolocation data
-
-### The basis on which we may process these data is:
-
-[It is necessary for the execution of a contract or preliminary procedures related to a contract to which the data subject is a party.](https://cookiedatabase.org/legal-bases/#agreement)
-
-### Retention period
-
-We retain this data until the service is terminated.
-
-### 1.2 Contact – Through phone, mail, email and/or webforms
+### 1.1 Contact – Through phone, mail, email and/or webforms
 
 ### For this purpose we use the following data:
 
 -   A first and last name
 -   An email address
--   Geolocation data
+-   Your company name and website, if you give them
+-   Your message, and the project details you choose to share (such as a package or timeline)
+-   A phone number, if you call us or give it to us
 
 ### The basis on which we may process these data is:
 
-[It is necessary for the execution of a contract or preliminary procedures related to a contract to which the data subject is a party.](https://cookiedatabase.org/legal-bases/#agreement)
+[It is necessary for the execution of a contract or preliminary procedures related to a contract to which the data subject is a party.](https://cookiedatabase.org/legal-bases/#agreement) Where your message is not about working with us, we rely on [our legitimate interest in answering the messages we receive.](https://cookiedatabase.org/legal-bases/#legitimate-interest)
 
 ### Retention period
 
-We retain this data until the service is terminated.
+We retain this data for as long as we need it to answer you and, if we work together, for the length of the engagement and our business records. You can ask us to delete it at any time.
 
-### 1.3 To support services or products that a customer wants to buy or has purchased
+### 1.2 Sending our news and insights by email
+
+Only if you tick “Send me occasional emails” on the contact form. The box is unticked by default.
 
 ### For this purpose we use the following data:
 
 -   A first and last name
 -   An email address
--   Geolocation data
 
 ### The basis on which we may process these data is:
 
-[It is necessary for the execution of a contract or preliminary procedures related to a contract to which the data subject is a party.](https://cookiedatabase.org/legal-bases/#agreement)
+[Upon the provision of consent.](https://cookiedatabase.org/legal-bases/#consent) You can withdraw your consent at any time by unsubscribing or emailing us.
 
 ### Retention period
 
-We retain this data until the service is terminated.
+We retain this data until you unsubscribe or ask us to delete it.
 
-### 1.4 To be able to comply with legal obligations
+### 1.3 Compiling and analyzing statistics for website improvement
+
+Only if you accept the Analytics cookie category (Google Analytics 4).
 
 ### For this purpose we use the following data:
 
--   A first and last name
--   An email address
--   Geolocation data
+-   An online identifier stored in a cookie
+-   The pages you visit, the links and buttons you click, and whether a contact form was sent
+-   Approximate location (country and city, derived from your IP address), device, browser and the site that referred you
 
 ### The basis on which we may process these data is:
 
+[Upon the provision of consent.](https://cookiedatabase.org/legal-bases/#consent) You can withdraw your consent at any time with the “Manage consent” button at the bottom of every page.
+
 ### Retention period
 
-We retain this data until the service is terminated.
+Google Analytics keeps this data for the retention period set in our Google Analytics account, at most 14 months.
 
-### 1.5 Compiling and analyzing statistics for website improvement.
+### 1.4 Measuring our LinkedIn campaigns
+
+Only if you accept the Marketing cookie category, and never while your browser sends a Global Privacy Control or Do Not Track signal.
 
 ### For this purpose we use the following data:
 
--   A first and last name
--   An email address
--   Geolocation data
+-   Online identifiers stored in cookies
+-   The pages you visit on our website, the site that referred you, your IP address and browser
 
 ### The basis on which we may process these data is:
 
-[It is necessary for the execution of a contract or preliminary procedures related to a contract to which the data subject is a party.](https://cookiedatabase.org/legal-bases/#agreement)
+[Upon the provision of consent.](https://cookiedatabase.org/legal-bases/#consent) You can withdraw your consent at any time with the “Manage consent” button at the bottom of every page.
 
 ### Retention period
 
-We retain this data until the service is terminated.
+LinkedIn keeps this data under its own retention rules; it states that Insight Tag data is kept for up to 180 days.
 
-### 1.6 To be able to offer personalized products and services
+### 1.5 Hosting the website and keeping it secure
 
 ### For this purpose we use the following data:
 
--   A first and last name
--   An email address
--   Geolocation data
+-   Your IP address, browser type and the pages you request, in server logs
 
 ### The basis on which we may process these data is:
 
+[It is necessary for the purpose of the legitimate interest of the controller or a third party:](https://cookiedatabase.org/legal-bases/#legitimate-interest) delivering the website to you and keeping it secure.
+
 ### Retention period
 
-We retain this data until the service is terminated.
+Server logs are kept only briefly by our host, Vercel, for delivery, debugging and security.
+
+### 1.6 To be able to comply with legal obligations
+
+### For this purpose we use the following data:
+
+-   Any of the data above that the law requires us to keep, such as business correspondence and invoices
+
+### The basis on which we may process these data is:
+
+[It is necessary to comply with a legal obligation.](https://cookiedatabase.org/legal-bases/#legal-obligation)
+
+### Retention period
+
+We retain this data for as long as the law requires.
 
 ## 2\. Sharing with other parties
 
-We only share or disclose this data to processors for the following purposes:
+We do not sell personal data. We only share or disclose this data to the processors below, for the purposes listed.
 
 ### Processors
 
-**Name:** New processor  
-**Country:**   
-**Purpose:**   
+**Name:** Vercel Inc.  
+**Country:** United States  
+**Purpose:** Hosting the website and delivering its pages (server logs)  
+[Privacy statement](https://vercel.com/legal/privacy-policy)
+
+**Name:** Formspree Inc.  
+**Country:** United States  
+**Purpose:** Receiving and delivering contact form messages to us  
+[Privacy statement](https://formspree.io/legal/privacy-policy/)
+
+**Name:** Google LLC (Google Analytics)  
+**Country:** United States  
+**Purpose:** Website statistics, only with your consent  
+[Privacy statement](https://policies.google.com/privacy)
+
+**Name:** LinkedIn Corporation (LinkedIn Insight Tag)  
+**Country:** United States  
+**Purpose:** Measuring our LinkedIn campaigns, only with your consent  
+[Privacy statement](https://www.linkedin.com/legal/privacy-policy)
+
+**Name:** Adobe Inc. (Adobe Fonts)  
+**Country:** United States  
+**Purpose:** Delivering our heading font (IP address and page views for font licensing, no cookies)  
+[Privacy statement](https://www.adobe.com/privacy/policies/adobe-fonts.html)
+
+### Transfers outside the European Economic Area
+
+We are based in the United States, and all of the processors above are located there, so your personal data is transferred outside the European Economic Area. These transfers rely on the EU-US Data Privacy Framework, for providers certified under it, or on the European Commission’s standard contractual clauses.
 
 ## 3\. Cookies
 
@@ -178,4 +209,4 @@ Phone number: [301-275-2510](tel:+13012752510)
 
 ## 11\. Data Requests
 
-For the most frequently submitted requests, we also offer you the possibility to use our data request form
+To request access to, correction or deletion of your data, or a copy of it, email [admin@foundingcreative.com](mailto:admin@foundingcreative.com) with your name and the email address you used with us. We respond within one month.

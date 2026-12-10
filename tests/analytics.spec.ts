@@ -20,17 +20,22 @@ test('consent banner: shown until a choice, remembered, reopened from the footer
   const scan = await new AxeBuilder({ page }).include('[data-consent-banner]').withTags(['wcag2a', 'wcag2aa']).analyze();
   expect(scan.violations.map((v) => v.id)).toEqual([]);
 
-  await banner.getByRole('button', { name: 'Decline' }).click();
+  await banner.getByRole('button', { name: 'Reject all' }).click();
   await expect(banner).toBeHidden();
   await page.reload();
   await expect(banner).toBeHidden();
 
-  await page.getByRole('contentinfo').getByRole('button', { name: 'Cookie settings' }).click();
+  await page.getByRole('contentinfo').getByRole('button', { name: 'Manage consent' }).click();
   await expect(banner).toBeVisible();
-  await expect(banner.getByRole('button', { name: 'Accept analytics' })).toBeFocused();
+  // Reopens on the preferences, showing the saved choice
+  const analytics = banner.getByRole('checkbox', { name: /Analytics/ });
+  await expect(analytics).toBeFocused();
+  await expect(analytics).not.toBeChecked();
+  await expect(banner.getByRole('checkbox', { name: /Marketing/ })).not.toBeChecked();
+  await expect(banner.getByRole('checkbox', { name: /Necessary/ })).toBeDisabled();
 
   // Not production and not foundingcreative.com: accepting still loads nothing.
-  await banner.getByRole('button', { name: 'Accept analytics' }).click();
+  await banner.getByRole('button', { name: 'Accept all' }).click();
   await page.reload();
   expect(gtm).toEqual([]);
 });
@@ -74,7 +79,7 @@ test.describe('GA4 events on the production host', () => {
     );
     expect(consentDefault).toEqual(['consent', 'default', expect.objectContaining({ analytics_storage: 'denied' })]);
 
-    await page.getByRole('button', { name: 'Accept analytics' }).click();
+    await page.getByRole('button', { name: 'Accept all' }).click();
     await expect.poll(() => gtm.length).toBe(1);
     expect(gtm[0]).toContain('id=G-TEST123');
 
@@ -108,7 +113,7 @@ test.describe('GA4 events on the production host', () => {
       }),
     );
     await page.goto(`${origin}/contact-us/`);
-    await page.getByRole('button', { name: 'Accept analytics' }).click();
+    await page.getByRole('button', { name: 'Accept all' }).click();
 
     const form = page.getByRole('main');
     await form.getByLabel('Name', { exact: true }).fill('Test Person');
