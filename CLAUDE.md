@@ -18,7 +18,7 @@ Motion rules (Sprint 3): subtle and consistent. CSS and the View Transitions API
 - Astro (static output), deployed on Vercel (team: founding-creative-projects). Every branch gets a preview URL.
 - Content in Markdown/YAML content collections, defined in `src/content.config.ts` and stored in `src/content/`.
 - Contact form posts to Formspree (live form ID and a separate test form ID, both in env vars).
-- Cookie consent gates all tracking scripts until the visitor opts in, with Google Consent Mode v2 defaulting to denied.
+- Cookie consent gates all tracking scripts by category (analytics, marketing) until the visitor opts in, with Google Consent Mode v2 defaulting to denied.
 - Tests: Playwright (`tests/`), run in GitHub Actions locally and against the Vercel preview URL.
 - Repo: github.com/foundingadmin/foundingcreative (main = production).
 - Do not add a framework, CMS or UI library without asking. Prefer plain Astro components and CSS. Add any dependency only when it does substantial work, and say why.
@@ -55,7 +55,9 @@ At cutover, nothing needs to change in the code: once foundingcreative.com point
 ## Analytics and consent
 
 - GA4 loads only when all of these hold: a production build (`VERCEL_ENV=production`) with `GA_MEASUREMENT_ID` set (Vercel env var, `G-XXXXXXXXXX`), the page is on `foundingcreative.com`, and the visitor accepted the cookie banner. Previews, `vercel.app` and local builds never send anything.
-- `src/components/Analytics.astro` sets Google Consent Mode v2 to denied first thing in `<head>`. `src/components/ConsentBanner.astro` asks once; the choice is saved in `localStorage` (`fc-consent`) and the footer's "Cookie settings" button reopens it. gtag.js isn't downloaded until the visitor accepts. No advertising cookies are used.
+- The LinkedIn Insight Tag follows the same rules with `LINKEDIN_PARTNER_ID`, but waits for the Marketing category, and never loads while the browser sends Global Privacy Control or Do Not Track.
+- `src/components/Analytics.astro` sets Google Consent Mode v2 to denied (analytics and all ad signals) first thing in `<head>`. `src/components/ConsentBanner.astro` asks once, with three categories: Necessary (always on), Analytics (GA4) and Marketing (LinkedIn). The choice is saved in `localStorage` (`fc-consent`, JSON `{ analytics, marketing }`) and the footer's "Manage consent" button reopens it. No tag is downloaded until its category is accepted. `tests/consent.spec.ts` fails if any tracker request or tracking cookie happens before consent.
+- Adding a tag or cookie means updating the Cookie Policy tables (`src/content/legal/opt-out-preferences.md` and the EU/UK cookie policies) and the privacy statements' sharing lists.
 - Events, all in `src/scripts/analytics.ts`:
   - `generate_lead`: the contact form's Formspree response came back OK (the form dispatches `contact:success`; never on click).
   - `book_meeting`: a click on any link to the scheduler (`/coffee/` or a Google Calendar appointments URL). Book a Meeting links go straight to the calendar URL in `src/data/navigation.ts`, the same one `/coffee/` redirects to in `vercel.json`; keep them in sync.

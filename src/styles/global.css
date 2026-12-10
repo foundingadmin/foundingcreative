@@ -111,6 +111,15 @@
     var(--color-lavender-light)
   );
 
+  /* The live footer's base: a slow sweep of near-black greys */
+  --footer-conic: conic-gradient(from 90deg, #222026, #232126 90deg, #1a2226 180deg, #151c19 270deg, #242625);
+
+  /* Glass cards on the footer (live site's LinkedIn card and form card) */
+  --color-glass-night: rgb(0 4 7 / 0.3);
+  --color-glass-ink: rgb(28 28 30 / 0.5);
+  --color-glass-ink-hover: rgb(28 28 30 / 0.34);
+  --color-glass-edge: rgb(255 255 255 / 0.7);
+
   /* Color: case study challenge cards (live site) */
   --color-problem-bg: #fff2f5;
   --color-problem-line: #f091a6;
@@ -277,22 +286,27 @@ main:focus {
   outline: none;
 }
 
-/* The footer's faint wave under a night veil, as on the live site. It sits on
- * the whole page-end, so it runs up under the homepage's closing CTA too.
- * The footer carries it as well: after gpc.consulting, a page can pin what
- * it puts in BaseLayout's page-end slot (the homepage's closing CTA sticks)
- * and the footer slides up over it as a sheet of its own. */
-.page-end,
-.site-footer {
+/* The footer, as on the live site: page black at the top, so every page fades
+ * straight into it, warming down into a dark grey with the Founding wave
+ * (the flag) rising faintly through it. The wave is a layer of its own so it
+ * can sit at 40% like the live footer's. It covers the whole page-end, so it
+ * also runs under anything a page puts in BaseLayout's page-end slot. */
+.page-end {
+  position: relative;
+  isolation: isolate;
   background:
-    linear-gradient(rgb(0 4 7 / 0.55), var(--color-night) 85%),
-    var(--footer-wave) center top / cover no-repeat,
-    linear-gradient(160deg, var(--color-navy), var(--color-night) 60%);
+    linear-gradient(var(--color-night), transparent 80%),
+    var(--footer-conic);
 }
 
-.site-footer {
-  position: relative;
-  box-shadow: 0 -1.5rem 3rem rgb(0 0 0 / 0.5);
+.page-end::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--footer-wave) center / cover no-repeat;
+  opacity: 0.4;
+  pointer-events: none;
 }
 
 img,

@@ -78,7 +78,7 @@ test('GA4 and the contact form work under the policy after consent', async ({ pa
   );
 
   await page.goto(`${origin}/contact-us/`);
-  await page.getByRole('button', { name: 'Accept analytics' }).click();
+  await page.getByRole('button', { name: 'Accept all' }).click();
   const form = page.getByRole('main');
   await form.getByLabel('Name', { exact: true }).fill('Test Person');
   await form.getByLabel('Email', { exact: true }).fill('test@example.com');

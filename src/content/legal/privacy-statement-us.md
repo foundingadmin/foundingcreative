@@ -4,10 +4,10 @@ seoTitle: "Privacy Statement (US) - Founding Creative"
 description: "How Founding Creative collects, uses, and protects personal data from visitors in the United States."
 ogDescription: "How Founding Creative collects, uses, and protects personal data from visitors in the United States."
 ogTitle: "Privacy Statement (US)"
-updated: 2026-07-06
+updated: 2026-12-10
 ---
 
-_This privacy statement was last changed on July 6, 2026, last checked on July 6, 2026, and applies to citizens and legal permanent residents of the United States._  
+_This privacy statement was last changed on December 10, 2026, last checked on December 10, 2026, and applies to citizens and legal permanent residents of the United States._  
   
 
 In this privacy statement, we explain what we do with the data we obtain about you via [https://foundingcreative.com](/). We recommend you carefully read this statement. In our processing we comply with the requirements of privacy legislation. That means, among other things, that:
@@ -22,86 +22,110 @@ If you have any questions, or want to know exactly what data we keep of you, ple
 
 ## 1\. Purpose and categories of data
 
-We may collect or receive personal information for a number of purposes connected with our business operations which may include the following: (click to expand)
+We collect or receive personal information for the following purposes connected with our business operations:
 
-### 1.1 To sell or share data with a third party
-
-### The following categories of data are collected
-
--   A first and last name
--   An email address
--   Geolocation data
-
-### Retention period
-
-We retain this data until the service is terminated.
-
-### 1.2 Contact – Through phone, mail, email and/or webforms
+### 1.1 Contact – Through phone, mail, email and/or webforms
 
 ### The following categories of data are collected
 
 -   A first and last name
 -   An email address
--   Geolocation data
+-   Your company name and website, if you give them
+-   Your message, and the project details you choose to share (such as a package or timeline)
+-   A phone number, if you call us or give it to us
 
 ### Retention period
 
-We retain this data until the service is terminated.
+We retain this data for as long as we need it to answer you and, if we work together, for the length of the engagement and our business records. You can ask us to delete it at any time.
 
-### 1.3 To support services or products that a customer wants to buy or has purchased
+### 1.2 Sending our news and insights by email
+
+Only if you tick “Send me occasional emails” on the contact form. The box is unticked by default.
 
 ### The following categories of data are collected
 
 -   A first and last name
 -   An email address
--   Geolocation data
 
 ### Retention period
 
-We retain this data until the service is terminated.
+We retain this data until you unsubscribe or ask us to delete it.
 
-### 1.4 To be able to comply with legal obligations
+### 1.3 Compiling and analyzing statistics for website improvement
+
+Only if you accept the Analytics cookie category (Google Analytics 4).
 
 ### The following categories of data are collected
 
--   A first and last name
--   An email address
--   Geolocation data
+-   An online identifier stored in a cookie
+-   The pages you visit, the links and buttons you click, and whether a contact form was sent
+-   Approximate location (country and city, derived from your IP address), device, browser and the site that referred you
 
 ### Retention period
 
-We retain this data until the service is terminated.
+Google Analytics keeps this data for the retention period set in our Google Analytics account, at most 14 months.
 
-### 1.5 Compiling and analyzing statistics for website improvement.
+### 1.4 Measuring our LinkedIn campaigns
+
+Only if you accept the Marketing cookie category, and never while your browser sends a Global Privacy Control or Do Not Track signal.
 
 ### The following categories of data are collected
 
--   A first and last name
--   An email address
--   Geolocation data
+-   Online identifiers stored in cookies
+-   The pages you visit on our website, the site that referred you, your IP address and browser
 
 ### Retention period
 
-We retain this data until the service is terminated.
+LinkedIn keeps this data under its own retention rules; it states that Insight Tag data is kept for up to 180 days.
 
-### 1.6 To be able to offer personalized products and services
+### 1.5 Hosting the website and keeping it secure
 
 ### The following categories of data are collected
 
--   A first and last name
--   An email address
--   Geolocation data
+-   Your IP address, browser type and the pages you request, in server logs
 
 ### Retention period
 
-We retain this data until the service is terminated.
+Server logs are kept only briefly by our host, Vercel, for delivery, debugging and security.
+
+### 1.6 To be able to comply with legal obligations
+
+### The following categories of data are collected
+
+-   Any of the data above that the law requires us to keep, such as business correspondence and invoices
+
+### Retention period
+
+We retain this data for as long as the law requires.
 
 ## 2\. Sharing with other parties
 
-We only share or disclose this data to other recipients for the following purposes:
+We do not sell personal data. We only share or disclose this data to the service providers below, for the purposes listed. Using the LinkedIn Insight Tag may count as “sharing” for advertising under some US state privacy laws; it only runs with your consent, and you can opt out at any time with the “Manage consent” button at the bottom of every page or a Global Privacy Control signal.
 
-**Purpose of the data transfer:**   
-**Country or state in which this service provider is located:**   
+**Name:** Vercel Inc.  
+**Purpose of the data transfer:** Hosting the website and delivering its pages (server logs)  
+**Country or state in which this service provider is located:** United States  
+[Privacy statement](https://vercel.com/legal/privacy-policy)
+
+**Name:** Formspree Inc.  
+**Purpose of the data transfer:** Receiving and delivering contact form messages to us  
+**Country or state in which this service provider is located:** United States  
+[Privacy statement](https://formspree.io/legal/privacy-policy/)
+
+**Name:** Google LLC (Google Analytics)  
+**Purpose of the data transfer:** Website statistics, only with your consent  
+**Country or state in which this service provider is located:** United States  
+[Privacy statement](https://policies.google.com/privacy)
+
+**Name:** LinkedIn Corporation (LinkedIn Insight Tag)  
+**Purpose of the data transfer:** Measuring our LinkedIn campaigns, only with your consent  
+**Country or state in which this service provider is located:** United States  
+[Privacy statement](https://www.linkedin.com/legal/privacy-policy)
+
+**Name:** Adobe Inc. (Adobe Fonts)  
+**Purpose of the data transfer:** Delivering our heading font (IP address and page views for font licensing, no cookies)  
+**Country or state in which this service provider is located:** United States  
+[Privacy statement](https://www.adobe.com/privacy/policies/adobe-fonts.html)
 
 ## 3\. Disclosure practices
 
@@ -111,7 +135,7 @@ If our website or organization is taken over, sold, or involved in a merger or a
 
 ## 4\. How we respond to Do Not Track signals & Global Privacy Control
 
-Our website responds to and supports the Do Not Track (DNT) header request field. If you turn DNT on in your browser, those preferences are communicated to us in the HTTP request header, and we will not track your browsing behavior.
+Our website responds to and supports the Global Privacy Control (GPC) signal and the Do Not Track (DNT) header request field. If your browser sends either one, we treat it as an opt-out of the sale or sharing of your personal data: the LinkedIn Insight Tag never loads and the Marketing cookie category stays off. Google Analytics still only loads if you accept the Analytics category.
 
 ## 5\. Cookies
 
@@ -154,9 +178,8 @@ ST. PETERSBURG, FL 33702
 United States  
 Website: [https://foundingcreative.com](/)  
 Email: [admin@foundingcreative.com](mailto:admin@foundingcreative.com)  
-  
 Phone number: [301-275-2510](tel:+13012752510)
 
 ## 12\. Data Requests
 
-For the most frequently submitted requests, we also offer you the possibility to use our data request form
+To request access to, correction of, or deletion of your data, or to opt out of the sale or sharing of your data, email [admin@foundingcreative.com](mailto:admin@foundingcreative.com) with your name and the email address you used with us. We respond within 45 days.

@@ -80,6 +80,9 @@ export default defineConfig({
       // GA4 only loads on foundingcreative.com after the visitor accepts
       // analytics cookies (src/components/Analytics.astro).
       GA_MEASUREMENT_ID: envField.string({ context: 'server', access: 'public', optional: true }),
+      // LinkedIn Insight Tag partner ID (digits). Same rules as GA4, but it
+      // waits for the visitor to accept marketing cookies.
+      LINKEDIN_PARTNER_ID: envField.string({ context: 'server', access: 'public', optional: true }),
     },
   },
 });
