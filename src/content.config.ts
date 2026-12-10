@@ -76,7 +76,7 @@ const caseStudies = defineCollection({
       // The brand kit's stats, large, on the client's color.
       z.object({ type: z.literal('numbers'), ...copy, credit: z.string().optional() }),
       // The long process list, collapsed.
-      z.object({ type: z.literal('scope'), ...copy, label: z.string().default('Full scope'), steps: z.array(z.string()).min(1) }),
+      z.object({ type: z.literal('scope'), ...copy, label: z.string().default('See the full scope'), steps: z.array(z.string()).min(1) }),
       z.object({ type: z.literal('conclusion'), paragraphs: z.array(z.string()).min(1), outcomes: z.array(point).min(1), after: z.string().optional() }),
     ]);
     return z.object({

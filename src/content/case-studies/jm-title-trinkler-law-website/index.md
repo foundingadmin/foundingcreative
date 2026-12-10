@@ -15,7 +15,9 @@ created: "2026-11"
 clientUrl: "https://www.jmtitleservices.com"
 next: "82-south-website"
 cover: "./cover.jpg"
-coverAlt: "Real estate law firm website design for JM Title Services and Trinkler Law: both homepages on two laptops side by side"
+coverAlt: "Real estate law firm website design: a home buyer outside a South Florida house, viewed over her shoulder, browsing the new JM Title Services homepage on a laptop"
+logo: "./logo.svg"
+logoAlt: "JM Title Services and Michael A. Trinkler, P.A. Real Estate Law"
 # JM navy (site theme color), a deeper navy for the dark bands, and the warm
 # off-white surface both sites share.
 theme:
@@ -28,7 +30,6 @@ testimonial:
   quote: "Both websites look amazing (and mobile too!)"
   name: "Jordan P. Goldman, Esq."
   role: "Real estate attorney, JM Title Services"
-hero: { src: "./hero.webp", alt: "JM Title Services and Trinkler Law homepages on two laptops side by side, navy on the left and green on the right" }
 brandKit:
   colors:
     - { name: "JM navy", hex: "#112150", role: "JM Title primary" }
@@ -38,7 +39,7 @@ brandKit:
     - { name: "Accent green", hex: "#2e6b34", role: "Trinkler links and highlights" }
     - { name: "Trinkler green", hex: "#1b451e", role: "Trinkler primary" }
   fonts:
-    - { name: "PT Serif", weights: ["Regular", "Italic"], role: "Headings" }
+    - { name: "PT Serif", weights: ["Regular", "Italic"], role: "Headings", specimen: "./type-aa.svg", weightsArt: "./type-weights.svg" }
     - { name: "Roboto", weights: ["Regular", "Medium", "Bold"], role: "Body and eyebrows" }
   stats:
     - { value: "2", label: "sites on 1 shared system" }
@@ -56,6 +57,10 @@ showcase:
     heading: "A family of sites"
     text: "Trinkler Law now shares JM Title's header, footer, buttons and type. Each business keeps its own color, navy for title and green for law, and the two link to each other so clients can find the right one."
     images:
+      - { src: "./family.webp", alt: "JM Title Services and Trinkler Law homepages on two laptops side by side, navy on the left and green on the right" }
+  - type: mockup
+    tone: white
+    images:
       - { src: "./system.webp", alt: "Matched pairs from the two sites: the JM Title and Trinkler Law headers stacked, then their navy and green buttons, then their footers side by side" }
   - type: colors
     heading: "Navy for title, green for law"
@@ -66,7 +71,7 @@ showcase:
     heading: "Giving back, front and center"
     text: "JM Title supports cancer care through its Baptist Health Foundation partnership. A new philanthropy section tells that story on the homepage, next to a styled review feed and a live Instagram feed that updates on its own."
     images:
-      - { src: "./giving.webp", alt: "JM Title Services philanthropy section headed Every closing helps close the gap on cancer care, with copy on the Baptist Health Foundation partnership" }
+      - { src: "./giving.webp", alt: "JM Title Services philanthropy section on a laptop: Every closing helps close the gap on cancer care, with the Baptist Health Foundation partnership and Bounce Back from Cancer" }
   - type: scene
     heading: "Reviews and Instagram, live"
     image: { src: "./instagram-phone.webp", alt: "A hand holding a phone showing the JM Title Services Instagram feed section, with a Follow button and a closed sale in Delray Beach" }
@@ -86,6 +91,8 @@ showcase:
       - { src: "./footers.webp", alt: "The JM Title Services and Trinkler Law footers on two phones, each with its contact details and its own navy or green copyright bar" }
   - type: scope
     kicker: "The process"
+    heading: "Secure, rebuild, launch"
+    text: "Both sites, one SOW, live in 17 days."
     steps:
       - "Discovery call and audit of both sites"
       - "Full backups of both sites"
@@ -110,7 +117,7 @@ showcase:
     after: "[See how we built a brand and website from scratch for 82 South.](/case-study/82-south-website/)"
 ---
 
-JM Title Services and Trinkler Law share founders, an office and a client base, but their websites were stuck. Both looked fine on a desktop, fell apart on a phone, and locked the team out of basic updates. We rebuilt both sites on one system so they work everywhere and stay in the team's hands.
+Two sister firms, one shared website system that works on every phone and stays in the team's hands.
 
 ## The challenge
 

@@ -350,7 +350,9 @@ const jsonLd = [
   .case-cover {
     --curve-color: var(--color-white);
     display: flow-root;
-    padding-bottom: var(--space-xl);
+    /* The same gap as under the lead, so the lead sits evenly between the
+       cover and the quote (less the 2rem the lead band adds on top) */
+    padding-bottom: calc(clamp(4rem, 3rem + 4vw, 6.3rem) - 2rem);
     background-color: var(--color-white);
   }
 
@@ -817,8 +819,11 @@ const jsonLd = [
 
   .case-story :global(.case-header.case-header--intro > p) {
     color: var(--band-heading);
+    max-width: 48rem;
+    margin-inline: auto;
     font-family: var(--font-display);
-    font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+    /* One short sentence (docs/case-study-sop.md), so it can sit smaller */
+    font-size: clamp(1.75rem, 1.25rem + 2vw, 3rem);
     font-weight: 200;
     letter-spacing: var(--tracking-display);
     line-height: 1.05;
