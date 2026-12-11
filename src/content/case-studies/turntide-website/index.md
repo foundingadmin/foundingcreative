@@ -41,15 +41,27 @@ showcase:
     heading: "Built for engineers"
     text: "The homepage leads with products, not the investor story. Engineers land on the motors, see what each one does and reach the specs in a click, with industries and applications one scroll away."
     image: { src: "./homepage-full.webp", alt: "Turntide homepage at full length, from the axial flux motor hero through applications, industries, Current and Wave articles and the contact call to action" }
+  - type: clip
+    heading: "Built for performance"
+    text: "Frictionless discovery for faster conversion. From the homepage hero to webinars and events, every section moves a buyer one step closer to the right product."
+    video: "/media/case-studies/turntide-website/video-1.mp4"
+    poster: { src: "./walkthrough-poster.webp", alt: "The redesigned Turntide homepage at launch, with the Axial Flux Motor 430S hero: Industry-Leading Torque Density, Unmatched Efficiency" }
   - type: mockup
-    tone: dark
+    tone: white
     images:
       - { src: "./products.webp", alt: "Turntide motors page with the Redefining mobility headline and a power density chart comparing Turntide's axial flux motor with three competitors" }
-      - { src: "./specs.webp", alt: "Turntide motor cards for the AF300S, AF400S and AF430S, each with a specs tab, a contact button and datasheet downloads" }
-      - { src: "./industry.webp", alt: "Turntide Construction and Mining industry page with an aerial photo of a mine site" }
+      - { src: "./skid-steer.webp", alt: "Animated translucent blue 3D model of a Turntide-powered skid steer loader rotating to face forward" }
     points:
       - title: "Products first"
         text: "Each product family opens with the proof engineers look for, like power density against the competition."
+      - title: "Engineered for performance"
+        text: "Flexibility and speed in every component, from buttons to fully interactive Web3D models."
+  - type: mockup
+    tone: dark
+    images:
+      - { src: "./specs.webp", alt: "Turntide motor cards for the AF300S, AF400S and AF430S, each with a specs tab, a contact button and datasheet downloads" }
+      - { src: "./industry.webp", alt: "Turntide Construction and Mining industry page with an aerial photo of a mine site" }
+    points:
       - title: "Specs up front"
         text: "Every motor card carries its specs, a datasheet and a way to reach sales, with no digging."
       - title: "Find your industry"
