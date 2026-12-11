@@ -57,11 +57,15 @@ const inkOn = (hex: string) => {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.3 ? 'var(--color-black)' : 'var(--color-white)';
 };
 
-// Single visuals stop at 1500px wide (see .show__contained); rows of two to
-// four still run edge to edge.
+// Single visuals and rows of two stop at 1500px wide (see .show__contained
+// and .show__mockups[data-count='2']); rows of three and four run edge to edge.
 const bleed = { widths: [640, 960, 1280, 1920, 2400, 3000], sizes: '(min-width: 1600px) 1500px, 100vw' };
 const sizesFor = (count: number) =>
-  count === 1 ? bleed : { widths: [480, 800, 1200, 1600], sizes: `(max-width: 700px) ${count === 4 ? 50 : 100}vw, ${Math.round(100 / count)}vw` };
+  count === 1
+    ? bleed
+    : count === 2
+      ? { widths: [480, 800, 1200, 1600], sizes: '(max-width: 700px) 100vw, (min-width: 1600px) 740px, 50vw' }
+      : { widths: [480, 800, 1200, 1600], sizes: `(max-width: 700px) ${count === 4 ? 50 : 100}vw, ${Math.round(100 / count)}vw` };
 ---
 
 {
@@ -453,8 +457,8 @@ const sizesFor = (count: number) =>
   }
 
   /* Single visuals (one mockup, a scene) stop at 1500px and keep a gutter on
-     both sides, so they never meet the edge of the screen. Rows of two to
-     four images and the brand board still run edge to edge. */
+     both sides, so they never meet the edge of the screen. Rows of two do too
+     (below); rows of three or four and the brand board run edge to edge. */
   .show__contained {
     width: min(100% - 2 * clamp(1rem, 4vw, 3rem), 93.75rem);
     margin-inline: auto;
@@ -760,6 +764,21 @@ const sizesFor = (count: number) =>
 
   .show--mockup > .case-band__inner:first-child:empty {
     display: none;
+  }
+
+  /* Rows of two stop at 1500px like single visuals: two cards about 740px
+     wide with a gap between, on every band. The points under them line up. */
+  .show--mockup[data-tone] .show__mockups[data-count='2']:not(.show__contained),
+  .show--mockup[data-tone] .show__points--aligned[data-count='2'] {
+    width: min(100% - 2 * clamp(1rem, 4vw, 3rem), 93.75rem);
+    margin-inline: auto;
+    padding-inline: 0;
+    gap: clamp(1rem, 2vw, 2rem);
+  }
+
+  .show--mockup[data-tone] .show__mockups[data-count='2'] :global(img) {
+    border-radius: var(--radius-card);
+    box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.18);
   }
 
   /* Context scene: contained like a single mockup, the copy underneath */

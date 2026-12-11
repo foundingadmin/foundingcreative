@@ -64,7 +64,7 @@ Image-led pages: big visuals carry the story and the copy stays short. A case st
 
 **Hero:** the cover is an over-the-shoulder scene of someone using the real site where the client's customers are (Turntide's factory floor, Aprilaire's living room, JM Title's home buyer outside a house), made with the `laptop-over-shoulder` scene and a `setting`. Never show a face. The client's white logo sits over it (`logo`, `logoAlt`); for two clients, one lockup SVG with both logos and a thin divider. Avoid zoomed-out, full-body shots.
 
-**Width:** single visuals (one-image mockups, scenes) stop at 1500px wide and keep a gutter of 1rem on phones up to 3rem on desktop, so nothing meets the screen edge and no image color butts against a band of another color. Only these run full width: the `board`, and multi-image rows such as 82 South brand's "Ready on day one" and 82 South website's squircles row.
+**Width:** single visuals (one-image mockups, scenes) stop at 1500px wide and keep a gutter of 1rem on phones up to 3rem on desktop, so nothing meets the screen edge and no image color butts against a band of another color. Rows of two images stop at 1500px too, as two cards about 740px wide with a gap between. Only these run full width: the `board`, and rows of three or four images such as 82 South brand's "Ready on day one" and 82 South website's squircles row.
 
 `hero` sets the page's opening image when it differs from the cover, which stays the card and share image. `heroCutout` (a transparent PNG) floats over `brandKit.pattern` instead. The pattern also runs faintly behind the "Next case study" band on the page that links to this one.
 
@@ -85,7 +85,7 @@ Motion is CSS only: scroll timelines where the browser has them, still everywher
 - No image appears twice on a page, except the hero and share image.
 - Every grid row is full. Card count matches the column count.
 - The lead is one sentence, and the gap above it matches the gap below it.
-- Single visuals stop at 1500px with a gutter; only the board and multi-image rows run full width.
+- Single visuals and rows of two stop at 1500px with a gutter; only the board and rows of three or four run full width.
 - The type module shows the client's real font as outlines, never the site's own type.
 - Devices are fully in frame, the phone sits in front, and UI text is readable at 100%.
 - No image under 1600px wide, blurry or a placeholder.
