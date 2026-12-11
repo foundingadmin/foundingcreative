@@ -135,10 +135,6 @@ Through imaginative art direction, comprehensive brand activation, and seamless 
 
 The forum became a living canvas, displaying the transformative power of creativity in financial innovation. Our holistic approach melded aesthetics with functionality, creating a symphony of visual storytelling that resonated with every participant. The result was not just a successful event, but a defining moment that underscored the invaluable impact of creative partnership.
 
-In collaboration with:
-
--   Client acquisition and production: [Multi Image Group](https://www.mig.cc/)
-
 ### Key outcomes
 
 **Broadened engagement**
@@ -152,7 +148,3 @@ Cohesive branding across all materials elevated Mastercard's image as a leader i
 **Inspired** **innovation**
 
 The event successfully sparked creative thinking among Mastercard members, encouraging the development of pioneering financial solutions.
-
-In collaboration with:
-
--   Client acquisition and production: [Multi Image Group](https://www.mig.cc)

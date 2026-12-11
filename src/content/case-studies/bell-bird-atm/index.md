@@ -190,4 +190,4 @@ Alerts for forgotten cash and auto-retraction ensure transactions are convenient
 
 In collaboration with:
 
--   Client acquisition and production: [Multi Image Group](https://www.mig.cc)
+-   Client acquisition and production: [Multi Image Group](https://www.mig.cc/)

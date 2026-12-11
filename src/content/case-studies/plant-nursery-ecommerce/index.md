@@ -146,7 +146,3 @@ The backend of the website was built so that out of stock items were still added
 #### Less death
 
 There are less returns of plants because the site matches the temperate zone of the customer with the plant. A customer ordering a mango tree while living in Michigan is warned that the conditions are not suitable to grow there. This education helps the customer choose the best plant for them.
-
-In collaboration with:
-
--   Client acquisition and production: [Multi Image Group](https://www.mig.cc)
