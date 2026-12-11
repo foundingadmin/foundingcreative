@@ -38,6 +38,7 @@
 
   /* Color: mint, the primary accent ("what points at things") */
   --color-mint: #7ef893;
+  --color-verified: #007f55; /* review-site green, deepened for AA with white text */
   --color-mint-light: #a4fab3;
   --color-mint-lighter: #e5fde9;
   --color-mint-dark: #64c675;

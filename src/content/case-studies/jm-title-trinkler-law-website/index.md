@@ -24,10 +24,10 @@ theme:
   accent: "#112150"
   dark: "#0a1433"
   light: "#f6f4ef"
-# From Jordan's email of Nov 20, 2026. NEEDS JORDAN'S OK on wording and title
-# line before this merges (brief section 7).
+# Jordan's public Trustpilot review, Dec 2026, word for word.
 testimonial:
-  quote: "Both websites look amazing (and mobile too!)"
+  quote: "Our IT company recommended Founding Creative when we were looking to refresh our company websites, and we knew we were in good hands after our very first meeting. Tyler and Titus are experts in their respective fields and brought all of our design requests to life, even those we thought might not be possible! Our websites look better than ever, and the turnaround time exceeded our expectations. Beyond the design and development process, they also took the time to educate us on SEO, website functionality, and what goes into building an effective online presence. As a small business, partnering with the right professionals is essential, especially when expanding your marketing efforts. We are incredibly grateful to have Founding Creative in our corner as we continue to grow our business and would highly recommend them to anyone looking to elevate their online presence!"
+  verified: "https://www.trustpilot.com/reviews/6b1b12a98fb496b6c0cd902d"
   name: "Jordan P. Goldman, Esq."
   role: "Real estate attorney, JM Title Services"
 brandKit:

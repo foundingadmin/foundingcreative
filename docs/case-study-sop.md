@@ -74,7 +74,7 @@ Image-led pages: big visuals carry the story and the copy stays short. A case st
 
 **Layout:** headings and the points under a visual are centered. Neighboring modules on the same band color share one gap, so change color only where a new section starts. Don't show the client's own numbers (cities, countries, headcount) as stats: results are what our work did.
 
-**Quote:** `testimonial` shows as a card right under the opening lead, with a square `portrait` if there is one.
+**Quote:** `testimonial` shows as a card right under the opening lead, with a square `portrait` if there is one. When the quote is a public Trustpilot review, use it word for word and set `verified` to the review's URL: the card gets a Verified pill (top right, linking to the review) and a "See more reviews" button hanging off its bottom edge (our Trustpilot page, `reviewsHref` in `src/data/navigation.ts`). Never use the Trustpilot logo.
 
 Motion is CSS only: scroll timelines where the browser has them, still everywhere else and under `prefers-reduced-motion`.
 

@@ -119,7 +119,9 @@ const caseStudies = defineCollection({
         .optional(),
       // A client quote, shown as a card right under the opening lead. The
       // portrait is a small square photo, shown in a circle.
-      testimonial: z.object({ quote: z.string(), name: z.string(), role: z.string(), portrait: image().optional() }).optional(),
+      // `verified`: the review's public page (Trustpilot). It adds a Verified pill
+      // linking there and a "See more reviews" button under the card.
+      testimonial: z.object({ quote: z.string(), name: z.string(), role: z.string(), portrait: image().optional(), verified: z.string().url().optional() }).optional(),
       // The client's brand kit, read by the showcase modules.
       brandKit: z
         .object({
