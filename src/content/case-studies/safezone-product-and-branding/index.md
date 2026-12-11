@@ -119,7 +119,3 @@ The 3d renders helped visualize a groundbreaking product, the first of it kind. 
 #### Brand identity
 
 The logo, colors, and design elements positioned their brand to shine its best. SafeZone used this toolkit to make collateral like posters, presentation slides, and more.
-
-In collaboration with:
-
--   Client acquisition and production: [Multi Image Group](https://www.mig.cc)

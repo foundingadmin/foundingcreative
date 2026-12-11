@@ -92,7 +92,3 @@ In collaboration with:
 #### A unique style
 
 ATLFreight wanted the site to showcase that they are far from cookie-cutter. Their employees are themselves and they want to keep it that way while showing the world who they are.
-
-In collaboration with:
-
--   Client acquisition and production: [Multi Image Group](https://www.mig.cc)
