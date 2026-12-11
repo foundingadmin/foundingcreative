@@ -90,7 +90,7 @@ const lcpPreload = lcpImage && (await getImage({ ...lcpImage, format: lcpFormat 
     </main>
     <div class="page-end" style={`--footer-wave: url(${footerWave.src})`}>
       <slot name="page-end" />
-      <Footer />
+      <Footer contact={Astro.url.pathname !== '/contact-us/'} />
     </div>
     {Astro.url.pathname !== '/contact-us/' && <StickyCta />}
     <ConsentBanner />
