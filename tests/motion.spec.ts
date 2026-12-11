@@ -154,6 +154,6 @@ test('case studies are laid out in colored bands', async ({ page }) => {
   for (const box of await page.locator('.on-dark').all()) {
     await expect(box.locator('img')).toHaveCount(1);
   }
-  // The other case studies follow, not this one.
-  await expect(page.locator('#work-slider > li')).toHaveCount(12);
+  // The other listed case studies follow, not this one (unlisted ones never show).
+  await expect(page.locator('#work-slider > li')).toHaveCount(11);
 });

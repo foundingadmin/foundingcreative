@@ -97,6 +97,10 @@ const caseStudies = defineCollection({
       // The case study the "Next case study" band links to (its folder
       // name). Without it, the next one by date.
       next: z.string().optional(),
+      // Built at its URL for client review, but left out of every listing
+      // (case studies page, homepage, footer, next links), the sitemap and
+      // search (noindex). Also add its path to NOINDEX in astro.config.mjs.
+      unlisted: z.boolean().default(false),
       cover: image(),
       coverAlt: z.string().min(1),
       // White client logo, shown over the hero photo.

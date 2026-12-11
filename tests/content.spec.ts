@@ -77,7 +77,7 @@ test('cover cards rise over the curve so its dip tucks under them', async ({ pag
 
 test('case studies index and a case study page', async ({ page }) => {
   await page.goto('/case-studies/');
-  await expect(page.getByRole('main').getByRole('article')).toHaveCount(13);
+  await expect(page.getByRole('main').getByRole('article')).toHaveCount(12);
 
   await page.goto('/case-study/bank-apps/');
   const main = page.getByRole('main');
@@ -181,7 +181,7 @@ test('case studies follow challenge, approach, what we built, and link onward', 
     // No Results band until real numbers are set in the frontmatter.
     await expect(page.locator('.case-results')).toHaveCount(0);
     await expect(page.getByRole('complementary', { name: 'Planning something similar?' }).locator(`a[href="${service}"]`)).toBeVisible();
-    await expect(page.locator('.case-next__title a')).toHaveAttribute('href', /^\/case-study\/[a-z-]+\/$/);
+    await expect(page.locator('.case-next__title a')).toHaveAttribute('href', /^\/case-study\/[a-z0-9-]+\/$/);
   }
 });
 
@@ -191,7 +191,7 @@ test('case studies filter by type, from the URL', async ({ page }) => {
   const filter = page.getByRole('group', { name: 'Filter by project type' });
   const cards = page.getByRole('main').getByRole('article');
   await expect(filter.getByRole('button', { name: /^Website/ })).toHaveAttribute('aria-pressed', 'true');
-  await expect(cards).toHaveCount(5);
+  await expect(cards).toHaveCount(4);
 
   await filter.getByRole('button', { name: /^Interactive/ }).click();
   await expect(page).toHaveURL(/\?type=interactive$/);
@@ -199,7 +199,7 @@ test('case studies filter by type, from the URL', async ({ page }) => {
 
   await filter.getByRole('button', { name: /^All/ }).click();
   await expect(page).toHaveURL(/\/case-studies\/$/);
-  await expect(cards).toHaveCount(13);
+  await expect(cards).toHaveCount(12);
 });
 
 test('two case studies for one client link to each other, and process steps keep their words together', async ({ page }) => {

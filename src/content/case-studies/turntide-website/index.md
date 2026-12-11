@@ -12,7 +12,7 @@ sectors: ["Finance", "Tech"]
 services: ["Website"]
 date: 2025-07-24
 clientUrl: "https://turntide.com"
-next: "jm-title-trinkler-law-website"
+next: "82-south-website"
 cover: "./cover.jpg"
 coverAlt: "B2B website redesign for Turntide: an engineer on an electric motor factory floor, viewed over the shoulder, browsing the new Turntide homepage on a laptop"
 logo: "./logo.svg"
@@ -102,7 +102,7 @@ showcase:
       - { title: "Stronger product storytelling", text: "A content strategy that puts technical clarity front and center." }
       - { title: "Streamlined sales operations", text: "Full Salesforce integration and governance-ready tools behind the site." }
       - { title: "Expanded marketing", text: "A sub-branded content engine, gated content and campaign pages." }
-    after: "[See how we rebuilt two sister sites on one system for JM Title Services and Trinkler Law.](/case-study/jm-title-trinkler-law-website/)"
+    after: "[See how we built an event company website that feels like the event for 82 South.](/case-study/82-south-website/)"
 ---
 
 Turntide needed a website that would better support sales and speak directly to their engineering customers.

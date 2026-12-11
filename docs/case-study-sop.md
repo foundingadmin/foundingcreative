@@ -98,4 +98,6 @@ Motion is CSS only: scroll timelines where the browser has them, still everywher
 
 ## After launch
 
+If the client hasn't reviewed the page yet, ship it with `unlisted: true` in the frontmatter and its path in `NOINDEX` (`astro.config.mjs`): the page builds at its URL for them to check, but stays off the case studies page, homepage, footer, next links, sitemap and search. Remove both once they approve.
+
 Request indexing in Search Console. Share on LinkedIn and tag the client. If the client has no public review yet, add them to the Trustpilot ask list.

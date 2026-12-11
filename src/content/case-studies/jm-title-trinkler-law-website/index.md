@@ -14,6 +14,8 @@ date: 2026-12-10
 created: "2026-11"
 clientUrl: "https://www.jmtitleservices.com"
 next: "82-south-website"
+# Hidden from listings and search until Jordan reviews it.
+unlisted: true
 cover: "./cover.jpg"
 coverAlt: "Real estate law firm website design: a home buyer outside a South Florida house, viewed over her shoulder, browsing the new JM Title Services homepage on a laptop"
 logo: "./logo.svg"

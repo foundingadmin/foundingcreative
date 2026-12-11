@@ -7,7 +7,8 @@ import seoCheck from './src/integrations/seo-check.mjs';
 import caseStudyCheck from './src/integrations/case-study-check.mjs';
 
 // Pages marked `noindex` in src/data/seo.ts; keep this list in sync.
-const NOINDEX = ['/404/'];
+// Plus unlisted case studies (in client review): `unlisted: true` in their frontmatter.
+const NOINDEX = ['/404/', '/case-study/jm-title-trinkler-law-website/'];
 
 // Sitemap priority: Home first, then the main pages, then posts and case
 // studies; legal pages last (they stay listed, just never prioritized).

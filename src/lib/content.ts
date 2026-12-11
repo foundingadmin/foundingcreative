@@ -10,8 +10,9 @@ export async function getPosts(): Promise<Post[]> {
   return (await getCollection('posts')).sort(newestFirst);
 }
 
-export async function getCaseStudies(): Promise<CaseStudy[]> {
-  return (await getCollection('caseStudies')).sort(newestFirst);
+/** Case studies, newest first. Unlisted ones (still in client review) only when asked for. */
+export async function getCaseStudies({ unlisted = false } = {}): Promise<CaseStudy[]> {
+  return (await getCollection('caseStudies', (study) => unlisted || !study.data.unlisted)).sort(newestFirst);
 }
 
 // Posts live at the site root (/<slug>/) and case studies under /case-study/,
