@@ -175,7 +175,9 @@ test('case studies follow challenge, approach, what we built, and link onward', 
     const story = page.locator('.case-story');
     await expect(story.getByRole('heading', { name: 'The challenge' })).toBeVisible();
     await expect(story.getByRole('heading', { name: /approach/i }).first()).toBeAttached();
-    await expect(story.getByText('What we built', { exact: true })).toBeAttached();
+    // Showcase pages (Turntide) put the build in a collapsed process band.
+    if (slug === 'turntide-website') await expect(story.locator('.show--scope').getByText('The process', { exact: true })).toBeAttached();
+    else await expect(story.getByText('What we built', { exact: true })).toBeAttached();
     // No Results band until real numbers are set in the frontmatter.
     await expect(page.locator('.case-results')).toHaveCount(0);
     await expect(page.getByRole('complementary', { name: 'Planning something similar?' }).locator(`a[href="${service}"]`)).toBeVisible();
