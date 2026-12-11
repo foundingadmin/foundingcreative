@@ -148,3 +148,7 @@ Cohesive branding across all materials elevated Mastercard's image as a leader i
 **Inspired** **innovation**
 
 The event successfully sparked creative thinking among Mastercard members, encouraging the development of pioneering financial solutions.
+
+In collaboration with:
+
+-   Client acquisition and production: [Multi Image Group](https://www.mig.cc/)

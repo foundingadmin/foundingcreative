@@ -187,7 +187,3 @@ Removing cards and keyboards cuts costs in production, maintenance, and health, 
 #### Convenience and safety
 
 Alerts for forgotten cash and auto-retraction ensure transactions are convenient, safe, and error-free.
-
-In collaboration with:
-
--   Client acquisition and production: [Multi Image Group](https://www.mig.cc/)
