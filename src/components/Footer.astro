@@ -29,11 +29,19 @@ const columns = [
   },
 ];
 
+interface Props {
+  /** The contact block (headline and short form) above the link columns. The
+   * contact page leaves it out, since its own form is right above. */
+  contact?: boolean;
+}
+
+const { contact = true } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer" id="footer">
   <div class="container">
+    {contact && (
     <section class="footer-contact" id="get-in-touch" aria-labelledby="footer-contact-heading">
       <div class="footer-contact__intro">
         <img class="footer-contact__logo" src={logo.src} width="175" height="58" alt="Founding Creative" />
@@ -49,6 +57,7 @@ const year = new Date().getFullYear();
         <ContactForm variant="short" idPrefix="footer-contact" />
       </div>
     </section>
+    )}
 
     <div class="footer-columns">
       {

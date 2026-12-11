@@ -51,3 +51,6 @@ export const letsTalkHref = '/coffee/';
 export const bookMeetingHref =
   'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1I3oI4KqMnFfcTTL5qkzXIuY06h4DeAE4B10vNbRNinT71if9o6Tj8-BXP-0kzp8vnu2KKz7yb';
 export const linkedInHref = 'https://www.linkedin.com/company/founding-creative/';
+
+/** Founding Creative's public reviews (the case study quote card's "See more reviews") */
+export const reviewsHref = 'https://www.trustpilot.com/review/foundingcreative.com';

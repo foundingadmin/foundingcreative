@@ -76,7 +76,7 @@ const caseStudies = defineCollection({
       // The brand kit's stats, large, on the client's color.
       z.object({ type: z.literal('numbers'), ...copy, credit: z.string().optional() }),
       // The long process list, collapsed.
-      z.object({ type: z.literal('scope'), ...copy, label: z.string().default('Full scope'), steps: z.array(z.string()).min(1) }),
+      z.object({ type: z.literal('scope'), ...copy, label: z.string().default('See the full scope'), steps: z.array(z.string()).min(1) }),
       z.object({ type: z.literal('conclusion'), paragraphs: z.array(z.string()).min(1), outcomes: z.array(point).min(1), after: z.string().optional() }),
     ]);
     return z.object({
@@ -97,6 +97,10 @@ const caseStudies = defineCollection({
       // The case study the "Next case study" band links to (its folder
       // name). Without it, the next one by date.
       next: z.string().optional(),
+      // Built at its URL for client review, but left out of every listing
+      // (case studies page, homepage, footer, next links), the sitemap and
+      // search (noindex). Also add its path to NOINDEX in astro.config.mjs.
+      unlisted: z.boolean().default(false),
       cover: image(),
       coverAlt: z.string().min(1),
       // White client logo, shown over the hero photo.
@@ -119,7 +123,9 @@ const caseStudies = defineCollection({
         .optional(),
       // A client quote, shown as a card right under the opening lead. The
       // portrait is a small square photo, shown in a circle.
-      testimonial: z.object({ quote: z.string(), name: z.string(), role: z.string(), portrait: image().optional() }).optional(),
+      // `verified`: the review's public page (Trustpilot). It adds a Verified pill
+      // linking there and a "See more reviews" button under the card.
+      testimonial: z.object({ quote: z.string(), name: z.string(), role: z.string(), portrait: image().optional(), verified: z.string().url().optional() }).optional(),
       // The client's brand kit, read by the showcase modules.
       brandKit: z
         .object({

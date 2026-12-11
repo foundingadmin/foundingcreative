@@ -10,15 +10,20 @@ import Showcase from '../../components/showcase/Showcase.astro';
 import Icon from '../../components/Icon.astro';
 import { getCaseStudies, caseStudyUrl, servicesFor, type CaseStudy } from '../../lib/content';
 import { entrySeo } from '../../data/seo';
+import { reviewsHref } from '../../data/navigation';
 
 export async function getStaticPaths() {
+  // Unlisted studies get a page, but no listed page links to them.
   const studies = await getCaseStudies();
+  const all = await getCaseStudies({ unlisted: true });
   // Each study links on to the next one, wrapping around at the end, unless
   // it names its own (two studies of one client point at each other).
-  return studies.map((study, i) => {
+  return all.map((study) => {
     const named = study.data.next && studies.find((other) => other.id === study.data.next);
-    if (study.data.next && !named) throw new Error(`${study.id}: no case study "${study.data.next}" for next`);
-    return { params: { slug: study.id }, props: { study, next: named || studies[(i + 1) % studies.length] } };
+    if (study.data.next && !named) throw new Error(`${study.id}: no listed case study "${study.data.next}" for next`);
+    const after = studies.find((other) => other.data.date < study.data.date) ?? studies[0];
+    const following = studies[(studies.indexOf(study) + 1) % studies.length];
+    return { params: { slug: study.id }, props: { study, next: named || (study.data.unlisted ? after : following) } };
   });
 }
 
@@ -120,13 +125,16 @@ const jsonLd = [
 ---
 
 <BaseLayout
-  seo={entrySeo(data, {
-    image: data.cover,
-    imageAlt: data.coverAlt,
-    type: 'article',
-    crumb: data.title,
-    parents: [{ name: 'Case Studies', path: '/case-studies/' }],
-  })}
+  seo={{
+    ...entrySeo(data, {
+      image: data.cover,
+      imageAlt: data.coverAlt,
+      type: 'article',
+      crumb: data.title,
+      parents: [{ name: 'Case Studies', path: '/case-studies/' }],
+    }),
+    ...(data.unlisted && { noindex: true }),
+  }}
   article={{ published: data.date, section: 'Case Studies', tags: [...data.services, ...data.sectors] }}
   jsonLd={jsonLd}
   lcpImage={{ src: cutout ? data.brandKit!.pattern! : hero.src, ...caseCover }}
@@ -172,7 +180,7 @@ const jsonLd = [
           ) : (
             <figure class:list={['case-cover__card', data.hero && 'case-cover__card--clear']} data-reveal="color">
               <Img class="case-cover__image" src={hero.src} alt={hero.alt} {...caseCover} loading="eager" fetchpriority="high" />
-              {data.logo && !data.hero && <Img class="case-cover__logo" src={data.logo} alt={data.logoAlt ?? ''} height={96} />}
+              {data.logo && !data.hero && <Img class:list={['case-cover__logo', data.logo.width / data.logo.height > 7 && 'case-cover__logo--wide']} src={data.logo} alt={data.logoAlt ?? ''} height={96} />}
             </figure>
           )
         }
@@ -187,10 +195,17 @@ const jsonLd = [
         data.testimonial && (
           <section class="case-quote" aria-label={`What ${data.clients.join(', ')} said`}>
             <div class="container">
-              <figure class="case-quote__card" data-reveal>
+              <div class="case-quote__wrap" data-reveal>
+              <figure class:list={['case-quote__card', data.testimonial.quote.length > 200 && 'case-quote__card--long']}>
                 <span class="case-quote__mark" aria-hidden="true">
                   “
                 </span>
+                {data.testimonial.verified && (
+                  <a class="case-quote__verified" href={data.testimonial.verified} target="_blank" rel="noopener">
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    Verified<span class="visually-hidden"> review on Trustpilot</span>
+                  </a>
+                )}
                 <blockquote>
                   <p>“{data.testimonial.quote}”</p>
                 </blockquote>
@@ -202,6 +217,13 @@ const jsonLd = [
                   </span>
                 </figcaption>
               </figure>
+              {data.testimonial.verified && (
+                <a class="case-quote__more" href={reviewsHref} target="_blank" rel="noopener">
+                  See more reviews<span class="visually-hidden"> of Founding Creative on Trustpilot</span>
+                  <Icon name="arrow-up-right" />
+                </a>
+              )}
+              </div>
             </div>
           </section>
         )
@@ -350,7 +372,9 @@ const jsonLd = [
   .case-cover {
     --curve-color: var(--color-white);
     display: flow-root;
-    padding-bottom: var(--space-xl);
+    /* The same gap as under the lead, so the lead sits evenly between the
+       cover and the quote (less the 2rem the lead band adds on top) */
+    padding-bottom: calc(clamp(4rem, 3rem + 4vw, 6.3rem) - 2rem);
     background-color: var(--color-white);
   }
 
@@ -423,6 +447,11 @@ const jsonLd = [
     max-width: min(22rem, 50%);
     height: auto;
     max-height: 9rem;
+  }
+
+  /* Two logos in one lockup: wider, so each logo is as tall as a single one */
+  .case-cover__logo--wide {
+    max-width: min(36rem, 80%);
   }
 
   @supports (animation-timeline: view()) {
@@ -569,9 +598,97 @@ const jsonLd = [
 
   .case-quote figcaption {
     display: flex;
+    flex-direction: column;
     gap: var(--space-sm);
     align-items: center;
-    text-align: left;
+    text-align: center;
+  }
+
+  /* A full review: smaller, so a paragraph reads comfortably */
+  .case-quote__card--long blockquote {
+    max-width: 46rem;
+    font-size: clamp(1.15rem, 1rem + 0.7vw, 1.6rem);
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  /* The card plus the button that hangs half off its bottom edge */
+  .case-quote__wrap {
+    position: relative;
+  }
+
+  .case-quote__wrap:has(.case-quote__more) .case-quote__card {
+    padding-bottom: calc(clamp(2.5rem, 1.5rem + 5vw, 5rem) + 1rem);
+  }
+
+  /* Room for the Verified pill above the first line on small screens */
+  .case-quote__card:has(.case-quote__verified) {
+    padding-top: clamp(4.25rem, 3rem + 3vw, 5rem);
+  }
+
+  .case-quote a.case-quote__verified {
+    position: absolute;
+    top: clamp(1rem, 0.5rem + 1.5vw, 1.75rem);
+    right: clamp(1rem, 0.5rem + 1.5vw, 1.75rem);
+    display: inline-flex;
+    gap: 0.4em;
+    align-items: center;
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-verified);
+    color: var(--color-white);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .case-quote a.case-quote__verified:hover {
+    text-decoration: underline;
+  }
+
+  .case-quote__verified:focus-visible,
+  .case-quote__more:focus-visible {
+    outline: 2px solid var(--color-white);
+    outline-offset: 3px;
+  }
+
+  .case-quote a.case-quote__more {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    display: inline-flex;
+    gap: var(--space-xs);
+    align-items: center;
+    padding: var(--space-sm) var(--space-lg);
+    border: 1px solid var(--case-dark);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-white);
+    color: var(--case-dark);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+    white-space: nowrap;
+    translate: -50% 50%;
+    box-shadow: 0 0.75rem 1.75rem rgb(0 0 0 / 0.18);
+    transition:
+      background-color 0.2s var(--ease-out),
+      color 0.2s var(--ease-out);
+  }
+
+  .case-quote a.case-quote__more:hover {
+    background-color: var(--case-dark);
+    color: var(--color-white);
+  }
+
+  .case-quote__more:focus-visible {
+    outline-color: var(--case-dark);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .case-quote__more {
+      transition: none;
+    }
   }
 
   .case-quote figcaption :global(img) {
@@ -817,8 +934,11 @@ const jsonLd = [
 
   .case-story :global(.case-header.case-header--intro > p) {
     color: var(--band-heading);
+    max-width: 48rem;
+    margin-inline: auto;
     font-family: var(--font-display);
-    font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+    /* One short sentence (docs/case-study-sop.md), so it can sit smaller */
+    font-size: clamp(1.75rem, 1.25rem + 2vw, 3rem);
     font-weight: 200;
     letter-spacing: var(--tracking-display);
     line-height: 1.05;

@@ -3,9 +3,11 @@
 // scene of devices with flat green screens; this script then warps real
 // screenshots (from scripts/capture-case-study.mjs) onto those screens.
 //
-//   node --env-file=.env.local scripts/case-study-scene.mjs scene <kind> <color> <out dir> [count]
-//       kind: laptop-phone | two-phones. Writes <kind>-scene-1.png ... -N.png
-//       and prints what the batch cost.
+//   node --env-file=.env.local scripts/case-study-scene.mjs scene <kind> <color> <out dir> [count] [setting]
+//       kind: laptop | laptop-phone | two-phones | two-laptops | laptop-over-shoulder | laptop-in-hands |
+//       phone-in-hand. Writes <kind>-scene-1.png ... -N.png and prints what
+//       the batch cost. `setting` (person scenes only) replaces the default
+//       trade show backdrop, e.g. "a bright South Florida real estate office".
 //
 //   node scripts/case-study-scene.mjs composite <scene.png> <out.jpg> <screenshot> [<screenshot>...]
 //       Screens are filled in order: largest first for laptop-phone (laptop,
@@ -34,14 +36,22 @@ const SCENES = {
     `Photoreal 3D studio product shot, 16:9. A modern silver laptop, open and facing the camera almost straight on, and a modern smartphone standing upright. Both devices are completely inside the frame with generous empty margin on every side; nothing is cropped. The phone stands in front of the laptop, overlapping only the laptop's lower-right corner, and covers no more than the right quarter of the laptop screen. Both screens are switched on and show one flat, uniform, pure chroma green (#00FF00) with no reflections, no glare, no gradients, no icons and no notch or camera cutout. The background and floor are a seamless solid ${color}. Soft, even studio light with gentle contact shadows. No text, no logos, no people, no other objects.`,
   'two-phones': (color) =>
     `Photoreal 3D studio product shot, 16:9. Two identical modern smartphones standing upright side by side with a small gap between them, each turned at a slight angle, floating just above the surface. Both phones are completely inside the frame with generous empty margin on every side; nothing is cropped and the phones do not overlap. Both screens are switched on and show one flat, uniform, pure chroma green (#00FF00) with no reflections, no glare, no gradients, no icons and no notch or camera cutout. The background and floor are a seamless solid ${color}. Soft, even studio light with gentle shadows. No text, no logos, no people, no other objects.`,
+  laptop: (color) =>
+    `Photoreal 3D studio product shot, 16:9. One modern silver laptop, open and facing the camera almost straight on, turned very slightly to the side. The whole laptop is inside the frame with generous empty margin on every side; nothing is cropped. The screen is switched on and shows one flat, uniform, pure chroma green (#00FF00) with no reflections, no glare, no gradients, no icons and no notch or camera cutout. The background and floor are a seamless solid ${color}. Soft, even studio light with gentle contact shadows. No text, no logos, no people, no other objects.`,
+  // The case study hero (showcase v3): an over-the-shoulder shot of someone
+  // using the real site where the client's customers are. Face never shown.
+  'laptop-over-shoulder': (color, setting) =>
+    `Photoreal editorial photograph, 16:9. An over-the-shoulder view from just behind and to the right of a person: only their shoulder, upper arm and hands show at the right edge of the frame, never their face or head. They hold an open laptop on one forearm and touch the trackpad with the other hand. The laptop screen faces the camera at a slight angle, fully visible and large in the frame, with no fingers, hair or clothing over it, and shows one flat, uniform, pure chroma green (#00FF00) with no reflections, no glare, no gradients, no icons and no notch or camera cutout. Behind, softly out of focus: ${setting ?? 'a busy workplace'}, with ${color} tones. Shallow depth of field, natural light. No text, no logos, no signage lettering, no brand marks anywhere.`,
+  'two-laptops': (color) =>
+    `Photoreal 3D studio product shot, 16:9. Two identical modern silver laptops, open and side by side on a seamless surface with a clear gap between them, each turned slightly toward the center and facing the camera. Both laptops are completely inside the frame with generous empty margin on every side; nothing is cropped and the laptops do not overlap. Both screens are switched on and show one flat, uniform, pure chroma green (#00FF00) with no reflections, no glare, no gradients and no icons. The background and floor are a seamless solid ${color}. Soft, even studio light with gentle contact shadows. No text, no logos, no people, no other objects.`,
   // Context scenes (showcase v3): a person using the real site in the
   // client's world. The same rule holds: every screen is flat green, and the
   // real screenshot is composited on afterwards. People are anonymous
   // visitors, never the client's staff: no client logo on anyone.
-  'laptop-in-hands': (color) =>
-    `Photoreal editorial photograph, 16:9. An event attendee stands on a busy trade show floor holding an open silver laptop in both hands, the screen turned toward the camera and fully visible, tilted only slightly. The laptop screen is switched on and shows one flat, uniform, pure chroma green (#00FF00) with no reflections, no glare, no gradients and no fingers over it. The whole laptop is inside the frame. Behind, softly out of focus: exhibit booths, truss and stage lighting washing the hall in ${color} light with a few warm highlights. The person is seen from the chest down or over the shoulder, face not the subject. Shallow depth of field. No text, no logos, no signage lettering, no brand marks anywhere.`,
-  'phone-in-hand': (color) =>
-    `Photoreal editorial photograph, 16:9. A close view of one hand holding a modern smartphone upright at an exhibit booth, the screen facing the camera and fully visible, with no fingers over the screen. The phone screen is switched on and shows one flat, uniform, pure chroma green (#00FF00) with no reflections, no glare, no gradients, no icons and no notch or camera cutout. The whole phone is inside the frame with margin around it. Behind, softly out of focus: a trade show booth with counters and lighting in ${color} tones. Shallow depth of field. No text, no logos, no signage lettering, no brand marks anywhere.`,
+  'laptop-in-hands': (color, setting) =>
+    `Photoreal editorial photograph, 16:9. ${setting ? 'A visitor stands' : 'An event attendee stands on a busy trade show floor'} holding an open silver laptop in both hands, the screen turned toward the camera and fully visible, tilted only slightly. The laptop screen is switched on and shows one flat, uniform, pure chroma green (#00FF00) with no reflections, no glare, no gradients and no fingers over it. The whole laptop is inside the frame. Behind, softly out of focus: ${setting ? `${setting}, with ${color} tones` : `exhibit booths, truss and stage lighting washing the hall in ${color} light with a few warm highlights`}. The person is seen from the chest down or over the shoulder, face not the subject. Shallow depth of field. No text, no logos, no signage lettering, no brand marks anywhere.`,
+  'phone-in-hand': (color, setting) =>
+    `Photoreal editorial photograph, 16:9. A close view of one hand holding a modern smartphone upright${setting ? '' : ' at an exhibit booth'}, the screen facing the camera and fully visible, with no fingers over the screen. The phone screen is switched on and shows one flat, uniform, pure chroma green (#00FF00) with no reflections, no glare, no gradients, no icons and no notch or camera cutout. The whole phone is inside the frame with margin around it. Behind, softly out of focus: ${setting ?? 'a trade show booth with counters and lighting'} in ${color} tones. Shallow depth of field. No text, no logos, no signage lettering, no brand marks anywhere.`,
 };
 // A different camera for each variant, so the four are real choices.
 const ANGLES = [
@@ -53,7 +63,7 @@ const ANGLES = [
 // USD per million tokens, from the Gemini API pricing page (Nov 2026).
 const PRICE = { input: 1.5, text: 7.5, image: 30 };
 
-async function scene(kind, color, out, count = 4) {
+async function scene(kind, color, out, count = 4, setting) {
   const key = process.env.GEMINI_API_KEY;
   const model = process.env.GEMINI_IMAGE_MODEL;
   if (!key || !model) throw new Error('Set GEMINI_API_KEY and GEMINI_IMAGE_MODEL in .env.local');
@@ -62,7 +72,7 @@ async function scene(kind, color, out, count = 4) {
 
   let cost = 0;
   for (let n = 1; n <= count; n++) {
-    const prompt = `${SCENES[kind](color)} ${ANGLES[(n - 1) % ANGLES.length]}`;
+    const prompt = `${SCENES[kind](color, setting)} ${ANGLES[(n - 1) % ANGLES.length]}`;
     const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: 'POST',
       headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' },
@@ -236,12 +246,18 @@ async function composite(sceneFile, outFile, shots) {
   }
 
   // The green screens tint whatever is near them (a keyboard, a desk).
-  // Take that spill out of everything that isn't screen.
+  // Take that spill out of everything that isn't screen, unless the backdrop
+  // is itself green (a green brand): then that would gray out the backdrop.
   const out = Buffer.from(data);
-  for (let p = 0; p < out.length; p += 3) {
-    const limit = Math.max(out[p], out[p + 2]);
-    if (out[p + 1] > limit) out[p + 1] = limit;
-  }
+  const cornerExcess = [[8, 8], [width - 9, 8], [8, height - 9], [width - 9, height - 9]]
+    .map(([x, y]) => (y * width + x) * 3)
+    .reduce((sum, p) => sum + data[p + 1] - Math.max(data[p], data[p + 2]), 0) / 4;
+  if (cornerExcess > 15) console.log('green backdrop: keeping its color (no spill removal)');
+  else
+    for (let p = 0; p < out.length; p += 3) {
+      const limit = Math.max(out[p], out[p + 2]);
+      if (out[p + 1] > limit) out[p + 1] = limit;
+    }
   for (const [index, screen] of screens.entries()) {
     const corners = screenCorners(screen, labels, width, height);
     const [tl, tr, br, bl] = corners;
@@ -453,7 +469,7 @@ async function rescreen(mockupFile, outFile, pairs) {
   console.log(`saved ${outFile} (${width}x${height})`);
 }
 
-if (command === 'scene') await scene(args[0], args[1], args[2], Number(args[3] ?? 4));
+if (command === 'scene') await scene(args[0], args[1], args[2], Number(args[3] ?? 4), args[4]);
 else if (command === 'composite') await composite(args[0], args[1], args.slice(2));
 else if (command === 'rescreen') await rescreen(args[0], args[1], args.slice(2));
 else throw new Error('Usage: case-study-scene.mjs scene <kind> <color> <out dir> [count] | composite <scene.png> <out.jpg> <screenshot>... | rescreen <mockup> <out.jpg> <x,y> <screenshot>...');

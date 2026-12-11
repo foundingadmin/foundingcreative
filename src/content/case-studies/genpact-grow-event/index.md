@@ -159,4 +159,4 @@ The unified visual identity at Grow enhanced Genpact's brand perception, embodyi
 
 In collaboration with:
 
--   Client acquisition and production: [Multi Image Group](https://www.mig.cc)
+-   Client acquisition and production: [Multi Image Group](https://www.mig.cc/)

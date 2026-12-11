@@ -120,11 +120,6 @@ They were able to get granular analytics on each of their clients with a trackin
 
 Finding one solution to best fit multiple asks proved to be cumbersome so we chose to ask each stakeholder what they needed. Instead of a one-size-fits-all approach we found it was best to listen to the requests individually. One required it to be emailed, one had to be accessible remotely, and the last required advanced analytics.
 
-In collaboration with:
-
--   Client acquisition: [Multi Image Group](https://mig.cc/)
--   Producer: [Multi Image Group](https://mig.cc/)
-
 ### Key outcomes
 
 #### Cutting edge
@@ -137,4 +132,4 @@ All three apps had similarities in regards to gaining user information. This was
 
 In collaboration with:
 
--   Client acquisition and production: [Multi Image Group](https://www.mig.cc)
+-   Client acquisition and production: [Multi Image Group](https://www.mig.cc/)

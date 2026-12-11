@@ -101,11 +101,6 @@ The final product was colorful and I designed the UX to only go 4 layers deep at
 
 Finding one solution to best fit multiple asks proved to be cumbersome so we chose to ask each stakeholder what they needed. Instead of a one-size-fits-all approach we found it was best to listen to the requests individually. One required it to be emailed, one had to be accessible remotely, and the last required advanced analytics.
 
-In collaboration with:
-
--   Client acquisition: Multi Image Group
--   Producer: Multi Image Group
-
 ### Key outcomes
 
 #### Approachable
@@ -118,4 +113,4 @@ There were multiple sub-menus to explore with endless possibilities for interact
 
 In collaboration with:
 
--   Client acquisition and production: [Multi Image Group](https://www.mig.cc)
+-   Client acquisition and production: [Multi Image Group](https://www.mig.cc/)

@@ -57,7 +57,9 @@ const inkOn = (hex: string) => {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.3 ? 'var(--color-black)' : 'var(--color-white)';
 };
 
-const bleed = { widths: [640, 960, 1280, 1920, 2400], sizes: '100vw' };
+// Single visuals stop at 1500px wide (see .show__contained); rows of two to
+// four still run edge to edge.
+const bleed = { widths: [640, 960, 1280, 1920, 2400, 3000], sizes: '(min-width: 1600px) 1500px, 100vw' };
 const sizesFor = (count: number) =>
   count === 1 ? bleed : { widths: [480, 800, 1200, 1600], sizes: `(max-width: 700px) ${count === 4 ? 50 : 100}vw, ${Math.round(100 / count)}vw` };
 ---
@@ -223,12 +225,24 @@ const sizesFor = (count: number) =>
       return (
         <section class="case-band show show--mockup" data-tone={block.tone}>
           <div class="case-band__inner">{Header}</div>
-          <div class="show__mockups" data-count={block.images.length} data-reveal>
+          <div class:list={['show__mockups', block.images.length === 1 && 'show__contained']} data-count={block.images.length} data-reveal>
             {block.images.map((image) => (
               <Img src={image.src} alt={image.alt} {...sizesFor(block.images.length)} />
             ))}
           </div>
-          {Points && <div class="case-band__inner">{Points}</div>}
+          {/* One point per image: each sits under its own image */}
+          {block.points && block.images.length > 1 && block.points.length === block.images.length ? (
+            <div class="show__points show__points--aligned" data-count={block.points.length}>
+              {block.points.map((point) => (
+                <div>
+                  <h3>{point.title}</h3>
+                  <p set:html={inline(point.text)} />
+                </div>
+              ))}
+            </div>
+          ) : (
+            Points && <div class="case-band__inner">{Points}</div>
+          )}
         </section>
       );
     }
@@ -236,7 +250,7 @@ const sizesFor = (count: number) =>
     if (block.type === 'scene') {
       return (
         <section class="case-band show show--scene" data-tone="dark">
-          <figure class="show__scene" data-reveal>
+          <figure class="show__scene show__contained" data-reveal>
             <Img src={block.image.src} alt={block.image.alt} {...bleed} />
             {block.concept && <figcaption class="show__concept">Concept</figcaption>}
           </figure>
@@ -312,6 +326,7 @@ const sizesFor = (count: number) =>
               <summary>
                 {block.label}
                 <span class="show__scope-count">{block.steps.length} steps</span>
+                <svg class="show__scope-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </summary>
               <ol>
                 {block.steps.map((step) => (
@@ -405,6 +420,48 @@ const sizesFor = (count: number) =>
 
   .show__points p {
     margin: 0;
+  }
+
+  /* One point under each image of a row: the same columns, gaps and gutters
+     as the images above, each point centered in its column */
+  .show__points--aligned {
+    grid-template-columns: repeat(var(--count-cols, 1), minmax(0, 1fr));
+    gap: 0;
+    margin-top: clamp(2rem, 1rem + 2vw, 3rem);
+  }
+
+  .show__points--aligned[data-count='2'] {
+    --count-cols: 2;
+  }
+
+  .show__points--aligned[data-count='3'] {
+    --count-cols: 3;
+  }
+
+  .show__points--aligned[data-count='4'] {
+    --count-cols: 4;
+  }
+
+  .show__points--aligned > div {
+    max-width: 24rem;
+    padding-inline: var(--space-md);
+  }
+
+  .show--mockup:is([data-tone='dark'], [data-tone='white']) .show__points--aligned {
+    gap: clamp(0.75rem, 1.6vw, 1.75rem);
+    padding-inline: var(--container-gutter);
+  }
+
+  /* Single visuals (one mockup, a scene) stop at 1500px and keep a gutter on
+     both sides, so they never meet the edge of the screen. Rows of two to
+     four images and the brand board still run edge to edge. */
+  .show__contained {
+    width: min(100% - 2 * clamp(1rem, 4vw, 3rem), 93.75rem);
+    margin-inline: auto;
+  }
+
+  .show__contained :global(img) {
+    border-radius: var(--radius-card);
   }
 
   /* Statement: one sentence, as large as the band allows */
@@ -684,11 +741,14 @@ const sizesFor = (count: number) =>
     display: block;
     width: 100%;
     height: auto;
+  }
+
+  .show__mockups:not(.show__contained) :global(img) {
     border-radius: 0;
   }
 
   /* Screenshots on a dark or white band sit in from the edges as cards */
-  .show--mockup:is([data-tone='dark'], [data-tone='white']) .show__mockups {
+  .show--mockup:is([data-tone='dark'], [data-tone='white']) .show__mockups:not(.show__contained) {
     gap: clamp(0.75rem, 1.6vw, 1.75rem);
     padding-inline: var(--container-gutter);
   }
@@ -702,22 +762,18 @@ const sizesFor = (count: number) =>
     display: none;
   }
 
-  /* Context scene: full width, the copy underneath */
-  .show--scene {
-    padding-top: 0;
-  }
-
+  /* Context scene: contained like a single mockup, the copy underneath */
   .show__scene {
     position: relative;
-    margin: 0 0 clamp(3rem, 2rem + 3vw, 5rem);
+    margin-top: 0;
+    margin-bottom: clamp(2rem, 1rem + 3vw, 4rem);
   }
 
   .show--scene > .show__scene:last-child {
-    margin-bottom: calc(-1 * clamp(4rem, 3rem + 4vw, 6.3rem));
+    margin-bottom: 0;
   }
 
   .show__scene :global(img) {
-    border-radius: 0;
     display: block;
     width: 100%;
     height: auto;
@@ -832,18 +888,50 @@ const sizesFor = (count: number) =>
   }
 
   /* Full scope, collapsed */
+  /* A real button: filled, with a chevron that turns when the list opens */
   .show__scope summary {
     display: flex;
     margin-inline: auto;
     gap: var(--space-sm);
-    align-items: baseline;
+    align-items: center;
     width: fit-content;
-    padding: var(--space-sm) var(--space-md);
+    padding: var(--space-sm) var(--space-lg);
     border: 1px solid var(--case-dark);
     border-radius: var(--radius-pill);
-    color: var(--case-dark);
+    background-color: var(--case-dark);
+    color: var(--color-white);
     font-weight: var(--font-weight-semibold);
+    list-style: none;
     cursor: pointer;
+    box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 0.15);
+    transition:
+      background-color 0.2s var(--ease-out),
+      color 0.2s var(--ease-out);
+  }
+
+  .show__scope summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .show__scope summary:hover {
+    background-color: var(--color-white);
+    color: var(--case-dark);
+  }
+
+  .show__scope-icon {
+    flex: none;
+    transition: rotate 0.2s var(--ease-out);
+  }
+
+  .show__scope[open] .show__scope-icon {
+    rotate: 180deg;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .show__scope summary,
+    .show__scope-icon {
+      transition: none;
+    }
   }
 
   .show__scope summary:focus-visible {
@@ -880,6 +968,16 @@ const sizesFor = (count: number) =>
 
     .show__mockups:is([data-count='2'], [data-count='3']) {
       --cols: 1;
+    }
+
+    .show__points--aligned:is([data-count='2'], [data-count='3']) {
+      --count-cols: 1;
+      gap: var(--space-xl);
+    }
+
+    .show__points--aligned[data-count='4'] {
+      --count-cols: 2;
+      row-gap: var(--space-xl);
     }
 
     .show__mockups[data-count='4'] {

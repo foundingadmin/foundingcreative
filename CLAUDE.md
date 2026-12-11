@@ -110,6 +110,7 @@ At cutover, nothing needs to change in the code: once foundingcreative.com point
 - Accent: mint `#7ef893` (`--color-mint`).
 - The product name is always spelled BrandForge.
 - Copy style: never use em dashes. Use commas, periods, or parentheses instead.
+- Job titles are always in title case ("Real Estate Attorney", "Managing Director of Experiential Marketing"), on quotes, team cards and everywhere else.
 - Use the design tokens in `src/styles/global.css`. Don't hard-code colors or font sizes in components.
 
 ## Accessibility
