@@ -567,7 +567,8 @@ const sizesFor = (count: number) =>
     padding-block: clamp(2rem, 6vw, 5rem);
   }
 
-  .show__logo :global(img) {
+  /* .show ahead of it outranks .case-story img (width: 100%) on the page */
+  .show .show__logo :global(img) {
     display: block;
     width: min(34rem, 70vw);
     height: auto;
