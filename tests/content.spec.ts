@@ -83,8 +83,8 @@ test('case studies index and a case study page', async ({ page }) => {
   const main = page.getByRole('main');
   await expect(main.getByRole('heading', { level: 1 })).toHaveText('Multiple internal sectors, multiple solutions');
   await expect(main.getByText('Bank of America', { exact: true })).toBeVisible();
-  // The numbered user journey became a real ordered list.
-  await expect(main.locator('ol li').first()).toContainText('Business needs to access a PDF');
+  // The process list sits in the collapsed scope band (showcase template v3).
+  await expect(main.locator('.show--scope li').first()).toContainText('Stakeholder interviews');
 });
 
 test('every content image has alt text', async ({ page }) => {
@@ -165,7 +165,7 @@ test('Fractional Creative FAQ matches its FAQPage structured data', async ({ pag
   expect(faq.mainEntity.map((q: { name: string }) => q.name)).toEqual(questions.map((q) => q.trim()));
 });
 
-test('case studies follow challenge, approach, what we built, and link onward', async ({ page }) => {
+test('case studies follow challenge, approach, the process, and link onward', async ({ page }) => {
   for (const [slug, service] of [
     ['turntide-website', '/services/website-services/'],
     ['bell-bird-atm', '/services/branding-services/'],
@@ -175,9 +175,8 @@ test('case studies follow challenge, approach, what we built, and link onward', 
     const story = page.locator('.case-story');
     await expect(story.getByRole('heading', { name: 'The challenge' })).toBeVisible();
     await expect(story.getByRole('heading', { name: /approach/i }).first()).toBeAttached();
-    // Showcase pages (Turntide) put the build in a collapsed process band.
-    if (slug === 'turntide-website') await expect(story.locator('.show--scope').getByText('The process', { exact: true })).toBeAttached();
-    else await expect(story.getByText('What we built', { exact: true })).toBeAttached();
+    // Showcase pages put the build in a collapsed process band.
+    await expect(story.locator('.show--scope').getByText('The process', { exact: true })).toBeAttached();
     // No Results band until real numbers are set in the frontmatter.
     await expect(page.locator('.case-results')).toHaveCount(0);
     await expect(page.getByRole('complementary', { name: 'Planning something similar?' }).locator(`a[href="${service}"]`)).toBeVisible();
