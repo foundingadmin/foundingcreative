@@ -16,7 +16,8 @@ clientUrl: "https://musicalbreathwork.com"
 # Hidden from listings and search until Brooke reviews the page.
 unlisted: true
 cover: "./cover.jpg"
-coverAlt: "Wellness brand identity design for Musical Breathwork: the toroid mark rendered in glass on a Twilight violet background"
+coverAlt: "Wellness brand identity design for Musical Breathwork: the toroid mark rendered as frosted glass strokes on a Twilight violet background"
+hero: { src: "./hero.jpg", alt: "The Musical Breathwork toroid mark as a 3D sculpture of frosted rose and mist glass strokes on Twilight violet" }
 logo: "./logo.svg"
 logoAlt: "Musical Breathwork"
 # Twilight, a deeper Twilight for the dark bands, and Sun.
@@ -71,7 +72,7 @@ showcase:
   - type: mockup
     tone: dark
     images:
-      - { src: "./mark-3d.webp", alt: "Musical Breathwork toroid mark as a 3D glass render in rose and blue" }
+      - { src: "./mark-3d.webp", alt: "Musical Breathwork toroid mark as clear glass strokes tinted rose and blue, floating over a soft rose-to-mist backdrop" }
   - type: lockups
     heading: "Light and dark"
     versions:
