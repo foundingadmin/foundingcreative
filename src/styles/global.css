@@ -923,11 +923,23 @@ button {
     animation-delay: 480ms;
   }
 
+  /* The H1 slides up with the rest but never fades: text at opacity 0 is not
+   * painted, so a long headline that is the page's largest element would hold
+   * LCP back until its fade starts. Moving it costs nothing. */
+  [data-intro] > h1 {
+    animation-name: intro-rise;
+  }
 }
 
 @keyframes intro-up {
   from {
     opacity: 0;
+    transform: translateY(var(--reveal-distance));
+  }
+}
+
+@keyframes intro-rise {
+  from {
     transform: translateY(var(--reveal-distance));
   }
 }
