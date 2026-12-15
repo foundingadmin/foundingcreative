@@ -172,7 +172,7 @@ document.addEventListener('contact:success', () => track('generate_lead', { form
 
 // Primary CTAs: the holographic buttons and the header's "Let's talk".
 const PRIMARY_CTA = '.button--primary, .site-header__cta, .mobile-menu__cta';
-const scheduler = /^https:\/\/calendar\.google\.com\/calendar\/(u\/\d+\/)?appointments\/|^\/coffee\/?$/;
+const scheduler = /^https:\/\/calendar\.google\.com\/calendar\/(u\/\d+\/)?appointments\/|^\/coffee(-30)?\/?$/;
 
 /** Where a CTA sits: an explicit data-cta-location, else the header, the
  * footer, or the section it is in (its id, label, or first class). */
