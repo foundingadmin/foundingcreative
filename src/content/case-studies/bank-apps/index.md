@@ -14,7 +14,7 @@ date: 2025-07-09
 clientUrl: "https://www.bankofamerica.com"
 next: "aprilaire-product-app"
 cover: "./cover.jpg"
-coverAlt: "Bank of America touchscreen at event with two people standing next to it"
+coverAlt: "An attendee at a financial services trade show, seen over the shoulder, browsing the Bank of America Service Exploration Gateway on a laptop"
 logo: "./logo.png"
 logoAlt: "Merrill, a Bank of America company, logo"
 # Bank of America navy for the statement band, a near-black navy for the dark

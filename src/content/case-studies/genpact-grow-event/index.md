@@ -15,7 +15,7 @@ created: "2018"
 clientUrl: "https://www.genpact.com"
 next: "innovation-forum-event"
 cover: "./cover.jpg"
-coverAlt: "Laptop showing the Genpact GROW18 event site announcing the event is five weeks away"
+coverAlt: "A conference attendee, seen over the shoulder, opening the What is Genpact CORA game show on a laptop in a bright conference lobby"
 logo: "./logo.png"
 logoAlt: "Genpact logo"
 # Genpact blue for the statement band, navy for the dark bands, and a pale

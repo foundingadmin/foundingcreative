@@ -13,7 +13,7 @@ services: ["Branding", "Design"]
 date: 2025-07-21
 next: "safezone-product-and-branding"
 cover: "./cover.jpg"
-coverAlt: "Woman using her phone beside a glowing green Bell Bird ATM on a wooden pedestal"
+coverAlt: "Concept scene: a person seen over the shoulder holding a phone beside a glowing green Bell Bird ATM on a walnut pedestal in a city plaza at dusk"
 logo: "./logo.svg"
 logoAlt: "Bell Bird logo"
 # Bell Bird forest for the statement band, a deeper green for the dark bands,
