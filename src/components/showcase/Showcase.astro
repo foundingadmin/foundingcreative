@@ -229,9 +229,18 @@ const sizesFor = (count: number) =>
       return (
         <section class="case-band show show--mockup" data-tone={block.tone}>
           <div class="case-band__inner">{Header}</div>
-          <div class:list={['show__mockups', block.images.length === 1 && 'show__contained']} data-count={block.images.length} data-reveal>
+          <div
+            class:list={['show__mockups', block.images.length === 1 && 'show__contained', block.float && 'show__mockups--float', block.matte && 'show__mockups--matte']}
+            style={block.matte ? `--matte: ${block.matte}` : undefined}
+            data-count={block.images.length}
+            data-reveal
+          >
             {block.images.map((image) => (
-              <Img src={image.src} alt={image.alt} {...sizesFor(block.images.length)} />
+              <Img
+                src={image.src}
+                alt={image.alt}
+                {...(block.float ? { widths: [480, 800, 1000, 1600, 2000], sizes: '(min-width: 1100px) 1000px, 92vw' } : sizesFor(block.images.length))}
+              />
             ))}
           </div>
           {/* One point per image: each sits under its own image */}
@@ -466,6 +475,23 @@ const sizesFor = (count: number) =>
 
   .show__contained :global(img) {
     border-radius: var(--radius-card);
+  }
+
+  /* A cut-out device floats on the band: no card, at most 1000px wide */
+  .show--mockup[data-tone] .show__mockups.show__mockups--float {
+    width: min(100% - 2 * clamp(1rem, 4vw, 3rem), 62.5rem);
+  }
+
+  .show--mockup[data-tone] .show__mockups.show__mockups--float :global(img) {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* A transparent image on a solid backing, padded off its edges */
+  .show--mockup[data-tone] .show__mockups.show__mockups--matte :global(img) {
+    box-sizing: border-box;
+    padding: 1rem;
+    background-color: var(--matte);
   }
 
   /* Statement: one sentence, as large as the band allows */

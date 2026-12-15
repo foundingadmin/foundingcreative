@@ -4,13 +4,15 @@ seoTitle: "Tata Interactive Learning Mural | Founding Creative"
 description: "We turned a 44-page Tata company document into a large interactive mural that merged physical space with digital storytelling at a busy conference."
 ogTitle: "Tata Interactive Learning Mural"
 ogDescription: "We turned a 44-page Tata company document into a large interactive mural that merged physical space with digital storytelling at a busy conference."
-eyebrow: "Interactive Learning Mural"
+eyebrow: "Interactive mural · Technology"
 headline: "Large content into an even larger interactive"
-subheadline: "A huge document transformed into an exploratory experience"
+subheadline: "A 44-page company document turned into a multi-touch mural that several guests could explore at once at a busy summit."
 clients: ["Tata"]
 sectors: ["Finance"]
 services: ["Design", "Events", "Interactive"]
 date: 2025-07-09
+created: "2018"
+next: "bank-apps"
 cover: "./cover.jpg"
 coverAlt: "Man touching Tata interactive wall"
 logo: "./logo.svg"
@@ -20,97 +22,98 @@ theme:
   accent: "#a83028"
   dark: "#0c1d34"
   light: "#ffd388"
+brandKit:
+  colors:
+    - { name: "Blue", hex: "#0080c8", role: "The main field behind every panel" }
+    - { name: "Red", hex: "#f04040", role: "Buttons that pulse to be touched" }
+    - { name: "Amber", hex: "#ffb040", role: "Highlights and the timeline" }
+    - { name: "Sky", hex: "#70d0f0", role: "Soft fills and secondary circles" }
+    - { name: "Charcoal", hex: "#333333", role: "Menus and type" }
+  motif: "Big, bright circles and pulsing buttons that invite a tap from across the room."
+showcase:
+  - type: statement
+    text: "Forty-four pages of text, turned into a wall people wanted to touch."
+  - type: mockup
+    tone: white
+    heading: "Multiple users, approachable"
+    text: "Guests leaving the meeting hall pass the mural, tap a pulsing button and start exploring. Multi-touch lets several people use it at once, and the wall changes with every tap."
+    images:
+      - { src: "./image-3.webp", alt: "Mockup of a man in a suit tapping the TCS Business 4.0 interactive mural" }
+  - type: colors
+    heading: "Bright, big and bold"
+    text: "Friendly, playful colors on a huge surface made the mural approachable from across a busy conference floor."
+  - type: mockup
+    tone: light
+    heading: "Fine-tuning the content"
+    text: "Tata's document was 44 pages of text. After reading it all and digesting the message, we broke it into sections and chapters that each became a screen."
+    images:
+      - { src: "./image-5.webp", alt: "TCS touchscreen slide, Embracing Agile for Success, with gear graphics showing agile workforce stats" }
+      - { src: "./image-6.webp", alt: "TCS touchscreen slide tracing Business 1.0 to 4.0, from the steam age to the digital age" }
+      - { src: "./image-7.webp", alt: "TCS touchscreen slide on Business 4.0 benefits with a four-part puzzle wheel diagram" }
+    points:
+      - title: "Agile"
+        text: "Workforce stats set in gears."
+      - title: "Business 1.0 to 4.0"
+        text: "Four industrial ages on one timeline."
+      - title: "Benefits"
+        text: "A puzzle wheel of four characteristics."
+  - type: mockup
+    tone: dark
+    heading: "From one user to many"
+    text: "Our first design used a menu on the left, like a website. On a test screen it only let one person use the wall at a time, so we dropped the menu and spread big buttons across the whole surface."
+    images:
+      - { src: "./image-8.jpg", alt: "Second version of the TCS mural design with content panels spread across the wall" }
+      - { src: "./image-9.jpg", alt: "TCS mural design notes marking which buttons change which panels" }
+      - { src: "./image-10.jpg", alt: "TCS mural design notes marking which icons and graphics animate" }
+    points:
+      - title: "The layout"
+        text: "Content spread across the full wall."
+      - title: "Buttons"
+        text: "Each one changes a panel nearby."
+      - title: "Animations"
+        text: "Icons and gears move to invite a tap."
+  - type: mockup
+    tone: white
+    heading: "The final version"
+    text: "Big buttons pulse to show they can be touched, and each opens its own panel. No path goes more than four layers deep, so nobody gets lost."
+    images:
+      - { src: "./image-12.webp", alt: "Animated final TCS Business 4.0 mural, its colorful content panels and timeline cycling through new topics and years" }
+  - type: scope
+    kicker: "The process"
+    heading: "Read, map, design"
+    text: "From a long document to a wall built for a crowd."
+    steps:
+      - "**Content breakdown** of a 44-page document into sections and chapters"
+      - "**User journey mapping** from the meeting hall to the wall"
+      - "A **first design** with a website-style menu, tested on a real screen"
+      - "A **multi-user layout** with buttons spread across the surface"
+      - "**Pulsing buttons** and animated icons that invite a tap"
+      - "Navigation kept to **four layers** at most"
+      - "Delivery set up for **email, remote access and analytics**"
+  - type: conclusion
+    paragraphs:
+      - "Each stakeholder needed something different from the mural. Instead of one answer for everyone, we asked each of them and built to their request: one needed it emailed, one needed remote access, and one needed advanced analytics."
+    outcomes:
+      - { title: "Approachable", text: "A large UI, subtle animation and bright colors made people comfortable using it." }
+      - { title: "Engaging", text: "Sub-menus gave guests plenty to explore and learn from." }
+      - { title: "Built for a crowd", text: "Several people could use the wall at the same time." }
+    after: "[See the interactive trade show kiosk we built for Bank of America.](/case-study/bank-apps/)"
 ---
 
-Tata provided a 44-page company info document to educate customers at a large event, we made it an experience
+Tata gave us a 44-page document to teach guests about its business at a large event, and we made it an experience.
 
 ## The challenge
 
-The client wanted a one-of-a-kind mural experience that merged physical space with digital storytelling, and captured attention in a busy conference environment.
+Tata wanted a one-of-a-kind mural that merged physical space with digital storytelling and caught attention in a busy conference hall.
 
-- No existing concept that bridged physical art with real-time interaction
-- Needed to engage a wide audience quickly and memorably
-- Tight timeline with high technical and creative demands
+- No existing concept bridged physical art and real-time interaction
+- It had to engage a wide audience quickly and memorably
+- A tight timeline with high technical and creative demands
 
 ### Our approach
 
-We designed and developed an immersive mural that blended tech, art, and brand narrative seamlessly.
+We designed and built an immersive mural that blended technology, art and the brand's story.
 
-- Created an interactive digital layer synced to a physical mural
-- Designed a bold, on-brand visual experience to stop traffic
-- Engineered a turnkey system for setup, engagement, and analytics
-
-![Man touching Tata interactive wall mockup](./image-3.webp)
-
-user journey mapping
-
-## Multiple users, aproachable
-
-1. Users would leave meeting hall and pass interactive mural
-2. User would approach wall and tap animated button
-3. Multi- touch will allow multiple users to approach simultaneously
-4. User would tap and mural would change based on interaction
-5. Content is explored and user learns about aspects of business
-
-<p class="statement">Tata is an Indian multinational conglomerate holding company with $100+ billion revenue</p>
-
-## Fine-tuning
-
-### Menu
-
-When we first received Tata’s 44 page text document of the content they wanted on the touchscreen we were a little overwhelmed. After reading through it all and digesting the message that they wanted to convey, we broke the document into sections and chapters.
-
-![Tata interactive mural live recording](./image-4.webp)
-
-![TCS touchscreen slide, Embracing Agile for Success, with gear graphics showing agile workforce stats](./image-5.webp)
-
-![TCS touchscreen slide tracing Business 1.0 to 4.0, from the steam age to the digital age](./image-6.webp)
-
-![TCS touchscreen slide on Business 4.0 benefits with a four-part puzzle wheel diagram](./image-7.webp)
-
-### First round
-
-Our first designs used a menu on the left side with a website design in mind. Upon reviewing this on a test screen setup we realized it would only allow one person at a time to interact with the presentation.
-
-This was very limiting and would waste valuable real estate offered by a huge touch surface.
-
-### Learnings
-
-We scratched the menu idea and spaced out the buttons to interact with. This is a multi-touch wall, we needed to capitalize on the ability of the hardware to allow multiple people to play with it at the same time. Our design thought was to make this go from a single user website to a multi user playground.
-
-![Tata interactive mural design version 2 slide 1](./image-8.jpg)
-
-![Tata interactive mural design version 2 slide 2](./image-9.jpg)
-
-![Tata interactive mural design version 2 slide 3](./image-10.jpg)
-
-
-## Outcome achieved
-
-### The final version
-
-I went through multiple variations on how to best accomplish this and ended up formulating big approachable buttons that pulsed to show they were touchable. These would trigger individual interfaces with their content. I used bright, big, bold colors to make it friendly and playful.
-
-The final product was colorful and I designed the UX to only go 4 layers deep at max in order to not confuse the user. I made the UI large and approachable and simplified the buttons and touch-points. The buttons were animated to show that they were interactive.
-
-![Animated final TCS Business 4.0 mural, its colorful content panels and timeline cycling through new topics and years](./image-12.webp)
-
-## Education made fun
-
-### Conclusion
-
-Finding one solution to best fit multiple asks proved to be cumbersome so we chose to ask each stakeholder what they needed. Instead of a one-size-fits-all approach we found it was best to listen to the requests individually. One required it to be emailed, one had to be accessible remotely, and the last required advanced analytics.
-
-### Key outcomes
-
-#### Approachable
-
-The large UI, subtle animations, and bright fun colors made the mural approachable so people felt comfortable using it.
-
-#### Engaging
-
-There were multiple sub-menus to explore with endless possibilities for interaction and learning/
-
-In collaboration with:
-
--   Client acquisition and production: [Multi Image Group](https://www.mig.cc/)
+- An interactive digital layer synced to a physical mural
+- A bold, on-brand look designed to stop traffic
+- A turnkey system for setup, engagement and analytics

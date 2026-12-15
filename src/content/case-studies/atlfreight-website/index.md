@@ -28,6 +28,7 @@ showcase:
     text: "Built on service, backed by integrity."
   - type: mockup
     tone: white
+    float: true
     heading: "Unique and bold"
     text: "The homepage leads with a big tagline and the people behind the company. Cut-out photos keep plenty of white space, so the sharp lines and red and black contrast pull the eye. It looks nothing like a typical freight site, on purpose."
     images:
@@ -41,7 +42,7 @@ showcase:
   - type: scene
     heading: "Let the pictures talk"
     text: "Professional photography of the real crew carries the site. Red parallax callouts with a grunge texture that drifts as you scroll highlight the numbers and services that set ATL Freight apart."
-    image: { src: "./image-6.jpg", alt: "ATL Freight workers in red shirts loading freight outside a warehouse at sunset" }
+    image: { src: "./forklift.jpg", alt: "An ATL Freight crew member in a red shirt driving a forklift with a shrink-wrapped pallet of boxes through the warehouse" }
   - type: scope
     kicker: "The process"
     heading: "Plan, shoot, build"

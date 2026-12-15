@@ -64,8 +64,18 @@ const caseStudies = defineCollection({
       }),
       // A big "Aa" and the brand font's weights, set in the site's own type.
       z.object({ type: z.literal('type'), ...copy }),
-      // One to four mockups, edge to edge.
-      z.object({ type: z.literal('mockup'), ...copy, images: z.array(pic).min(1).max(4), tone: z.enum(['light', 'white', 'dark']).default('light') }),
+      // One to four mockups, edge to edge. `float`: a single cut-out image
+      // (a device with a transparent background) with no card around it,
+      // at most 1000px wide. `matte`: a solid backing color with 1rem of
+      // padding, for transparent images whose ink would vanish on the band.
+      z.object({
+        type: z.literal('mockup'),
+        ...copy,
+        images: z.array(pic).min(1).max(4),
+        tone: z.enum(['light', 'white', 'dark']).default('light'),
+        float: z.boolean().default(false),
+        matte: z.string().regex(hex).optional(),
+      }),
       // A person using the real work. `concept` adds a "Concept" label.
       z.object({ type: z.literal('scene'), ...copy, image: pic, concept: z.boolean().default(false) }),
       // A full-page capture that scrolls inside a laptop as the page scrolls.
