@@ -60,7 +60,7 @@ At cutover, nothing needs to change in the code: once foundingcreative.com point
 - Adding a tag or cookie means updating the Cookie Policy tables (`src/content/legal/opt-out-preferences.md` and the EU/UK cookie policies) and the privacy statements' sharing lists.
 - Events, all in `src/scripts/analytics.ts`:
   - `generate_lead`: the contact form's Formspree response came back OK (the form dispatches `contact:success`; never on click).
-  - `book_meeting`: a click on any link to the scheduler (`/coffee/` or a Google Calendar appointments URL). Book a Meeting links go straight to the calendar URL in `src/data/navigation.ts`, the same one `/coffee/` redirects to in `vercel.json`; keep them in sync.
+  - `book_meeting`: a click on any link to the scheduler (`/coffee-30/`, `/coffee/` or a Google Calendar appointments URL). Every Let's talk and Book a Meeting link goes to `/coffee-30/` (`src/data/navigation.ts`), which `vercel.json` redirects to the 30-minute scheduler. `/coffee/`, `/coffeewithtitus/` and `/coffeewithtyler/` also redirect to schedulers, carried over from WP Engine.
   - `email_click`, `phone_click`: clicks on `mailto:` and `tel:` links.
   - `cta_click` with `cta_location`: clicks on primary CTAs (`.button--primary` and the header's "Let's talk"). The location is `data-cta-location` if set, else `header`, `footer`, or the enclosing section's id, label or first class.
 - **In GA4 Admin, mark `generate_lead` and `book_meeting` as key events** (Admin > Data display > Events, after they first arrive). The rest are for reporting.
@@ -75,7 +75,7 @@ At cutover, nothing needs to change in the code: once foundingcreative.com point
 
 ## Site map
 
-- Home, About (`/about-us/`), Fractional Creative, Contact, Let's talk (`/coffee/`, redirects to the scheduler)
+- Home, About (`/about-us/`), Fractional Creative, Contact, Let's talk (`/coffee-30/`, redirects to the scheduler)
 - 6 service pages under `/services/` (Branding and Strategy in the menus is `/services/branding-services/`), plus BrandForge, the startup brand package, at `/brandforge/`
 - SiteLaunch (Rocket, Prism, Orbit) was sunset in November 2026: the three URLs redirect to `/services/website-services/` and the pages are kept, unbuilt, in `archive/sitelaunch/`
 - Case Studies index + case studies at `/case-study/<slug>/` (content collection)

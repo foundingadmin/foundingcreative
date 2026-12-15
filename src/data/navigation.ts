@@ -46,10 +46,10 @@ export const legalLinks: NavLink[] = [
   { label: 'Privacy Statement', href: '/privacy-statement-us/' },
 ];
 
-export const letsTalkHref = '/coffee/';
-// The scheduling page /coffee/ redirects to (keep in sync with vercel.json).
-export const bookMeetingHref =
-  'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1I3oI4KqMnFfcTTL5qkzXIuY06h4DeAE4B10vNbRNinT71if9o6Tj8-BXP-0kzp8vnu2KKz7yb';
+// Every booking link (Let's talk, Book a Meeting) goes to /coffee-30/, which
+// vercel.json redirects to the 30-minute scheduler.
+export const letsTalkHref = '/coffee-30/';
+export const bookMeetingHref = '/coffee-30/';
 export const linkedInHref = 'https://www.linkedin.com/company/founding-creative/';
 
 /** Founding Creative's public reviews (the case study quote card's "See more reviews") */

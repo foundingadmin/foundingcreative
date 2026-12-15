@@ -13,6 +13,36 @@
       "permanent": false
     },
     {
+      "source": "/coffeewithtitus",
+      "destination": "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2SuEa7atCNl1-YPothAYVOhku3RnST4HVSQ9MZzUmuPid-5zFzfGYOs3cm_ccijFfEHkkkAC7e",
+      "permanent": false
+    },
+    {
+      "source": "/coffeewithtitus/",
+      "destination": "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2SuEa7atCNl1-YPothAYVOhku3RnST4HVSQ9MZzUmuPid-5zFzfGYOs3cm_ccijFfEHkkkAC7e",
+      "permanent": false
+    },
+    {
+      "source": "/coffeewithtyler",
+      "destination": "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ11rZk9wmbeJAg5gl2v0uNlJAsBP3440wAJMwPR66XZVzyroxYBLkC9M5OdrlpFeDBixPGF_fk7",
+      "permanent": false
+    },
+    {
+      "source": "/coffeewithtyler/",
+      "destination": "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ11rZk9wmbeJAg5gl2v0uNlJAsBP3440wAJMwPR66XZVzyroxYBLkC9M5OdrlpFeDBixPGF_fk7",
+      "permanent": false
+    },
+    {
+      "source": "/coffee-30",
+      "destination": "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2lF28q_PhL2Z1N42q8t_COFvaBWfn2zsRWqA4DUUCfNC1w1XfWzFrqZ0ktp1otPePD1rM0DJI0",
+      "permanent": false
+    },
+    {
+      "source": "/coffee-30/",
+      "destination": "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2lF28q_PhL2Z1N42q8t_COFvaBWfn2zsRWqA4DUUCfNC1w1XfWzFrqZ0ktp1otPePD1rM0DJI0",
+      "permanent": false
+    },
+    {
       "source": "/rocket-sitelaunch/",
       "destination": "/services/website-services/",
       "permanent": true

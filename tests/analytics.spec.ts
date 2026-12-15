@@ -84,7 +84,7 @@ test.describe('GA4 events on the production host', () => {
     expect(gtm[0]).toContain('id=G-TEST123');
 
     await stayOnPage(page);
-    // Desktop header: "Let's talk" (/coffee/); the Google Calendar link is the
+    // Desktop header: "Let's talk" (/coffee-30/); the same link is the
     // mobile header's Book a Meeting button.
     await page.getByRole('banner').getByRole('link', { name: "Let's talk" }).click();
     await page.locator('.site-header__book').dispatchEvent('click');
