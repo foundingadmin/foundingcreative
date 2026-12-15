@@ -10,11 +10,11 @@ subheadline: "Website design for a breathwork education brand, guiding visitors 
 clients: ["Musical Breathwork"]
 sectors: ["Wellness", "Education"]
 services: ["Website", "Design"]
-date: 2026-12-14
+date: 2025-06-03
+next: "musical-breathwork-brand"
 created: "2024-07"
 clientUrl: "https://musicalbreathwork.com"
 # Hidden from listings and search until Brooke reviews the page.
-unlisted: true
 # Scenes picked by Tyler 2026-12-14: hero 3, devices 3, phones 2.
 cover: "./cover.jpg"
 coverAlt: "Wellness website design: over the shoulder of a visitor in a sunlit home studio, browsing the Musical Breathwork homepage on a laptop"

@@ -15,7 +15,7 @@ The work splits into two halves. Cowork (this project) researches and writes one
 9. **Brand kit** (showcase pages): colors (name, hex, role, and CMYK from the brand guide if it gives one), fonts and weights, the logo and pattern files, up to four stats with their source, and a line on the brand's motif.
 10. **Shot list** (showcase pages): 8 to 12 big visuals in order, each with its module (see "Showcase template v3"), its source file or "generate", and the one heading and 40 to 60 words that go with it.
 11. **Flags:** typos in mockups, broken client links, client's-client logos, scope claims.
-12. **Review:** Tyler edits, then exports the doc as Markdown to `briefs/<client>.md`.
+12. **Review:** the case study owner edits, then exports the doc as Markdown to `briefs/<client>.md`.
 
 ## Part B: the build (Claude Code)
 
@@ -23,7 +23,7 @@ The work splits into two halves. Cowork (this project) researches and writes one
 2. **Build** the entry or entries with copy word for word from the brief.
 3. **Images** through the pipeline below.
 4. **SEO:** seo.ts entry, CreativeWork and BreadcrumbList schema, internal links with descriptive text, alt text on every image.
-5. **QA gate** (below), then a PR with the Vercel preview. Never merge without Tyler.
+5. **QA gate** (below), then a PR with the Vercel preview. Never merge without a partner's approval.
 
 ## Image pipeline
 
@@ -32,7 +32,7 @@ The rule: **AI never draws the client's UI or logo.** Nano Banana builds the sce
 1. **Capture.** Use Playwright at 2x, 1440 and 390 wide. Scroll the full page first so lazy images and reveal animations load. Hide cookie banners with CSS and wait for fonts.
 2. **Scene.** The Gemini image model (GEMINI_IMAGE_MODEL, currently Nano Banana 2.1) makes 4 variants at 2K, 16:9. Template prompt: photoreal 3D studio shot; laptop and phone both fully in frame; phone in front, overlapping the laptop's lower-right corner; screens a flat pure #00FF00; background in the client's primary color; soft studio light; no text or logos.
 3. **Composite.** Detect each green screen's four corners, perspective-warp the real screenshot into it, then add a soft glare layer.
-4. **Pick.** Save all variants to `review/<client>/`. Reject any with a cropped device, a phone behind the laptop, or unreadable UI text at 100%. Tyler or Claude Code picks the winner.
+4. **Pick.** Save all variants to `review/<client>/`. Reject any with a cropped device, a phone behind the laptop, or unreadable UI text at 100%. The owner or Claude Code picks the winner.
 5. **Brand scenes (optional).** Nano Banana can use the logo and mockup PNGs as references for in-the-wild shots of objects, like a road case backstage. Zoom to 100% and reject any distorted mark. These are art direction, so don't caption them as real events. Never generate people as the client's staff or crew.
 6. **Export** AVIF and WebP: hero 2400px wide or more, gallery images 1600px or more, share image 1200x630 JPG.
 
@@ -70,7 +70,7 @@ Image-led pages: big visuals carry the story and the copy stays short. A case st
 
 **Brand board pages:** render the brand guide PDF to 1600px images and pick up to nine. Leave out any page with a known typo, a placeholder title or third-party logos.
 
-**Scenes:** `scripts/case-study-scene.mjs scene` has `laptop`, `laptop-phone`, `two-phones`, `two-laptops`, `laptop-over-shoulder`, `laptop-in-hands` and `phone-in-hand`; the person scenes take an optional `setting`. Screens are flat green, and the real screenshot is composited on. **Never show made-up people as the client's employees:** no generated crew, staff or team in the client's branding. People in a scene are anonymous visitors using the work. Save four variants per scene to `review/<client>/v3/` and wait for Tyler's picks.
+**Scenes:** `scripts/case-study-scene.mjs scene` has `laptop`, `laptop-phone`, `two-phones`, `two-laptops`, `laptop-over-shoulder`, `laptop-in-hands` and `phone-in-hand`; the person scenes take an optional `setting`. Screens are flat green, and the real screenshot is composited on. **Never show made-up people as the client's employees:** no generated crew, staff or team in the client's branding. People in a scene are anonymous visitors using the work. Save four variants per scene to `review/<client>/v3/` and wait for the owner's picks.
 
 **Layout:** headings and the points under a visual are centered. Neighboring modules on the same band color share one gap, so change color only where a new section starts. Don't show the client's own numbers (cities, countries, headcount) as stats: results are what our work did.
 

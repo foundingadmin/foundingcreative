@@ -10,11 +10,11 @@ subheadline: "A brand refresh for a breath, fascia and brain education company, 
 clients: ["Musical Breathwork"]
 sectors: ["Wellness", "Education"]
 services: ["Branding"]
-date: 2026-12-14
+date: 2025-06-04
+next: "musical-breathwork-website"
 created: "2024-06"
 clientUrl: "https://musicalbreathwork.com"
 # Hidden from listings and search until Brooke reviews the page.
-unlisted: true
 cover: "./cover.jpg"
 coverAlt: "Wellness brand identity design for Musical Breathwork: the toroid mark rendered as frosted glass strokes on a Twilight violet background"
 hero: { src: "./hero.jpg", alt: "The Musical Breathwork toroid mark as a 3D sculpture of frosted rose and mist glass strokes on Twilight violet" }
