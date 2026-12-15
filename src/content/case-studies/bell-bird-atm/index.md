@@ -35,7 +35,7 @@ showcase:
   - type: scene
     heading: "Built for Chris"
     text: "Chris is a 55 year old construction contractor who pays his crew in cash and makes eight to ten withdrawals a month. Every screen was designed around his day: fast, secure and simple enough to finish in a few taps."
-    image: { src: "./image-6.jpg", alt: "Construction contractor in a hard hat using his phone at a glowing green Bell Bird ATM" }
+    image: { src: "./scene-chris.jpg", alt: "Concept scene: a construction contractor, seen over the shoulder, holding his phone beside a glowing green Bell Bird ATM on a sidewalk by a job site" }
   - type: mockup
     tone: dark
     heading: "Find it, then pair it"
@@ -67,6 +67,7 @@ showcase:
     text: "Inspired by the White Bellbird, the brand brings nature to a cold machine: a living green, soft light and birdsong cues, with a calm blue for directions."
   - type: mockup
     tone: dark
+    matte: "#ffffff"
     heading: "Every chirp, mapped"
     text: "We mapped login, maps, pairing and withdrawal as one flow, including the moments outside the customer's control, before designing a single screen."
     images:

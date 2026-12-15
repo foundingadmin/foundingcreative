@@ -9,13 +9,13 @@ headline: "Growing an event from concept to execution"
 subheadline: "A new identity for Genpact's GROW event, carried through emails, arcade games, venue graphics and floating projections."
 clients: ["Genpact"]
 sectors: ["Finance", "Transportation"]
-services: ["Branding"]
+services: ["Branding", "Events"]
 date: 2025-06-26
 created: "2018"
 clientUrl: "https://www.genpact.com"
 next: "innovation-forum-event"
 cover: "./cover.jpg"
-coverAlt: "A conference attendee, seen over the shoulder, opening the What is Genpact CORA game show on a laptop in a bright conference lobby"
+coverAlt: "Attendees walking a Genpact Grow hallway wrapped in coral, cyan and navy event graphics, with Grow 18 signage at the far end"
 logo: "./logo.png"
 logoAlt: "Genpact logo"
 # Genpact blue for the statement band, navy for the dark bands, and a pale
@@ -39,7 +39,7 @@ showcase:
     heading: "Event creative done right"
     text: "We studied Genpact's brand, past events and audience, then worked through the art direction at Genpact's London headquarters. The result is one visual language that runs from the first email to the venue floor."
     images:
-      - { src: "./image-3.webp", alt: "Silhouetted attendees in front of a long GROW18 wall graphic with Genpact cube patterns" }
+      - { src: "./image-3.webp", alt: "Attendees at a balcony rail overlooking the venue atrium, beside a long GROW18 wall graphic with Genpact cube patterns" }
   - type: mockup
     tone: light
     heading: "AI-driven patterns"
@@ -102,8 +102,8 @@ showcase:
     heading: "Print perfected"
     text: "The identity reached every corner of the venue. Banners, wrapped pillars, a staircase and even the pool turned the space into a canvas attendees could walk through."
     images:
-      - { src: "./image-20.webp", alt: "Venue entrance mockup with GROW18 lettering and the Genpact G mark on the facade" }
-      - { src: "./image-22.webp", alt: "Lobby staircase wrapped in a giant GROW18 graphic with a 3D Genpact G sculpture below" }
+      - { src: "./image-20.webp", alt: "Attendees arriving at the venue entrance under GROW18 lettering and the Genpact G mark on the facade" }
+      - { src: "./image-22.webp", alt: "Attendees in the lobby below a staircase wrapped in a giant GROW18 graphic, with a 3D Genpact G sculpture" }
       - { src: "./image-24.webp", alt: "Hotel pool mockup with a floating GROW18 logo and Genpact branded cushions on loungers" }
     points:
       - title: "Arrival"
@@ -115,12 +115,9 @@ showcase:
   - type: mockup
     tone: light
     images:
-      - { src: "./image-21.webp", alt: "Hallway mockup with a GROW18 patterned wall graphic and breakout session signs" }
-      - { src: "./image-23.webp", alt: "Covered driveway with pillars wrapped in coral, cyan, and navy GROW18 geometric graphics" }
+      - { src: "./image-23.webp", alt: "Attendees under a covered driveway with pillars wrapped in coral, cyan, and navy GROW18 geometric graphics" }
       - { src: "./image-25.webp", alt: "Venue glass entrance with GROW18 signage above and geometric Genpact window graphics" }
     points:
-      - title: "Hallways"
-        text: "Pattern walls that lead to the breakouts."
       - title: "Driveway"
         text: "Pillars wrapped in all three colors."
       - title: "Entrance"

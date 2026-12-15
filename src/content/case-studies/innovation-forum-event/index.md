@@ -15,7 +15,7 @@ created: "2017"
 clientUrl: "https://www.mastercard.com"
 next: "genpact-grow-event"
 cover: "./cover.jpg"
-coverAlt: "A conference attendee, seen over the shoulder, holding a laptop open to the Mastercard Breakthrough key art in a warmly lit hotel foyer"
+coverAlt: "Attendees at the Mastercard Innovation Forum talking and checking their phones in front of the Breakthrough wall graphic"
 logo: "./logo.svg"
 logoAlt: "Mastercard logo"
 # Breakthrough orange for the statement band, a near-black for the dark
