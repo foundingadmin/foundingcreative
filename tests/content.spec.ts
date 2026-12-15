@@ -77,7 +77,7 @@ test('cover cards rise over the curve so its dip tucks under them', async ({ pag
 
 test('case studies index and a case study page', async ({ page }) => {
   await page.goto('/case-studies/');
-  await expect(page.getByRole('main').getByRole('article')).toHaveCount(12);
+  await expect(page.getByRole('main').getByRole('article')).toHaveCount(14);
 
   await page.goto('/case-study/bank-apps/');
   const main = page.getByRole('main');
@@ -190,7 +190,7 @@ test('case studies filter by type, from the URL', async ({ page }) => {
   const filter = page.getByRole('group', { name: 'Filter by project type' });
   const cards = page.getByRole('main').getByRole('article');
   await expect(filter.getByRole('button', { name: /^Website/ })).toHaveAttribute('aria-pressed', 'true');
-  await expect(cards).toHaveCount(4);
+  await expect(cards).toHaveCount(5);
 
   await filter.getByRole('button', { name: /^Interactive/ }).click();
   await expect(page).toHaveURL(/\?type=interactive$/);
@@ -198,7 +198,7 @@ test('case studies filter by type, from the URL', async ({ page }) => {
 
   await filter.getByRole('button', { name: /^All/ }).click();
   await expect(page).toHaveURL(/\/case-studies\/$/);
-  await expect(cards).toHaveCount(12);
+  await expect(cards).toHaveCount(14);
 });
 
 test('two case studies for one client link to each other, and process steps keep their words together', async ({ page }) => {
