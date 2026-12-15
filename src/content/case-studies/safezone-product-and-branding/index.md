@@ -4,118 +4,124 @@ seoTitle: "SafeZone Gun Safety Branding Case Study | Founding Creative"
 description: "Brand identity, product design, and app UI for SafeZone, a fingerprint-authorized gun safety device built for fast, secure access when it matters."
 ogTitle: "SafeZone Product and Branding"
 ogDescription: "Brand identity, product design, and app UI for SafeZone, a fingerprint-authorized gun safety device built for fast, secure access when it matters."
-eyebrow: "SafeZone Product and Branding"
+eyebrow: "Branding and product · Safety"
 headline: "Gun-safety innovation for humankind"
-subheadline: "SafeZone enables fingerprint authorization while still having ease of accessibility in times of defense."
+subheadline: "A brand, 3D product renders and a companion app for SafeZone, a handgun that unlocks only for the fingerprints you pick."
 clients: ["SafeZone"]
 sectors: ["Safety"]
 services: ["Branding", "Design", "Interactive"]
 date: 2025-06-02
+clientUrl: "https://www.safezonewhs.org/"
+next: "bell-bird-atm"
 cover: "./cover.jpg"
 coverAlt: "Man standing in gun range with SafeZone app"
 logo: "./logo.svg"
 logoAlt: "SafeZone logo"
-# Colors from the live case study: statement band, dark band, light band
+# SafeZone green for the statement band, a deeper green for the dark bands,
+# and a pale green for the light bands.
 theme:
   accent: "#002d18"
   dark: "#022b0c"
   light: "#ceffce"
+brandKit:
+  colors:
+    - { name: "SafeZone green", hex: "#006838", role: "The fingerprint, the target and the app" }
+    - { name: "Charcoal", hex: "#414042", role: "The wordmark and type" }
+    - { name: "Steel", hex: "#6d6e71", role: "The target ring and secondary type" }
+    - { name: "White", hex: "#ffffff", role: "Backgrounds and app surfaces" }
+  motif: "A fingerprint inside a target: the product's one big idea, set beside a bold, mechanical wordmark."
+showcase:
+  - type: statement
+    text: "Fingerprint authorization for the people you choose, and fast access when it counts."
+  - type: lockups
+    heading: "A bold tech mark"
+    text: "The logo has a bold, technical look to match the product. Its defining feature, the fingerprint scanner that unlocks the gun, sits inside the target."
+    versions:
+      - { background: "#006838", ink: "#ffffff", label: "White on SafeZone green" }
+      - { background: "#ffffff", ink: "#414042", label: "Charcoal on white" }
+      - { background: "#414042", ink: "#ffffff", label: "White on charcoal" }
+  - type: colors
+    heading: "Green, charcoal and steel"
+    text: "A calm, trustworthy green leads, backed by two industrial grays and clean white space."
+  - type: mockup
+    tone: white
+    heading: "Bringing it to life"
+    text: "SafeZone needed to show investors and customers what the gun would look like. After a few rounds, the fingerprint scanner moved to the grip for a more natural hold, and transparent renders show the mechanics inside."
+    images:
+      - { src: "./image-5.jpg", alt: "3D render of the SafeZone handgun with a fingerprint SCAN sensor built into the grip" }
+      - { src: "./image-6.jpg", alt: "Transparent 3D render of the SafeZone handgun showing its internal wiring and battery" }
+    points:
+      - title: "The scanner on the grip"
+        text: "Your hand lands on the sensor the moment you hold it."
+      - title: "Inside the mechanics"
+        text: "Transparent renders show how the electronics fit."
+  - type: mockup
+    tone: dark
+    heading: "One touch to unlock"
+    text: "Instant fingerprint authentication means the gun works only in the right hands, yet is ready in an emergency."
+    images:
+      - { src: "./image-7.webp", alt: "Close-up render of the SafeZone fingerprint scanner and status lights on the pistol grip" }
+  - type: mockup
+    tone: light
+    heading: "A connected app"
+    text: "The app pairs with the gun's hardware and opens with a fingerprint scan. From there, owners track where the gun is, set zones where it can't be used and add fingerprints for the people they trust."
+    images:
+      - { src: "./image-8.webp", alt: "SafeZone app home screen with Authorization, Activity Report, and Geofencing Setup options" }
+      - { src: "./image-9.webp", alt: "SafeZone app Geofencing Setup screen with a map marking restricted school zones in red" }
+      - { src: "./image-10.webp", alt: "SafeZone app fingerprint enrollment screen with a list of authorized family members' fingerprints" }
+      - { src: "./image-11.webp", alt: "SafeZone app activity screen showing where the gun has been today on a timeline and map" }
+    points:
+      - title: "Home"
+        text: "Authorization, activity and geofencing, one tap each."
+      - title: "Geofencing"
+        text: "Mark places like schools where the gun won't fire."
+      - title: "Fingerprints"
+        text: "Add and manage everyone who's allowed."
+      - title: "Where and when"
+        text: "A history log that reads at a glance."
+  - type: mockup
+    tone: white
+    images:
+      - { src: "./image-13.webp", alt: "Transparent 3D render of the SafeZone handgun at an angle, showing the scanner and internal parts" }
+      - { src: "./image-12.webp", alt: "Phone lock screen with SafeZone alerts for a gun leaving its location, deactivation, and low battery" }
+    points:
+      - title: "Designed for safety"
+        text: "Fast to unlock for the owner, locked for everyone else."
+      - title: "Stay alert"
+        text: "Alerts when the gun moves, leaves an area or needs a charge."
+  - type: scope
+    kicker: "The process"
+    heading: "Brand, render, design"
+    text: "From an idea to something investors could see and hold."
+    steps:
+      - "A **brand toolkit**: logo, design elements, colors and fonts"
+      - "**3D renders** to visualize the product"
+      - "**Transparent renders** of the mechanics inside"
+      - "A **UX strategy** and wireframes for the app"
+      - "**High-fidelity app screens** for the full user journey"
+      - "**Notifications** for movement, zones and battery"
+      - "**Presentation decks** for investors and audiences"
+  - type: conclusion
+    paragraphs:
+      - "The SafeZone team impressed the room at the Westlake Business Incubator and came away with multiple wins and awards. The designs helped bring their mission, safety and belonging in every community, a step closer."
+      - "SafeZone keeps working to move the gun safety conversation toward lives saved, with a modern approach to the market."
+    outcomes:
+      - { title: "An idea made visible", text: "3D renders brought a first-of-its-kind product to life." }
+      - { title: "A calm interface", text: "Simple app screens that are easy to use under stress." }
+      - { title: "A brand toolkit", text: "A logo, colors and elements SafeZone used for posters, slides and more." }
+    after: "[See how we designed a cardless ATM that pairs over sound for Bell Bird.](/case-study/bell-bird-atm/)"
 ---
 
-An innovative team of entrepreneurs went on a mission to create a gun safety product
+A team of entrepreneurs set out to build a gun that only fires for the people its owner chooses.
 
 ## The challenge
 
-SafeZone was building powerful AI-driven safety tech, but needed a brand and product experience that earned trust and clearly communicated value.
-
-- Brand felt too clinical and failed to build emotional connection
-- Product UI lacked clarity for critical use cases
-- Messaging didn’t resonate with enterprise buyers
+- A first-of-its-kind product that existed only as an idea.
+- Investors and customers needed to see it to believe it.
+- The app had to be simple enough for a high-stress moment.
 
 ### Our approach
 
-Founding Creative reimagined the SafeZone brand and platform to feel both cutting-edge and human-centered.
-
-- Developed a trustworthy, approachable brand identity
-- Designed a clear, intuitive UI for high-stakes environments
-- Refined messaging to align with enterprise decision-makers
-
-![SafeZone thumbprint gun mockup](./image-3.webp)
-
-user journey mapping
-
-## A much needed product brought to your fingertips
-
-1. A brand toolkit was made, including a logo, design elements, colors, and fonts
-2. 3d renders were created to help visualize the innovative product
-3. A strategy for UX was created for the app with wireframes
-4. High-fidelity app screens were created to show the user journey
-5. Presentation decks were made to help inform customers and audiences.
-6. The SafeZone team was rewarded for all their hard work
-
-<p class="statement">SafeZone enables fingerprint authorization for the set users, while still having ease of accessibility in times of defense.</p>
-
-### Branding
-
-The logo has a bold tech look to match the product. The identifying feature of the SafeZone gun is it's ability to scan a fingerprint for unlocking the device. This is featured inside of the target area.
-
-![SafeZone logo colored](./image-4.svg)
-
-![3D render of the SafeZone handgun with a fingerprint SCAN sensor built into the grip](./image-5.jpg)
-
-![SafeZone thumbprint gun mockup transparent](./image-6.jpg)
-
-![Close-up render of the SafeZone fingerprint scanner and status lights on the pistol grip](./image-7.webp)
-
-### Bringing it to life
-
-SafeZone needed to show potential investors and customers what their vision of the gun would look like. After a few revisions the fingerprint scanner was moved to the grip of the gun, allowing it to have a more seamless operation. Transparent 3d mockups were rendered to show the inside mechanics of the product.
-
-### A connected app
-
-SafeZone needed an app to connect with the guns internal hardware. The app featured a scanner to securely unlock the interface. Once open you are able to utitize the main functions of SafeZone. The app tracks the location, plots points where the gun can't be used, and allows additional fingerprints to be added.
-
-![SafeZone app home screen with Authorization, Activity Report, and Geofencing Setup options](./image-8.webp)
-
-![SafeZone app Geofencing Setup screen with a map marking restricted school zones in red](./image-9.webp)
-
-![SafeZone app fingerprint enrollment screen with a list of authorized family members' fingerprints](./image-10.webp)
-
-![Safezone App mockup](./image-11.webp)
-
-### Where and When
-
-One of the most important parts of the SafeZone experience is it's ability to track where the gun is located and generate a history log. This UX needed to be simple and easily scannable at a glance when time matters most.
-
-### Stay alert
-
-Notifications are sent to the gun owner when the location has been moved, left a specified area, needs to be charged, and more. This give the owner the peace of mind when away from the gun, keeping it safe from friends, family, and any uncontrollable circumstance that may happen.
-
-![Phone lock screen with SafeZone alerts for a gun leaving its location, deactivation, and low battery](./image-12.webp)
-
-## Designed for safety
-
-Instantaneous fingerprint authentication keeps your gun from only being operated in the right hands, yet easily accessible when needed in emergencies.
-
-![SafeZone thumbprint gun mockup transparent](./image-13.webp)
-
-## A big problem needs an even bigger solution.
-
-### Conclusion
-
-The SafeZone team astonished the crowd at Westlake Business Incubator. Their hard work, dedication, and inspiring mission landed them with multiple wins and awards. The designs helped them get closer to their amazing mission to strive to create safety and belonging in every community. SafeZone is constantly working toward neutralizing the gun safety conversation, by caring about the potential lives saved, not political debates, and further introducing a modern approach to the gun safety market.
-
-In collaboration with:
-
--   Client: [SafeZone](https://www.safezonewhs.org/)
--   [Joey Spier](https://www.linkedin.com/in/joey-spier-9a5617265/), [Annika Nanda](https://www.linkedin.com/in/annika-nanda05/), [Mirabel Finger](https://www.linkedin.com/in/mirabel-finger-b49321293/), [Jake Yokubaitis](https://www.linkedin.com/in/jake-yokubaitis-aa2740191/)
-
-### Key outcomes
-
-#### Design brought an inventive idea to life
-
-The 3d renders helped visualize a groundbreaking product, the first of it kind. The app user interfaces reestablished the look and feel, a minimalistic and simple design that would be easy to navigate in a potentially high-stress scenario.
-
-#### Brand identity
-
-The logo, colors, and design elements positioned their brand to shine its best. SafeZone used this toolkit to make collateral like posters, presentation slides, and more.
+- A bold, technical brand built around the fingerprint.
+- 3D renders, including transparent views of the mechanics.
+- A minimal app for authorization, tracking and alerts.

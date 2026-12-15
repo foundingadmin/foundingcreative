@@ -58,14 +58,18 @@ const contrast = (a: number[], b: number[]) => {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
 };
-const headingInk = (() => {
+// Large headings need 3:1; small ones (the points under a showcase visual)
+// need 4.5:1, so they get a darker mix of their own.
+const inkFor = (ratio: number) => {
   const [accent, dark, light] = [theme.accent, theme.dark, theme.light].map(rgb);
   for (let t = 0; t <= 1; t += 0.05) {
     const mix = accent.map((v, i) => Math.round(v + (dark[i] - v) * t));
-    if ([light, [216, 216, 216], [255, 255, 255]].every((bg) => contrast(mix, bg) >= 3)) return `rgb(${mix.join(' ')})`;
+    if ([light, [216, 216, 216], [255, 255, 255]].every((bg) => contrast(mix, bg) >= ratio)) return `rgb(${mix.join(' ')})`;
   }
   return theme.dark;
-})();
+};
+const headingInk = inkFor(3);
+const smallHeadingInk = inkFor(4.5);
 
 // The closing image card near the end of the story reuses the cover and
 // logo, drawn by CSS (it is decorative), so pass them in as variables.
@@ -86,6 +90,7 @@ const closingLogo = data.logo ? await getImage({ src: data.logo }) : undefined;
 const themeStyle = [
   `--case-accent: ${theme.accent}`,
   `--case-heading: ${headingInk}`,
+  `--case-heading-small: ${smallHeadingInk}`,
   `--case-dark: ${theme.dark}`,
   `--case-light: ${theme.light}`,
   `--case-cover: url(${closingCover.src})`,
@@ -802,6 +807,7 @@ const jsonLd = [
   .case-story :global(.case-band) {
     --band-text: var(--case-dark);
     --band-heading: var(--case-heading);
+    --band-heading-small: var(--case-heading-small);
     --band-strong: var(--case-dark);
     --band-link: var(--case-dark);
     position: relative;
@@ -821,6 +827,7 @@ const jsonLd = [
   .case-story :global(.case-band:is([data-tone='accent'], [data-tone='dark'])) {
     --band-text: rgb(255 255 255 / 0.85);
     --band-heading: var(--color-white);
+    --band-heading-small: var(--color-white);
     --band-strong: var(--color-white);
     --band-link: var(--color-mint);
     background-color: var(--case-accent);
