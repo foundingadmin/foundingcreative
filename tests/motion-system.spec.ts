@@ -12,7 +12,7 @@ test('sticky CTA slides up past the hero, hides near the footer, and can be clos
 
   await page.mouse.wheel(0, 1600);
   await expect(bar).toBeVisible();
-  await expect(bar.getByRole('link', { name: /Let's talk/ })).toHaveAttribute('href', '/coffee/');
+  await expect(bar.getByRole('link', { name: /Let's talk/ })).toHaveAttribute('href', '/coffee-30/');
 
   await page.locator('footer').scrollIntoViewIfNeeded();
   await expect(bar).toBeHidden();

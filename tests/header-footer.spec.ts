@@ -53,7 +53,7 @@ test.describe('desktop header', () => {
     ]) {
       await expect(nav.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
     }
-    await expect(page.getByRole('banner').getByRole('link', { name: "Let's talk" })).toHaveAttribute('href', '/coffee/');
+    await expect(page.getByRole('banner').getByRole('link', { name: "Let's talk" })).toHaveAttribute('href', '/coffee-30/');
     await expect(page.getByRole('button', { name: 'Menu', exact: true })).toBeHidden();
   });
 });
@@ -64,10 +64,7 @@ test.describe('mobile header', () => {
   test('menu opens as a dialog, expands Services, and closes with Escape', async ({ page }) => {
     await page.goto('/');
     const menuButton = page.getByRole('button', { name: 'Menu', exact: true });
-    await expect(page.getByRole('link', { name: 'Book a Meeting' })).toHaveAttribute(
-      'href',
-      /^https:\/\/calendar\.google\.com\/calendar\/appointments\/schedules\//,
-    );
+    await expect(page.getByRole('link', { name: 'Book a Meeting' })).toHaveAttribute('href', '/coffee-30/');
 
     await menuButton.click();
     const dialog = page.getByRole('dialog', { name: 'Menu', exact: true });

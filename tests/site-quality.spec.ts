@@ -53,7 +53,7 @@ test('internal links all resolve', async ({ page }) => {
 
   const broken: string[] = [];
   for (const href of links) {
-    if (!href || href === '/coffee/' || href === '/feed/') continue; // Vercel-only redirect and rewrite
+    if (!href || href === '/coffee/' || href === '/coffee-30/' || href === '/feed/') continue; // Vercel-only redirect and rewrite
     const response = await page.request.get(href, { maxRedirects: 0 });
     if (response.status() >= 400) broken.push(`${href}: ${response.status()}`);
   }

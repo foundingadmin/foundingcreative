@@ -67,4 +67,4 @@ Every initiative we take is “one more” step toward a creative system that sc
 
 Your company is our company. Let us craft a creative system that does the heavy lifting for you, and for all the tools in your quiver, including the AI-driven workhorses.
 
-Ready to build a foundation that lasts? [Let’s talk.](https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ05BDuPiNgyfpK6HRFzchDUrBoX2SjOj_dGFp47_xWtYoovrxOv1kLTSdDIoXCudPLii9WVIFpX)
+Ready to build a foundation that lasts? [Let’s talk.](/coffee-30/)
