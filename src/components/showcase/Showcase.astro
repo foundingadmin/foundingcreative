@@ -48,13 +48,13 @@ const inline = (text: string) =>
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
 
 const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-/** Black or white, whichever reads better on the swatch. */
+/** Black or white, whichever has more contrast on the swatch (the two cross at a luminance of about 0.18). */
 const inkOn = (hex: string) => {
   const [r, g, b] = rgb(hex).map((v) => {
     const c = v / 255;
     return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
   });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.3 ? 'var(--color-black)' : 'var(--color-white)';
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179 ? 'var(--color-black)' : 'var(--color-white)';
 };
 
 // Single visuals and rows of two stop at 1500px wide (see .show__contained
@@ -418,7 +418,7 @@ const sizesFor = (count: number) =>
 
   .show__points h3 {
     margin: 0 0 var(--space-2xs);
-    color: var(--band-heading);
+    color: var(--band-heading-small, var(--band-heading));
     font-size: var(--font-size-h6);
   }
 
@@ -567,7 +567,8 @@ const sizesFor = (count: number) =>
     padding-block: clamp(2rem, 6vw, 5rem);
   }
 
-  .show__logo :global(img) {
+  /* .show ahead of it outranks .case-story img (width: 100%) on the page */
+  .show .show__logo :global(img) {
     display: block;
     width: min(34rem, 70vw);
     height: auto;
@@ -648,7 +649,8 @@ const sizesFor = (count: number) =>
     font-size: var(--font-size-xs);
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    opacity: 0.8;
+    /* 0.9 keeps dark ink on pale tiles (Storm on Mist) above AA 4.5:1 */
+    opacity: 0.9;
   }
 
   /* Type specimen */
