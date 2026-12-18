@@ -1,24 +1,25 @@
 ---
 import Img from '../../components/Img.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import CtaSection from '../../components/CtaSection.astro';
 import StatCards from '../../components/StatCards.astro';
 import ClientLogos from '../../components/ClientLogos.astro';
 import Icon from '../../components/Icon.astro';
 import { team } from '../../data/team';
 import { testimonials } from '../../data/testimonials';
 import { pages } from '../../data/seo';
-import LineArt from '../../components/LineArt.astro';
 import HeroBackdrop from '../../components/HeroBackdrop.astro';
-import builderSvg from '../../assets/pages/about-builder-illustration.svg?raw';
+import PhotoCollage from '../../components/PhotoCollage.astro';
+import { aboutPhotos } from '../../data/about-photos';
+import { letsTalkHref } from '../../data/navigation';
+import { aboutCollageLead } from '../../lib/images';
 
 const people = team();
 
 const values = [
-  { title: 'Clarity over chaos', text: 'Solutions rooted in structure and strategy' },
-  { title: 'Relationships first', text: 'We work with people, not logos' },
-  { title: 'Creative systems', text: 'Always building together to drive outcomes' },
-  { title: 'Founding energy', text: 'Every project is a chance for something big' },
+  { title: 'Clarity over chaos', text: 'Solutions rooted in structure and strategy.' },
+  { title: 'Relationships first', text: 'We work with people, not logos.' },
+  { title: 'Creative systems', text: 'Always building together to drive outcomes.' },
+  { title: 'Founding energy', text: 'Every project is a chance for something big.' },
 ];
 
 const engagements = [
@@ -49,13 +50,21 @@ const engagements = [
   },
 ];
 
-// 2025 in numbers, above the client words.
-const yearStats = [
-  { value: '28', label: 'clients' },
-  { value: '800+', label: 'tasks delivered' },
+// The numbers panel. Update the year and the four figures together.
+const statsYear = '2025';
+const stats = [
+  { value: '28', label: 'clients served' },
+  { value: '800+', label: 'assets delivered' },
   { value: '3,000+', label: 'hours of creative' },
-  { value: '73%', label: 'of proposals won' },
+  { value: '73%', label: 'win rate on proposals' },
 ];
+// Optional second row of project-type counts (websites launched, brands
+// created...). Renders only when it has entries; add real figures only.
+const breakdown: { value: string; label: string }[] = [];
+
+// Tile a is the LCP image once its photo exists; preload the same file.
+const leadPhoto = aboutPhotos.find((photo) => photo.area === 'a')?.src;
+const lcpImage = leadPhoto && { src: leadPhoto, ...aboutCollageLead };
 
 const { description } = pages['/about-us/'];
 const jsonLd = {
@@ -76,44 +85,35 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout jsonLd={jsonLd}>
-  <!-- Hero: the homepage's four-color gradient under the wave and a dark veil -->
+<BaseLayout jsonLd={jsonLd} lcpImage={lcpImage}>
+  <!-- Hero: headline over the gradient backdrop, then the team photo wall -->
   <section class="about-hero under-header" aria-labelledby="about-title">
     <HeroBackdrop />
-    <div class="container">
-      <div class="about-hero__head" data-intro>
-        <h1 id="about-title">About us</h1>
-        <p class="about-hero__lead">Sustainable growth begins with a solid foundation.</p>
-      </div>
-      <div class="about-hero__grid">
-        <div data-intro="left">
-          <p class="about-hero__intro">
-            Brought together from a desire to offer up the missing middle ground. A ground where holistic creative strategies
-            are developed not just as one-offs, but as one-mores.
-          </p>
-          <p class="about-hero__statement">
-            Every initiative is one more step towards foundational creative systems that scale with your business.
-          </p>
-        </div>
-        <LineArt svg={builderSvg} mode="draw" class="about-hero__builder" />
-      </div>
+    <div class="container about-hero__head" data-intro>
+      <p class="eyebrow">About <em>us</em></p>
+      <h1 id="about-title">Good people building great foundations.</h1>
+      <p class="about-hero__lead">A small, senior-led studio built for driven teams looking to raise their flag.</p>
+      <p class="about-hero__meta">Denver, CO&nbsp;&nbsp;·&nbsp;&nbsp;Chattanooga, TN</p>
     </div>
+    <PhotoCollage photos={aboutPhotos} />
   </section>
 
-  <!-- White band: the team, what we stand for, and who we've worked with -->
+  <!-- White band: intro, values, how we work, team, numbers, client words, logos -->
   <div class="about-light curve-top curve-bottom">
-    <!-- Our story, with "The Founding difference" from the Creative GTM deck -->
-    <section class="container section story" aria-labelledby="story-heading">
+    <!-- Intro, with "The Founding difference" split from the Creative GTM deck -->
+    <section class="container section story" aria-labelledby="intro-heading">
       <div class="story__text" data-reveal>
-        <p class="eyebrow">Our <em>story</em></p>
-        <h2 id="story-heading">The missing middle ground</h2>
+        <h2 id="intro-heading">Senior talent, start to finish.</h2>
         <p class="section__lead">
-          Josh Titus and Tyler Lukey started Founding Creative in 2024 for the teams stuck between bloated agencies and
-          scattered freelancers. We work from Denver and Chattanooga with clients across the US.
+          Josh Titus and Tyler Lukey launched Founding Creative in 2024 to focus on the part of the job they actually enjoy:
+          making smart, durable creative work alongside great clients. By keeping our team lean, we ensure more of every hour
+          goes straight into strategy, design, and development rather than layers of management. You work directly with the
+          founders and senior-level designers from start to finish, walking away with a cohesive brand and web system
+          designed to grow with your business.
         </p>
-        <p>
-          You work with the founders directly. No layers of account executives, producers, and art directors between your
-          idea and the people making it, so more of every hour goes into the work.
+        <p class="story__location">
+          <Icon name="map-pin" size={18} />
+          Based in Denver and Chattanooga, working with teams across the US.
         </p>
       </div>
       <figure class="story__split" data-reveal>
@@ -137,40 +137,6 @@ const jsonLd = {
       </figure>
     </section>
 
-    <section class="container section" aria-labelledby="team-heading">
-      <div class="section__intro about-light__intro">
-        <p class="eyebrow">Our <em>team</em></p>
-        <h2 id="team-heading">Built by creatives. Backed by strategy.</h2>
-        <p class="section__lead">
-          With too many businesses stuck between bloated agencies and scattered freelancers, we built the creative agency we
-          always wished existed.
-        </p>
-      </div>
-      <ul class="team" data-reveal-stagger>
-        {
-          people.map((person) => (
-            <li class="person">
-              <div class="person__photo">
-                <Img
-                  src={person.photo}
-                  alt={`${person.name}, ${person.role}`}
-                  widths={[320, 640]}
-                  sizes="(max-width: 600px) 80vw, 300px"
-                />
-                <a class="person__linkedin" href={person.linkedin}>
-                  <Icon name="linkedin" size={20} />
-                  <span class="visually-hidden">{person.name} on LinkedIn</span>
-                </a>
-              </div>
-              <h3>{person.name}</h3>
-              <p>{person.role}</p>
-              {person.bio && <p class="person__bio">{person.bio}</p>}
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-
     <section class="container section values-section" aria-labelledby="values-heading">
       <h2 id="values-heading" class="values__heading" data-reveal>What we stand for</h2>
       <dl class="values" data-reveal-stagger>
@@ -188,12 +154,11 @@ const jsonLd = {
       </dl>
     </section>
 
-    <!-- How we work: the three engagement models (moved here from the homepage) -->
+    <!-- How we work: the three engagement models -->
     <section class="engagement-band" aria-labelledby="engagement-heading">
       <div class="container section">
         <div class="section__intro section__intro--split">
           <div>
-            <p class="eyebrow">How we <em>work</em></p>
             <h2 id="engagement-heading">Built to fit your process</h2>
             <p class="section__lead">
               Every team works differently. Which is why we designed our engagement models to match. Whether you need a
@@ -201,7 +166,7 @@ const jsonLd = {
             </p>
           </div>
           <a class="button button--dark" href="/contact-us/">
-            Find the right fit<span class="visually-hidden">: contact us about an engagement</span>
+            Let's get started<span class="visually-hidden">: send us a message</span>
             <Icon name="arrow-up-right" size={16} />
           </a>
         </div>
@@ -237,17 +202,56 @@ const jsonLd = {
       </div>
     </section>
 
-    <!-- 2025 in numbers (moved here from the homepage), as light cards -->
-    <section class="container section year-stats" aria-labelledby="year-stats-heading" data-reveal>
-      <h2 id="year-stats-heading" class="year-stats__label">2025 in numbers</h2>
-      <StatCards stats={yearStats} />
+    <section class="container section" aria-labelledby="team-heading">
+      <div class="section__intro about-light__intro">
+        <h2 id="team-heading">Meet the team</h2>
+      </div>
+      <ul class="team" data-reveal-stagger>
+        {
+          people.map((person) => (
+            <li class="person">
+              <div class="person__photo">
+                <Img
+                  src={person.photo}
+                  alt={`${person.name}, ${person.role}`}
+                  widths={[320, 640]}
+                  sizes="(max-width: 600px) 80vw, 300px"
+                />
+                <a class="person__linkedin" href={person.linkedin}>
+                  <Icon name="linkedin" size={20} />
+                  <span class="visually-hidden">{person.name} on LinkedIn</span>
+                </a>
+              </div>
+              <h3>{person.name}</h3>
+              <p>{person.role}</p>
+              {person.bio && <p class="person__bio">{person.bio}</p>}
+            </li>
+          ))
+        }
+      </ul>
     </section>
+
+    <!-- Our experience in numbers: the dark feature panel -->
+    <div class="container section">
+      <section class="stats-panel" aria-labelledby="stats-heading" data-reveal>
+        <h2 id="stats-heading">Our experience in numbers</h2>
+        <p class="stats-panel__year">{statsYear} at a glance</p>
+        <StatCards stats={stats} variant="band" />
+        {
+          breakdown.length > 0 && (
+            <div class="stats-panel__breakdown">
+              <StatCards stats={breakdown} variant="band" />
+            </div>
+          )
+        }
+      </section>
+    </div>
 
     <!-- Client words, from the old WordPress testimonial pages -->
     <section class="container section" aria-labelledby="testimonials-heading">
       <div class="section__intro about-light__intro" data-reveal>
-        <p class="eyebrow">Client <em>words</em></p>
-        <h2 id="testimonials-heading">What working with us is like</h2>
+        <h2 id="testimonials-heading">Proof is in the partnership.</h2>
+        <p class="section__lead">Hear from the teams we build with.</p>
       </div>
       <ul class="quotes" data-reveal-stagger>
         {
@@ -275,7 +279,19 @@ const jsonLd = {
     </section>
   </div>
 
-  <CtaSection heading="Let's build your foundation" text="Tell us where you're headed and we'll help you get there." />
+  <!-- A slim closing strip: the footer's message form sits right below it -->
+  <section class="cta-strip holo-bg" aria-labelledby="about-cta-heading">
+    <div class="container cta-strip__inner" data-reveal>
+      <h2 id="about-cta-heading">Tell us where you're headed, and we'll help you get there.</h2>
+      <div class="cta-strip__action">
+        <p>Ready to rock? Snag time with us.</p>
+        <a class="button button--primary" href={letsTalkHref} data-cta-location="about-cta">
+          Let's talk<span class="visually-hidden">, book a call</span>
+          <Icon name="arrow-up-right" size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
@@ -287,46 +303,28 @@ const jsonLd = {
   }
 
   .about-hero__head {
-    margin-bottom: var(--space-2xl);
     text-align: center;
   }
 
   .about-hero h1 {
-    margin-bottom: var(--space-sm);
+    max-width: 18ch;
+    margin: 0 auto var(--space-sm);
     text-shadow: var(--text-glow);
-  }
-
-  .about-hero__lead {
-    margin: 0;
-    font-size: var(--font-size-eyebrow);
-    font-weight: var(--font-weight-semibold);
-  }
-
-  .about-hero__grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: var(--space-2xl);
-  }
-
-  .about-hero__intro {
-    margin-bottom: var(--space-lg);
-    font-size: var(--font-size-lg);
-    font-weight: var(--font-weight-regular);
-  }
-
-  .about-hero__statement {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: var(--font-size-h4);
-    letter-spacing: var(--tracking-display);
-    line-height: var(--line-height-snug);
     text-wrap: balance;
   }
 
-  .about-hero :global(.about-hero__builder) {
-    justify-self: center;
-    width: min(100%, 25rem);
+  .about-hero__lead {
+    max-width: 40rem;
+    margin: 0 auto var(--space-xs);
+    font-size: var(--font-size-eyebrow);
+    font-weight: var(--font-weight-semibold);
+    text-wrap: balance;
+  }
+
+  .about-hero__meta {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
   }
 
   /* ===== White band ===== */
@@ -341,22 +339,13 @@ const jsonLd = {
     text-align: center;
   }
 
+  .about-light h2 {
+    text-wrap: balance;
+  }
+
   .about-light .section__lead {
     margin-inline: auto;
     color: var(--color-neutral-dark);
-  }
-
-  /* The white eyebrow and its pearl accent word vanish on white, so here
-   * they go ink with a deep mint accent */
-  .about-light .eyebrow {
-    color: var(--color-night);
-  }
-
-  .about-light .eyebrow :global(em) {
-    background: none;
-    -webkit-text-fill-color: currentColor;
-    color: var(--color-mint-darker);
-    text-shadow: none;
   }
 
   .team {
@@ -449,6 +438,16 @@ const jsonLd = {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     gap: var(--space-2xl);
     align-items: center;
+  }
+
+  .story__location {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    margin: var(--space-md) 0 0;
+    color: var(--color-neutral-dark);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
   }
 
   .story__split {
@@ -641,44 +640,46 @@ const jsonLd = {
     transform: translate(2px, -2px);
   }
 
-  /* ===== 2025 in numbers: the stat cards, relit for white ===== */
-  .year-stats {
-    --accent: var(--color-mint-darker);
-    padding-block: 0;
+  /* ===== Our experience in numbers: a dark panel inside the white band ===== */
+  .stats-panel {
+    padding: var(--space-2xl) var(--space-xl);
+    border-radius: var(--radius-card);
+    background:
+      radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--color-holo-mint) 28%, transparent), transparent 45%),
+      radial-gradient(circle at 0% 100%, color-mix(in srgb, var(--color-lavender) 18%, transparent), transparent 40%),
+      var(--color-night);
+    color: var(--color-text);
   }
 
-  .year-stats__label {
-    margin: 0 0 var(--space-sm);
-    color: var(--color-neutral-dark);
-    font-family: var(--font-body);
+  .stats-panel h2 {
+    margin: 0;
+    color: var(--color-white);
+    font-size: var(--font-size-h3);
+    font-weight: var(--font-weight-regular);
+  }
+
+  .stats-panel__year {
+    margin: var(--space-2xs) 0 var(--space-xl);
+    color: var(--color-mint);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-semibold);
-    letter-spacing: normal;
-    text-align: center;
   }
 
-  .year-stats :global(.stats) {
-    grid-template-columns: repeat(4, 1fr);
+  .stats-panel :global(.stats--band .stat__value) {
+    background: var(--holo-radial);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
-  .year-stats :global(.stat) {
-    border-color: rgb(0 4 7 / 0.12);
-    background-color: rgb(0 4 7 / 0.03);
-    backdrop-filter: none;
+  .stats-panel__breakdown {
+    margin-top: var(--space-lg);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--color-border);
   }
 
-  .year-stats :global(.stat:hover) {
-    border-color: rgb(0 4 7 / 0.3);
-  }
-
-  .year-stats :global(.stat__value) {
-    text-shadow: none;
-  }
-
-  @media (max-width: 977px) {
-    .year-stats :global(.stats) {
-      grid-template-columns: 1fr 1fr;
-    }
+  .stats-panel__breakdown :global(.stats--band .stat__value) {
+    font-size: var(--font-size-h3);
   }
 
   /* Client quotes: a masonry-ish set of cards */
@@ -720,10 +721,6 @@ const jsonLd = {
     .story {
       grid-template-columns: minmax(0, 1fr);
     }
-  }
-
-  .values-section {
-    padding-top: 0;
   }
 
   .values__heading {
@@ -780,11 +777,44 @@ const jsonLd = {
     color: var(--color-neutral-dark);
   }
 
+  /* ===== Closing strip ===== */
+  .cta-strip {
+    padding-block: var(--space-xl);
+  }
+
+  .cta-strip__inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-lg) var(--space-xl);
+  }
+
+  .cta-strip h2 {
+    max-width: 22ch;
+    margin: 0;
+    font-size: var(--font-size-h4);
+    text-wrap: balance;
+  }
+
+  .cta-strip__action {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm) var(--space-md);
+  }
+
+  .cta-strip__action p {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+  }
+
   /* ===== Small screens ===== */
   @media (max-width: 977px) {
-    .about-hero__grid {
-      grid-template-columns: 1fr;
-      gap: var(--space-xl);
+    .cta-strip__inner {
+      flex-direction: column;
+      align-items: flex-start;
     }
 
     .team {
@@ -800,6 +830,10 @@ const jsonLd = {
     .team,
     .values {
       grid-template-columns: 1fr;
+    }
+
+    .stats-panel {
+      padding: var(--space-xl) var(--space-md);
     }
   }
 </style>

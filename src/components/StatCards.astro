@@ -4,14 +4,16 @@
 // the HTML, so search engines, screen readers, and reduced-motion visitors
 // get it as is.
 
+// `band` drops the cards for hairline dividers, for a stat row on a dark panel.
 interface Props {
   stats: { value: string; label: string; source?: string }[];
+  variant?: 'cards' | 'band';
 }
 
-const { stats } = Astro.props;
+const { stats, variant = 'cards' } = Astro.props;
 ---
 
-<dl class="stats" data-reveal-stagger>
+<dl class:list={['stats', `stats--${variant}`]} data-reveal-stagger>
   {
     stats.map((stat) => (
       <div class="stat">
@@ -40,16 +42,19 @@ const { stats } = Astro.props;
           if (!entry.isIntersecting) continue;
           observer.unobserve(entry.target);
           const el = entry.target as HTMLElement;
-          // "75%", "2x", "1000+": count the number, keep what follows it.
-          const [, number, suffix] = el.dataset.count!.match(/^(\d+)(.*)$/) ?? [];
+          // "75%", "2x", "3,000+": count the number, keep what follows it.
+          // Commas are thousands separators, put back on every tick.
+          const [, number, suffix] = el.dataset.count!.match(/^(\d[\d,]*)(.*)$/) ?? [];
           if (!number) continue;
-          const target = Number(number);
+          const target = Number(number.replace(/,/g, ''));
+          const grouped = number.includes(',');
           const start = performance.now();
           const duration = 1400;
           const tick = (now: number) => {
             const t = Math.min(1, (now - start) / duration);
             const eased = 1 - (1 - t) ** 3;
-            el.textContent = `${Math.round(target * eased)}${suffix}`;
+            const current = Math.round(target * eased);
+            el.textContent = `${grouped ? current.toLocaleString('en-US') : current}${suffix}`;
             if (t < 1) requestAnimationFrame(tick);
           };
           requestAnimationFrame(tick);
@@ -116,9 +121,65 @@ const { stats } = Astro.props;
     color: var(--color-white);
   }
 
+  /* Band: big numerals on hairlines, no cards */
+  .stats--band {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  .stats--band .stat {
+    padding: var(--space-md) var(--space-lg);
+    border: 0;
+    border-left: 1px solid var(--color-border);
+    border-radius: 0;
+    background: none;
+    backdrop-filter: none;
+  }
+
+  .stats--band .stat:first-child {
+    border-left: 0;
+  }
+
+  .stats--band .stat__value {
+    font-family: var(--font-display);
+    font-size: var(--font-size-h1);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-heading);
+    text-shadow: none;
+  }
+
+  .stats--band .stat__label {
+    margin-top: var(--space-2xs);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-md);
+  }
+
+  @media (max-width: 977px) {
+    .stats--band {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .stats--band .stat:nth-child(odd) {
+      border-left: 0;
+    }
+
+    .stats--band .stat:nth-child(n + 3) {
+      border-top: 1px solid var(--color-border);
+    }
+  }
+
   @media (max-width: 600px) {
     .stats {
       grid-template-columns: 1fr;
+    }
+
+    .stats--band .stat {
+      padding-inline: 0;
+      border-left: 0;
+    }
+
+    .stats--band .stat:nth-child(n + 2) {
+      border-top: 1px solid var(--color-border);
     }
   }
 </style>
