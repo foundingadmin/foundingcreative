@@ -34,4 +34,8 @@ export interface LcpImage {
 export const heroBackdrop = { widths: [640, 960, 1280, 1920], sizes: '100vw' };
 export const wipeSlide = { widths: [560, 1120], sizes: '(max-width: 977px) 92vw, 560px' };
 export const postCover = { widths: [640, 960, 1280, 1920], sizes: '(max-width: 1200px) 100vw, 1140px' };
+export const aboutCollageLead = {
+  widths: [480, 720, 960, 1280],
+  sizes: '(max-width: 600px) 70vw, (max-width: 977px) 46vw, 34vw',
+};
 export const caseCover = { widths: [640, 960, 1280, 1920], sizes: '(max-width: 1240px) 100vw, 1200px' };
