@@ -180,7 +180,7 @@ test('service work slider steps through projects with its buttons', async ({ pag
   await expect(slider.getByRole('button', { name: 'Next project' })).toBeDisabled();
 });
 
-test('About tells the story, shows client words, logos and a CTA', async ({ page }) => {
+test('About tells the story, shows client words and logos', async ({ page }) => {
   await page.goto('/about-us/');
   await expect(page.getByRole('heading', { level: 1, name: 'Good people building great foundations.' })).toBeVisible();
   const h2s = await page.locator('main h2').allTextContents();
@@ -191,15 +191,13 @@ test('About tells the story, shows client words, logos and a CTA', async ({ page
     'Meet the team',
     'Our experience in numbers',
     'Proof is in the partnership.',
-    "Tell us where you're headed, and we'll help you get there.",
   ]);
   await expect(page.locator('.split-bar dt')).toHaveText(['Founding Creative', 'Traditional agency']);
   const quotes = page.locator('.quote figcaption strong');
   await expect(quotes).toHaveText(['Jon Ciotti', 'John Keen', 'DeAnna Miller', 'Paige Isovitsch', 'Brooke McPoyle']);
   await expect(page.getByRole('region', { name: "Brands we've worked with" })).toBeAttached();
-  const cta = page.locator('.cta-strip a.button--primary');
-  await expect(cta).toHaveAttribute('href', '/coffee-30/');
-  await expect(cta).toHaveAttribute('data-cta-location', 'about-cta');
+  // No closing CTA: the footer's message form follows the logos directly.
+  await expect(page.locator('main .cta, main .cta-strip')).toHaveCount(0);
 });
 
 test('StatCards count up comma values without losing the grouping', async ({ page }) => {

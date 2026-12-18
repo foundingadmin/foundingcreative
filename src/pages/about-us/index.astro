@@ -10,7 +10,6 @@ import { pages } from '../../data/seo';
 import HeroBackdrop from '../../components/HeroBackdrop.astro';
 import PhotoCollage from '../../components/PhotoCollage.astro';
 import { aboutPhotos } from '../../data/about-photos';
-import { letsTalkHref } from '../../data/navigation';
 import { aboutCollageLead } from '../../lib/images';
 
 const people = team();
@@ -278,20 +277,6 @@ const jsonLd = {
       <ClientLogos />
     </section>
   </div>
-
-  <!-- A slim closing strip: the footer's message form sits right below it -->
-  <section class="cta-strip holo-bg" aria-labelledby="about-cta-heading">
-    <div class="container cta-strip__inner" data-reveal>
-      <h2 id="about-cta-heading">Tell us where you're headed, and we'll help you get there.</h2>
-      <div class="cta-strip__action">
-        <p>Ready to rock? Snag time with us.</p>
-        <a class="button button--primary" href={letsTalkHref} data-cta-location="about-cta">
-          Let's talk<span class="visually-hidden">, book a call</span>
-          <Icon name="arrow-up-right" size={16} />
-        </a>
-      </div>
-    </div>
-  </section>
 </BaseLayout>
 
 <style>
@@ -777,46 +762,8 @@ const jsonLd = {
     color: var(--color-neutral-dark);
   }
 
-  /* ===== Closing strip ===== */
-  .cta-strip {
-    padding-block: var(--space-xl);
-  }
-
-  .cta-strip__inner {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-lg) var(--space-xl);
-  }
-
-  .cta-strip h2 {
-    max-width: 22ch;
-    margin: 0;
-    font-size: var(--font-size-h4);
-    text-wrap: balance;
-  }
-
-  .cta-strip__action {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-sm) var(--space-md);
-  }
-
-  .cta-strip__action p {
-    margin: 0;
-    font-size: var(--font-size-lg);
-    font-weight: var(--font-weight-semibold);
-  }
-
   /* ===== Small screens ===== */
   @media (max-width: 977px) {
-    .cta-strip__inner {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
     .team {
       grid-template-columns: repeat(2, 1fr);
     }
