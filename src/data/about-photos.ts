@@ -30,40 +30,16 @@ export interface CollagePhoto {
 }
 
 const tiles: Omit<CollagePhoto, 'src'>[] = [
-  {
-    area: 'a',
-    name: 'team-laptops',
-    alt: 'Two teammates laughing over their laptops at a shared desk',
-  },
-  {
-    area: 'b',
-    name: 'team-break',
-    alt: 'Two teammates relaxing on bean bags during a break',
-  },
-  {
-    area: 'c',
-    name: 'team-conversation',
-    alt: 'Three teammates sharing a laugh in conversation',
-  },
-  {
-    area: 'd',
-    name: 'team-kitchen',
-    alt: 'The team gathered around the kitchen table over coffee',
-  },
-  {
-    area: 'e',
-    name: 'team-outdoors',
-    alt: 'Teammates talking at an outdoor gathering',
-  },
-  {
-    area: 'f',
-    name: 'focus-booth',
-    alt: 'A designer working in a quiet focus booth',
-  },
+  { area: 'a', name: 'team-laptops', alt: 'Two teammates laughing at something on a laptop on a living-room sofa' },
+  { area: 'b', name: 'team-break', alt: 'Two teammates laughing over coffee by a tall loft window' },
+  { area: 'c', name: 'team-conversation', alt: 'Three teammates sharing a laugh over coffee at a worktable' },
+  { area: 'd', name: 'team-kitchen', alt: 'The team laughing over breakfast at a long wooden table during an offsite' },
+  { area: 'e', name: 'team-outdoors', alt: 'Three teammates talking on a patio under string lights' },
+  { area: 'f', name: 'focus-booth', alt: 'A designer sketching on a tablet at a desk by the window' },
   {
     area: 'g',
     name: 'workshop',
-    alt: 'A teammate leading a whiteboard workshop',
+    alt: 'A teammate walking two others through sticky notes and wireframes on a whiteboard',
   },
 ];
 

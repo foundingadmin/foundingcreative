@@ -104,6 +104,14 @@ const desktopShare: Record<CollagePhoto['area'], string> = {
       var(--color-glass-ink);
   }
 
+  /* The lead photo is the page's LCP: it slides up with the others but never
+   * fades, because an image at opacity 0 does not count as painted. */
+  @media (prefers-reduced-motion: no-preference) {
+    .collage[data-intro] > .collage__tile--a {
+      animation-name: intro-rise;
+    }
+  }
+
   .collage__tile--a { grid-area: 2 / 3 / 12 / 11; }
   .collage__tile--b { grid-area: 1 / 11 / 9 / 15; }
   .collage__tile--c { grid-area: 3 / 15 / 9 / 19; }
