@@ -199,7 +199,7 @@ test('About tells the story, shows client words and logos', async ({ page }) => 
     'Jordan P. Goldman, Esq.',
     'Jon Ciotti',
     'Paige Isovitsch',
-    'John Keen',
+    'Jon Kneen',
     'Barak Zitron',
     'Patrick Scheri',
   ]);

@@ -316,8 +316,21 @@ const initials = (name: string) =>
     font-size: var(--font-size-sm);
   }
 
+  /* In a narrow tile the name and role drop below the avatar instead of
+     squeezing into a thin column beside it. */
+  .tile__person {
+    flex-wrap: wrap;
+  }
+
+  /* <picture> takes no box (global.css), so its <source> tags would become
+     empty flex items and push the avatar in by two gaps. */
+  .tile__person :global(source) {
+    display: none;
+  }
+
   .tile__person span {
     display: grid;
+    flex: 1 1 12rem;
   }
 
   .tile:not(.tile--holo) .tile__person span {
