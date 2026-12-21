@@ -180,14 +180,31 @@ test('service work slider steps through projects with its buttons', async ({ pag
   await expect(slider.getByRole('button', { name: 'Next project' })).toBeDisabled();
 });
 
-test('About tells the story, shows client words, logos and a CTA', async ({ page }) => {
+test('About tells the story, shows client words and logos', async ({ page }) => {
   await page.goto('/about-us/');
-  await expect(page.getByRole('heading', { level: 2, name: 'The missing middle ground' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Good people building great foundations.' })).toBeVisible();
+  const h2s = await page.locator('main h2').allTextContents();
+  expect(h2s.map((t) => t.trim())).toEqual([
+    'Senior talent, start to finish.',
+    'What we stand for',
+    'Built to fit your process',
+    'Meet the team',
+    'Our experience in numbers',
+    'Proof is in the partnership.',
+  ]);
   await expect(page.locator('.split-bar dt')).toHaveText(['Founding Creative', 'Traditional agency']);
   const quotes = page.locator('.quote figcaption strong');
   await expect(quotes).toHaveText(['Jon Ciotti', 'John Keen', 'DeAnna Miller', 'Paige Isovitsch', 'Brooke McPoyle']);
   await expect(page.getByRole('region', { name: "Brands we've worked with" })).toBeAttached();
-  await expect(page.getByRole('heading', { level: 2, name: "Let's build your foundation" })).toBeVisible();
+  // No closing CTA: the footer's message form follows the logos directly.
+  await expect(page.locator('main .cta, main .cta-strip')).toHaveCount(0);
+});
+
+test('StatCards count up comma values without losing the grouping', async ({ page }) => {
+  await page.goto('/about-us/');
+  const value = page.locator('.stats-panel .stat__value').nth(2);
+  await value.scrollIntoViewIfNeeded();
+  await expect(value).toHaveText('3,000+');
 });
 
 test('selecting text in a post offers to share it', async ({ page }) => {

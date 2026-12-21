@@ -1,0 +1,179 @@
+---
+import Img from './Img.astro';
+import { aboutCollageLead } from '../lib/images';
+import type { CollagePhoto } from '../data/about-photos';
+
+// An asymmetric wall of rounded photos under a hero's headline: two large
+// anchor tiles (a, g) and five smaller ones staggered around them. Tablets
+// get a two-up stack without tile e, phones a swipeable row. Tile a is the
+// page's LCP image, so it loads eagerly with the same widths and sizes as the
+// page's preload. A tile whose photo is missing renders as a placeholder.
+
+interface Props {
+  photos: CollagePhoto[];
+  label?: string;
+}
+
+const { photos, label = 'Photos of the Founding Creative team' } = Astro.props;
+const hasPhotos = photos.some((photo) => photo.src);
+
+// Rendered width of each tile on desktop, as a share of the viewport.
+const desktopShare: Record<CollagePhoto['area'], string> = {
+  a: '34vw',
+  b: '17vw',
+  c: '17vw',
+  d: '21vw',
+  e: '17vw',
+  f: '17vw',
+  g: '34vw',
+};
+---
+
+<ul
+  class:list={['collage', { 'collage--placeholder': !hasPhotos }]}
+  aria-label={hasPhotos ? label : undefined}
+  aria-hidden={hasPhotos ? undefined : 'true'}
+  tabindex={hasPhotos ? 0 : undefined}
+  data-intro
+>
+  {
+    photos.map((photo) => (
+      <li class={`collage__tile collage__tile--${photo.area}`}>
+        {photo.src ? (
+          photo.area === 'a' ? (
+            <Img src={photo.src} alt={photo.alt} {...aboutCollageLead} loading="eager" fetchpriority="high" />
+          ) : (
+            <Img
+              src={photo.src}
+              alt={photo.alt}
+              widths={[320, 480, 720, 960]}
+              sizes={`(max-width: 600px) 70vw, (max-width: 977px) 46vw, ${desktopShare[photo.area]}`}
+            />
+          )
+        ) : (
+          <span class="collage__placeholder" />
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .collage {
+    --collage-row: clamp(0.75rem, 1.2vw, 1.25rem);
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(24, minmax(0, 1fr));
+    grid-auto-rows: var(--collage-row);
+    gap: var(--space-sm);
+    width: min(100% - 2 * var(--container-gutter), 90rem);
+    margin: var(--space-2xl) auto 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .collage__tile {
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    transition:
+      transform 600ms var(--ease-out),
+      box-shadow 600ms var(--ease-out);
+  }
+
+  .collage__tile :global(img),
+  .collage__placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Until the photos arrive: frosted tiles with a soft holo wash */
+  .collage__placeholder {
+    border: 1px solid var(--color-border);
+    border-radius: inherit;
+    background:
+      radial-gradient(circle at 20% 15%, color-mix(in srgb, var(--color-holo-mint) 22%, transparent), transparent 60%),
+      var(--color-glass-ink);
+  }
+
+  .collage__tile--b .collage__placeholder,
+  .collage__tile--f .collage__placeholder {
+    background:
+      radial-gradient(circle at 80% 85%, color-mix(in srgb, var(--color-lavender) 26%, transparent), transparent 60%),
+      var(--color-glass-ink);
+  }
+
+  /* The lead photo is the page's LCP: it slides up with the others but never
+   * fades, because an image at opacity 0 does not count as painted. */
+  @media (prefers-reduced-motion: no-preference) {
+    .collage[data-intro] > .collage__tile--a {
+      animation-name: intro-rise;
+    }
+  }
+
+  .collage__tile--a { grid-area: 2 / 3 / 12 / 11; }
+  .collage__tile--b { grid-area: 1 / 11 / 9 / 15; }
+  .collage__tile--c { grid-area: 3 / 15 / 9 / 19; }
+  .collage__tile--d { grid-area: 1 / 19 / 9 / 24; }
+  .collage__tile--e { grid-area: 13 / 1 / 21 / 5; }
+  .collage__tile--f { grid-area: 12 / 5 / 21 / 9; }
+  .collage__tile--g { grid-area: 10 / 11 / 20 / 19; }
+
+  .collage:focus-visible {
+    outline: 2px solid var(--color-mint);
+    outline-offset: 4px;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .collage:not(.collage--placeholder) .collage__tile:hover {
+      box-shadow: 0 1.5rem 3rem rgb(0 4 7 / 0.35);
+      transform: translateY(-4px);
+    }
+  }
+
+  /* Tablet: a staggered two-up stack, without tile e */
+  @media (max-width: 977px) {
+    .collage {
+      --collage-row: 1rem;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .collage__tile--a { grid-area: 1 / 1 / 8 / 4; }
+    .collage__tile--b { grid-area: 2 / 4 / 10 / 7; }
+    .collage__tile--d { grid-area: 8 / 1 / 15 / 4; }
+    .collage__tile--g { grid-area: 10 / 4 / 16 / 7; }
+    .collage__tile--c { grid-area: 15 / 1 / 21 / 4; }
+    .collage__tile--f { grid-area: 16 / 4 / 23 / 7; }
+    .collage__tile--e { display: none; }
+  }
+
+  /* Phones: one swipeable row of all seven */
+  @media (max-width: 600px) {
+    .collage {
+      display: flex;
+      gap: var(--space-xs);
+      width: 100%;
+      margin-top: var(--space-xl);
+      padding-inline: var(--container-gutter);
+      overflow-x: auto;
+      scroll-padding-inline: var(--container-gutter);
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .collage::-webkit-scrollbar {
+      display: none;
+    }
+
+    .collage__tile {
+      flex: 0 0 70vw;
+      aspect-ratio: 4 / 5;
+      scroll-snap-align: start;
+    }
+
+    .collage__tile--e {
+      display: block;
+    }
+  }
+</style>
