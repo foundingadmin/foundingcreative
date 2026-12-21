@@ -84,7 +84,7 @@ test('About team members link to their own LinkedIn profiles', async ({ page }) 
 });
 
 test('line illustrations finish drawing in and stay hidden from screen readers', async ({ page }) => {
-  await page.goto('/fractional-creative/');
+  await page.goto('/contact-us/');
   const art = page.locator('.line-art').first();
   await expect(art.locator('svg')).toHaveAttribute('aria-hidden', 'true');
   await expect(art).toHaveClass(/is-revealed/);

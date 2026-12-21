@@ -2,11 +2,10 @@
 import Img from '../../components/Img.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroBackdrop from '../../components/HeroBackdrop.astro';
-import LineArt from '../../components/LineArt.astro';
 import FlagMark from '../../components/FlagMark.astro';
 import Icon from '../../components/Icon.astro';
-import ideaSvg from '../../assets/pages/idea-illustration.svg?raw';
-import growthSvg from '../../assets/pages/growth-chart-illustration.svg?raw';
+import teamMeeting from '../../assets/pages/fractional-team-meeting.jpeg';
+import workPod from '../../assets/pages/fractional-work-pod.jpeg';
 import buckitLogo from '../../assets/pages/buckit-logo-white.svg';
 import { letsTalkHref } from '../../data/navigation';
 import { pages } from '../../data/seo';
@@ -139,7 +138,14 @@ const jsonLd = [
           <p>This model offers:</p>
           <ul class="fc-list">{offers.map((item) => <li>{item}</li>)}</ul>
         </div>
-        <LineArt svg={ideaSvg} class="fc-intro__art" />
+        <div class="fc-photo fc-intro__art" data-reveal="right">
+          <Img
+            src={teamMeeting}
+            alt="The Founding Creative team talking through sketches and notes around a table"
+            widths={[480, 720, 960, 1280]}
+            sizes="(max-width: 977px) 92vw, 36rem"
+          />
+        </div>
       </div>
 
       <div class="fc-perks">
@@ -192,7 +198,14 @@ const jsonLd = [
       </div>
 
       <div class="fc-payoff">
-        <LineArt svg={growthSvg} class="fc-payoff__art" />
+        <div class="fc-photo fc-payoff__art" data-reveal="left">
+          <Img
+            src={workPod}
+            alt="A Founding Creative designer working on a laptop in a quiet work pod"
+            widths={[400, 600, 800, 1000]}
+            sizes="(max-width: 977px) 92vw, 26rem"
+          />
+        </div>
         <div data-reveal="right">
           <h2>What you get with Founding Creative</h2>
           <p>Choosing Founding Creative's fractional services means you gain:</p>
@@ -324,9 +337,23 @@ const jsonLd = [
     font-size: var(--font-size-lg);
   }
 
-  .fc-hero :global(.fc-intro__art) {
+  .fc-intro__art {
     justify-self: center;
-    width: min(100%, 32rem);
+    width: min(100%, 36rem);
+    aspect-ratio: 4 / 3;
+  }
+
+  /* Photos: rounded cards, cropped to fill their frame */
+  .fc-photo {
+    overflow: hidden;
+    border-radius: var(--radius-card);
+  }
+
+  .fc-photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   /* Bullets: small holographic dots by default, checks and crosses when
@@ -512,9 +539,10 @@ const jsonLd = [
     gap: var(--space-2xl);
   }
 
-  .fc-light :global(.fc-payoff__art) {
+  .fc-payoff__art {
     justify-self: center;
     width: min(100%, 26rem);
+    aspect-ratio: 4 / 5;
   }
 
   /* ===== Models table ===== */
