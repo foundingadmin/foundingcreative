@@ -65,6 +65,19 @@ const jsonLd = {
             loading="eager"
             fetchpriority="high"
           />
+          {featured.data.video && (
+            <video
+              class="featured__video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              data-src={featured.data.video}
+              data-ambient
+              aria-hidden="true"
+              tabindex="-1"
+            />
+          )}
         </div>
       )
     }
@@ -172,6 +185,22 @@ const jsonLd = {
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  /* The post's hero clip, when it has one, fades in over the cover (its
+   * first frame). motion.ts loads it after the page and skips reduced motion. */
+  .featured__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 600ms var(--ease-out);
+  }
+
+  .featured__video.is-playing {
+    opacity: 1;
   }
 
   /* A soft fade where the cover meets the text */
