@@ -18,8 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     # A warm image cache builds in about a minute. The limit is a backstop
     # for a cold cache (first run after a package-lock.json change), which
-    # re-encodes every image and takes 8 to 15 minutes on its own.
-    timeout-minutes: 25
+    # re-encodes every image: 16 minutes for the build step and 19 for the
+    # whole job on 2026-12-21.
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -65,7 +66,7 @@ jobs:
     name: Warm image cache
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
