@@ -13,7 +13,11 @@ interface Props {
 const { stats, variant = 'cards' } = Astro.props;
 ---
 
-<dl class:list={['stats', `stats--${variant}`]} data-reveal-stagger>
+<dl
+  class:list={['stats', `stats--${variant}`, { 'stats--two-up': stats.length >= 4 && stats.length % 2 === 0 }]}
+  style={`--stat-count: ${stats.length}`}
+  data-reveal-stagger
+>
   {
     stats.map((stat) => (
       <div class="stat">
@@ -121,9 +125,10 @@ const { stats, variant = 'cards' } = Astro.props;
     color: var(--color-white);
   }
 
-  /* Band: big numerals on hairlines, no cards */
+  /* Band: big numerals on hairlines, no cards. One column per figure; plain
+   * 1fr lets a long figure like 3,000+ take the room it needs. */
   .stats--band {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(var(--stat-count), 1fr);
     gap: 0;
   }
 
@@ -154,16 +159,21 @@ const { stats, variant = 'cards' } = Astro.props;
     font-size: var(--font-size-md);
   }
 
+  /* Tablet: four or six figures go two by two; three stay on one row. */
   @media (max-width: 977px) {
-    .stats--band {
+    .stats--band .stat {
+      padding-inline: var(--space-md);
+    }
+
+    .stats--band.stats--two-up {
       grid-template-columns: 1fr 1fr;
     }
 
-    .stats--band .stat:nth-child(odd) {
+    .stats--band.stats--two-up .stat:nth-child(odd) {
       border-left: 0;
     }
 
-    .stats--band .stat:nth-child(n + 3) {
+    .stats--band.stats--two-up .stat:nth-child(n + 3) {
       border-top: 1px solid var(--color-border);
     }
   }
