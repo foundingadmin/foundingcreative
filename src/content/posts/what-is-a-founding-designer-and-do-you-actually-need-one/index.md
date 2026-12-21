@@ -11,6 +11,7 @@ author: "Tyler Lukey"
 categories: ["Strategy"]
 cover: "./cover.webp"
 coverAlt: "Designer at a desk with glowing monitors showing a figure on stage"
+video: "/media/posts/what-is-a-founding-designer-and-do-you-actually-need-one/header.mp4"
 ---
 
 A **founding designer** is the first designer a startup hires: the person who decides how the product, brand, and website look, work, and feel from day one. You need one when design starts to slow growth, when the product feels confusing, the pitch deck looks patched together, or visitors click but don’t convert.

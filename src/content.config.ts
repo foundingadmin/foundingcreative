@@ -28,6 +28,10 @@ const posts = defineCollection({
       categories: z.array(z.string()).min(1),
       cover: image(),
       coverAlt: z.string().min(1),
+      // An optional looping clip behind the header card, in public/
+      // ("/media/posts/<slug>/header.mp4"). Its first frame should be the
+      // cover, which shows until the clip plays and for reduced motion.
+      video: z.string().regex(/^\/media\/posts\/.+\.mp4$/).optional(),
     }),
 });
 
