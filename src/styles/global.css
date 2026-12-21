@@ -155,6 +155,16 @@
   --color-buckit-blue: #03a9f4;
   --color-buckit-pink: #f441a5;
   --color-buckit-yellow: #ffeb3b;
+  /* FTAI, the client brand: its anthology map (AnthologyMap.astro) */
+  --color-ftai-night: #0d181f;
+  --color-ftai-orange: #ff4200;
+  --color-ftai-orange-light: #ff8e66;
+  --color-ftai-blue: #006bff;
+  --color-ftai-blue-light: #66a6ff;
+  --color-ftai-gold: #ffbe47;
+  --color-ftai-cyan: #52eeff;
+  --color-ftai-teal: #00c8de;
+  --color-ftai-mist: #adcadd;
   --color-chip: rgb(28 28 30 / 0.69); /* tag pill fill */
   --color-focus: var(--color-mint);
 

@@ -1,0 +1,814 @@
+---
+// The FTAI anthology map: the hub of the rebrand, the six studies that grew
+// out of it, and the team traveling the lines between them. It closes every
+// FTAI case study, and each study circle links to its case study once it has
+// an `href` in src/data/ftai-anthology.ts.
+//
+// The map is drawn at rest on the server (no intro animation). On wide
+// screens, a script then runs the loop: the circles drift, the lines bend
+// with them, and the team's faces travel the rings and lines, every so often
+// gathering on the anthology for a spin. It pauses off screen and never runs
+// under reduced motion. Below 1100px the map becomes a stack of circles.
+import Img from './Img.astro';
+import logo from '../assets/case-studies/ftai/ftai-logo-white.png';
+import { MAP_W, MAP_H, anthology, studies, team, legs, links, type Study } from '../data/ftai-anthology';
+
+interface Props {
+  /** The study whose page this is: shown as "You're here", not linked. */
+  current?: Study['id'];
+}
+
+const { current } = Astro.props;
+const id = 'anthology-map';
+
+const pathD = (pts: number[]) => {
+  let d = `M${pts[0]} ${pts[1]}`;
+  for (let i = 2; i < pts.length; i += 2) d += `L${pts[i]} ${pts[i + 1]}`;
+  return d;
+};
+const toneOf = (node: string) => (node === 'A' ? 'orange' : studies.find((s) => s.id === node)!.tone);
+// Every leg starts orange at the anthology and ends in its study's color;
+// the 01 to 02 leg ends in blue, as in the Figma file.
+const legEnd = (leg: (typeof legs)[number]) => (leg.a === 'A' ? toneOf(leg.b) : 'blue');
+
+// At rest (and under reduced motion) the team sits evenly around the anthology.
+const faces = team.map((person, i) => {
+  const ang = -Math.PI / 2 + (i * 2 * Math.PI) / team.length + Math.PI / team.length;
+  const r = anthology.size / 2;
+  return { ...person, x: +(anthology.x + Math.cos(ang) * r).toFixed(1), y: +(anthology.y + Math.sin(ang) * r).toFixed(1), ang };
+});
+
+const geo = {
+  nodes: [{ id: 'A', x: anthology.x, y: anthology.y, r: anthology.size / 2 }, ...studies.map((s) => ({ id: s.id, x: s.x, y: s.y, r: s.size / 2 }))],
+  legs: legs.map(({ a, b, pts }) => ({ a, b, pts })),
+  links: links.map(({ a, b, pts, labelAt }) => ({ a, b, pts, labelAt })),
+  faces: faces.map((f) => f.ang),
+};
+const sizeClass = (size: number) => (size >= 600 ? 'lg' : size >= 500 ? 'md' : 'sm');
+const pt = (pts: number[], i: number) => ({ x: pts[i * 2], y: pts[i * 2 + 1] });
+---
+
+<section class="amap" aria-labelledby={`${id}-heading`} data-anthology-map data-geo={JSON.stringify(geo)}>
+  <div class="container amap__head">
+    <div>
+      <p class="amap__eyebrow">The FTAI anthology</p>
+      <h2 id={`${id}-heading`} class="amap__headline">
+        The team who rebranded a multi-billion-dollar public company <span>in under 6 months</span>
+      </h2>
+    </div>
+    <Img class="amap__logo" src={logo} alt="FTAI" width={190} height={41} widths={[190, 380]} sizes="190px" />
+  </div>
+
+  <div class="amap__map">
+    <div class="amap__stage" style={`--w: ${MAP_W}; --h: ${MAP_H}`}>
+      <svg class="amap__lines" viewBox={`0 0 ${MAP_W} ${MAP_H}`} aria-hidden="true" focusable="false">
+        {links.map((link, i) => <path class="amap__link" d={pathD(link.pts)} data-link={i} />)}
+      </svg>
+      {
+        links.map((link, i) => (
+          <span
+            class="amap__pill"
+            aria-hidden="true"
+            data-pill={i}
+            style={`--x: ${pt(link.pts, link.labelAt).x}; --y: ${pt(link.pts, link.labelAt).y}`}
+          >
+            {link.label}
+          </span>
+        ))
+      }
+
+      <ul class="amap__nodes" role="list">
+        <li
+          class="amap__node amap__node--hub"
+          data-node="A"
+          style={`--x: ${anthology.x}; --y: ${anthology.y}; --d: ${anthology.size}`}
+        >
+          <div class="amap__circle amap__circle--hub tone-orange">
+            <p class="amap__kicker">{anthology.eyebrow}</p>
+            <p class="amap__title">{anthology.title}</p>
+            <p class="amap__sub">{anthology.subtitle}</p>
+          </div>
+        </li>
+        {
+          studies.map((s) => {
+            const here = s.id === current;
+            const Tag = s.href && !here ? 'a' : 'div';
+            return (
+              <li class="amap__node" data-node={s.id} style={`--x: ${s.x}; --y: ${s.y}; --d: ${s.size}`}>
+                <Tag
+                  class:list={['amap__circle', `amap__circle--${sizeClass(s.size)}`, `tone-${s.tone}`, { 'is-link': Tag === 'a', 'is-here': here }]}
+                  href={Tag === 'a' ? s.href : undefined}
+                  aria-current={here ? 'page' : undefined}
+                >
+                  <p class="amap__kicker">
+                    Study {s.id}
+                    {here && <span class="amap__here">You're here</span>}
+                  </p>
+                  <p class="amap__title">{s.title}</p>
+                  <p class="amap__sub">{s.subtitle}</p>
+                  {Tag === 'a' && <span class="visually-hidden">, read the case study</span>}
+                </Tag>
+              </li>
+            );
+          })
+        }
+      </ul>
+
+      <svg class="amap__lines amap__lines--legs" viewBox={`0 0 ${MAP_W} ${MAP_H}`} aria-hidden="true" focusable="false">
+        <defs>
+          {
+            legs.map((leg, i) => (
+              <linearGradient
+                id={`${id}-leg-${i}`}
+                gradientUnits="userSpaceOnUse"
+                x1={leg.grad[0]}
+                y1={leg.grad[1]}
+                x2={leg.grad[2]}
+                y2={leg.grad[3]}
+              >
+                <stop class="tone-orange" />
+                <stop class={`tone-${legEnd(leg)}`} offset="1" />
+              </linearGradient>
+            ))
+          }
+        </defs>
+        {
+          legs.map((leg, i) => {
+            const n = leg.pts.length / 2 - 1;
+            return (
+              <g style={`--paint: url(#${id}-leg-${i})`} data-leg={i}>
+                <path class="amap__leg" d={pathD(leg.pts)} />
+                <circle class="amap__end" r="16" cx={pt(leg.pts, 0).x} cy={pt(leg.pts, 0).y} />
+                <circle class="amap__end" r="16" cx={pt(leg.pts, n).x} cy={pt(leg.pts, n).y} />
+              </g>
+            );
+          })
+        }
+      </svg>
+
+      <div class="amap__faces" aria-hidden="true">
+        {
+          faces.map((f) => (
+            <div class={`amap__face tone-${f.tone}`} style={`--fx: ${f.x}; --fy: ${f.y}`}>
+              <Img class="amap__photo" src={f.photo} alt="" width={96} height={96} widths={[64, 128]} sizes="64px" />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .amap {
+    --night: var(--color-ftai-night);
+    overflow: clip;
+    padding-block: clamp(4rem, 3rem + 4vw, 6.3rem);
+    background: var(--night);
+    color: var(--color-white);
+  }
+
+  .tone-orange {
+    --tone: var(--color-ftai-orange);
+    --tone-text: var(--color-ftai-orange-light);
+  }
+  .tone-blue {
+    --tone: var(--color-ftai-blue);
+    --tone-text: var(--color-ftai-blue-light);
+  }
+  .tone-gold {
+    --tone: var(--color-ftai-gold);
+    --tone-text: var(--color-ftai-gold);
+  }
+  .tone-cyan {
+    --tone: var(--color-ftai-cyan);
+    --tone-text: var(--color-ftai-cyan);
+  }
+  .tone-teal {
+    --tone: var(--color-ftai-teal);
+    --tone-text: var(--color-ftai-teal);
+  }
+
+  /* Header: the headline and the FTAI logo */
+  .amap__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-lg);
+  }
+
+  .amap__eyebrow {
+    margin: 0 0 var(--space-xs);
+    color: var(--color-ftai-orange-light);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .amap__headline {
+    max-width: 22ch;
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--font-size-h3);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: -0.01em;
+    line-height: var(--line-height-snug);
+  }
+
+  .amap__headline span {
+    color: var(--color-ftai-orange);
+  }
+
+  .amap__logo {
+    width: clamp(7rem, 5rem + 6vw, 11.875rem);
+    height: auto;
+  }
+
+  /* The map. One unit (--u) is one Figma pixel of the 2900 x 2160 stage. */
+  .amap__map {
+    container-type: inline-size;
+    width: min(100%, 110rem);
+    margin: var(--space-xl) auto 0;
+    padding-inline: var(--container-gutter);
+  }
+
+  .amap__stage {
+    --u: calc(100cqw / var(--w));
+    position: relative;
+    aspect-ratio: 2900 / 2160;
+  }
+
+  .amap__lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .amap__lines--legs {
+    z-index: 2;
+  }
+
+  .amap__link {
+    fill: none;
+    stroke: rgb(255 255 255 / 0.4);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 0.01 16;
+  }
+
+  .amap__leg {
+    fill: none;
+    stroke: var(--paint);
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+
+  .amap__end {
+    fill: var(--paint);
+  }
+
+  stop {
+    stop-color: var(--tone);
+  }
+
+  .amap__pill {
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    top: calc(var(--y) * var(--u));
+    translate: -50% -50%;
+    transform: translate(calc(var(--dx, 0) * var(--u)), calc(var(--dy, 0) * var(--u)));
+    padding: calc(16 * var(--u)) calc(32 * var(--u));
+    border-radius: var(--radius-pill);
+    background: var(--night);
+    font-family: var(--font-mono);
+    font-size: calc(26 * var(--u));
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .amap__nodes {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .amap__node {
+    position: absolute;
+    z-index: 1;
+    left: calc((var(--x) - var(--d) / 2) * var(--u));
+    top: calc((var(--y) - var(--d) / 2) * var(--u));
+    width: calc(var(--d) * var(--u));
+    aspect-ratio: 1;
+    transform: translate(calc(var(--bx, 0) * var(--u)), calc(var(--by, 0) * var(--u)));
+  }
+
+  .amap__circle {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(24 * var(--u));
+    width: 100%;
+    height: 100%;
+    padding: calc(32 * var(--u));
+    border: calc(6 * var(--u)) solid var(--tone);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--tone) 7%, var(--night));
+    box-shadow: inset 0 0 calc(70 * var(--u)) calc(10 * var(--u)) color-mix(in srgb, var(--tone) 45%, transparent);
+    color: var(--color-white);
+    text-align: center;
+    text-decoration: none;
+    transition:
+      scale var(--transition-fast),
+      box-shadow var(--transition-fast),
+      background-color var(--transition-fast);
+  }
+
+  .amap__circle p {
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .amap__kicker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(12 * var(--u));
+    color: var(--tone-text);
+    font-family: var(--font-mono);
+    font-size: calc(24 * var(--u));
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .amap__title {
+    font-size: calc(40 * var(--u));
+    font-weight: var(--font-weight-medium);
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+  }
+
+  .amap__sub {
+    color: var(--color-ftai-mist);
+    font-size: calc(24 * var(--u));
+    font-weight: var(--font-weight-medium);
+    line-height: 1.4;
+  }
+
+  .amap__circle--md .amap__title {
+    font-size: calc(54 * var(--u));
+  }
+
+  .amap__circle--md .amap__sub {
+    font-size: calc(30 * var(--u));
+    font-weight: var(--font-weight-regular);
+  }
+
+  .amap__circle--lg,
+  .amap__circle--hub {
+    gap: calc(36 * var(--u));
+  }
+
+  .amap__circle--lg .amap__kicker {
+    font-size: calc(28 * var(--u));
+  }
+
+  .amap__circle--hub .amap__kicker {
+    font-size: calc(44 * var(--u));
+  }
+
+  .amap__circle--lg .amap__title,
+  .amap__circle--hub .amap__title {
+    font-size: calc(64 * var(--u));
+    letter-spacing: -0.03em;
+    line-height: 1.06;
+  }
+
+  .amap__circle--lg .amap__sub,
+  .amap__circle--hub .amap__sub {
+    max-width: calc(428 * var(--u));
+    font-size: calc(38 * var(--u));
+    font-weight: var(--font-weight-regular);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .amap__circle--hub {
+    background: color-mix(in srgb, var(--tone) 5%, var(--night));
+    box-shadow: inset 0 0 calc(150 * var(--u)) calc(30 * var(--u)) color-mix(in srgb, var(--tone) 30%, transparent);
+  }
+
+  .amap__here {
+    padding: 0.2em 0.8em;
+    border-radius: var(--radius-pill);
+    background: var(--tone-text);
+    color: var(--night);
+    font-size: 0.85em;
+  }
+
+  .amap__circle.is-link:hover,
+  .amap__circle.is-link:focus-visible {
+    scale: 1.04;
+    background-color: color-mix(in srgb, var(--tone) 16%, var(--night));
+    box-shadow:
+      inset 0 0 calc(90 * var(--u)) calc(20 * var(--u)) color-mix(in srgb, var(--tone) 65%, transparent),
+      0 0 calc(80 * var(--u)) color-mix(in srgb, var(--tone) 45%, transparent);
+  }
+
+  .amap__circle.is-link:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .amap__faces {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .amap__face {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(90 * var(--u));
+    height: calc(90 * var(--u));
+    overflow: hidden;
+    border: calc(4 * var(--u)) solid var(--tone);
+    border-radius: 50%;
+    background: var(--night);
+    transform: translate(calc((var(--fx) - 45) * var(--u)), calc((var(--fy) - 45) * var(--u)));
+  }
+
+  .amap__photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Narrow screens: the map's text would be too small, so the circles stack. */
+  @media (max-width: 1099px) {
+    .amap__head {
+      flex-direction: column;
+    }
+
+    .amap__lines,
+    .amap__pill,
+    .amap__faces {
+      display: none;
+    }
+
+    .amap__stage {
+      aspect-ratio: auto;
+    }
+
+    .amap__nodes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      gap: var(--space-lg);
+      justify-items: center;
+    }
+
+    .amap__node {
+      position: static;
+      width: min(100%, 19rem);
+      transform: none;
+    }
+
+    .amap__node--hub {
+      grid-column: 1 / -1;
+      width: min(100%, 22rem);
+    }
+
+    .amap__circle,
+    .amap__circle--lg,
+    .amap__circle--hub {
+      gap: var(--space-xs);
+      padding: var(--space-lg);
+      border-width: 3px;
+      box-shadow: inset 0 0 2.5rem 0.25rem color-mix(in srgb, var(--tone) 40%, transparent);
+    }
+
+    .amap__kicker,
+    .amap__circle--lg .amap__kicker,
+    .amap__circle--hub .amap__kicker {
+      gap: var(--space-2xs);
+      font-size: var(--font-size-xs);
+    }
+
+    .amap__title,
+    .amap__circle--md .amap__title,
+    .amap__circle--lg .amap__title,
+    .amap__circle--hub .amap__title {
+      font-size: var(--font-size-h6);
+    }
+
+    .amap__sub,
+    .amap__circle--md .amap__sub,
+    .amap__circle--lg .amap__sub,
+    .amap__circle--hub .amap__sub {
+      max-width: none;
+      font-size: var(--font-size-sm);
+      letter-spacing: normal;
+    }
+  }
+</style>
+
+<script>
+  // The loop, ported from "FTAI Anthology Map Animated v7": circles drift,
+  // the lines bend with them, and the faces travel the rings and lines.
+  type Pt = { x: number; y: number };
+  type Geo = {
+    nodes: { id: string; x: number; y: number; r: number }[];
+    legs: { a: string; b: string; pts: number[] }[];
+    links: { a: string; b: string; pts: number[]; labelAt: number }[];
+    faces: number[];
+  };
+
+  const TAU = Math.PI * 2;
+  const rnd = (a: number, b: number) => a + Math.random() * (b - a);
+  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+  const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
+  const inOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const out = (t: number) => 1 - Math.pow(1 - t, 3);
+  const inOutSine = (t: number) => -(Math.cos(Math.PI * t) - 1) / 2;
+  const rgbOf = (el: Element) => (getComputedStyle(el).borderTopColor.match(/[\d.]+/g) || ['255', '255', '255']).slice(0, 3).map(Number);
+
+  const wide = matchMedia('(min-width: 1100px)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  function init(root: HTMLElement) {
+    const geo: Geo = JSON.parse(root.dataset.geo!);
+    const stage = root.querySelector<HTMLElement>('.amap__stage')!;
+
+    const nodes: Record<string, any> = {};
+    geo.nodes.forEach((n) => {
+      const el = stage.querySelector<HTMLElement>(`[data-node="${n.id}"]`)!;
+      nodes[n.id] = {
+        el, cx: n.x, cy: n.y, r: n.r, bx: 0, by: 0,
+        ph: Math.random() * TAU, ph2: Math.random() * TAU, sp: rnd(0.22, 0.34), amp: rnd(26, 38), ampx: rnd(16, 26),
+        rgb: rgbOf(el.firstElementChild!),
+      };
+    });
+
+    function makeEdge(kind: 'leg' | 'link', e: { a: string; b: string; pts: number[] }, now: number) {
+      const pts: Pt[] = [];
+      for (let i = 0; i < e.pts.length; i += 2) pts.push({ x: e.pts[i], y: e.pts[i + 1] });
+      const cum = [0];
+      for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+      const nrm = pts.map((_, i) => {
+        const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+        const dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1;
+        return { x: -dy / l, y: dx / l };
+      });
+      return {
+        kind, a: e.a, b: e.b, pts, cum, nrm, L: cum[cum.length - 1], live: pts.map((p) => ({ ...p })),
+        ph: Math.random() * TAU, w0: now + rnd(2, 14), wd: rnd(5, 7), wl: rnd(520, 820), wa: rnd(14, 22),
+      };
+    }
+
+    let now = 0;
+    const legs = geo.legs.map((l, i) => {
+      const g = stage.querySelector(`[data-leg="${i}"]`)!;
+      const [d0, d1] = g.querySelectorAll('circle');
+      return { ...makeEdge('leg', l, now), path: g.querySelector('path')!, d0, d1 };
+    });
+    const links = geo.links.map((l, i) => ({
+      ...makeEdge('link', l, now),
+      path: stage.querySelector(`[data-link="${i}"]`)!,
+      pill: stage.querySelector<HTMLElement>(`[data-pill="${i}"]`)!,
+      labelAt: l.labelAt,
+    }));
+    const EDGES = [...legs, ...links];
+    type Edge = (typeof EDGES)[number];
+
+    // Lines bend with the drifting circles, and the dotted links now and then
+    // carry a slow swell that rolls through and settles.
+    function updateLive(e: Edge) {
+      const ca = nodes[e.a], cb = nodes[e.b];
+      let t = now - e.w0, amp = 0;
+      if (t > e.wd) { e.w0 = now + rnd(9, 22); e.wl = rnd(520, 820); e.wa = rnd(14, 22); e.ph = Math.random() * TAU; t = -1; }
+      if (t >= 0 && e.kind === 'link') amp = e.wa * Math.pow(Math.sin((Math.PI * t) / e.wd), 2);
+      for (let i = 0; i < e.pts.length; i++) {
+        const k = e.L ? e.cum[i] / e.L : 0, p = e.pts[i], n = e.nrm[i];
+        const w = amp ? amp * Math.sin(Math.PI * k) * Math.sin((TAU * e.cum[i]) / e.wl - now * 1.1 + e.ph) : 0;
+        e.live[i].x = p.x + lerp(ca.bx, cb.bx, k) + n.x * w;
+        e.live[i].y = p.y + lerp(ca.by, cb.by, k) + n.y * w;
+      }
+    }
+    const pathD = (pts: Pt[]) => 'M' + pts.map((p) => p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join('L');
+
+    // Faces: always on a path (a ring, a leg or a link), never stopping.
+    const HF = 45;
+    const faces = [...stage.querySelectorAll<HTMLElement>('.amap__face')].map((el, i) => {
+      const rgb = rgbOf(el);
+      return {
+        el, x: 0, y: 0, ang: geo.faces[i], dir: 1, mode: 'ring' as 'ring' | 'edge', node: 'A',
+        left: Infinity, exit: null as any, ed: null as any, s: 0, lastEdge: null as Edge | null, speed: rnd(95, 135),
+        cur: rgb.slice(), from: rgb.slice(), to: null as any, ft: 1, alOff: 0, alSlot: 0,
+      };
+    });
+    type Face = (typeof faces)[number];
+
+    const ringPos = (id: string, ang: number) => {
+      const c = nodes[id];
+      return { x: c.cx + Math.cos(ang) * c.r + c.bx, y: c.cy + Math.sin(ang) * c.r + c.by };
+    };
+    function edgeFrom(e: Edge, from: string) {
+      const fwd = e.a === from, to = fwd ? e.b : e.a, n = e.pts.length;
+      const ca = nodes[from], cb = nodes[to], p0 = e.pts[fwd ? 0 : n - 1], p1 = e.pts[fwd ? n - 1 : 0];
+      const pre = Math.abs(Math.hypot(p0.x - ca.cx, p0.y - ca.cy) - ca.r), post = Math.abs(Math.hypot(p1.x - cb.cx, p1.y - cb.cy) - cb.r);
+      return {
+        e, fwd, from, to, pre, post, span: e.L, L: pre + e.L + post,
+        a0: Math.atan2(p0.y - ca.cy, p0.x - ca.cx), a1: Math.atan2(p1.y - cb.cy, p1.x - cb.cx),
+      };
+    }
+    function edgePt(ed: ReturnType<typeof edgeFrom>, s: number): Pt {
+      const e = ed.e, n = e.pts.length, idx = (j: number) => (ed.fwd ? j : n - 1 - j);
+      if (s <= ed.pre) {
+        const r0 = ringPos(ed.from, ed.a0), q0 = e.live[idx(0)], u0 = ed.pre ? s / ed.pre : 1;
+        return { x: lerp(r0.x, q0.x, u0), y: lerp(r0.y, q0.y, u0) };
+      }
+      const u = s - ed.pre;
+      if (u >= ed.span) {
+        const q1 = e.live[idx(n - 1)], r1 = ringPos(ed.to, ed.a1), u1 = ed.post ? Math.min(1, (u - ed.span) / ed.post) : 1;
+        return { x: lerp(q1.x, r1.x, u1), y: lerp(q1.y, r1.y, u1) };
+      }
+      const c = e.cum, d = ed.fwd ? u : e.L - u;
+      let i = 1;
+      while (i < n - 1 && c[i] < d) i++;
+      const f = c[i] > c[i - 1] ? (d - c[i - 1]) / (c[i] - c[i - 1]) : 0, a = e.live[i - 1], b = e.live[i];
+      return { x: lerp(a.x, b.x, f), y: lerp(a.y, b.y, f) };
+    }
+    const edgesAt = (id: string) => EDGES.filter((e) => e.a === id || e.b === id);
+    function hopToward(from: string, goal: string) {
+      const prev: Record<string, { n: string; e: Edge }> = {}, q = [from], seen: Record<string, 1> = { [from]: 1 };
+      while (q.length) {
+        const n = q.shift()!;
+        if (n === goal) break;
+        edgesAt(n).forEach((e) => {
+          const m = e.a === n ? e.b : e.a;
+          if (!seen[m]) { seen[m] = 1; prev[m] = { n, e }; q.push(m); }
+        });
+      }
+      let cur = goal;
+      while (prev[cur] && prev[cur].n !== from) cur = prev[cur].n;
+      return prev[cur] ? prev[cur].e : null;
+    }
+
+    // Gathering: every so often the whole team heads home to the anthology,
+    // snaps to even spacing, spins up, brakes, then everyone peels off again.
+    // allHome: when the whole team reached the anthology (-1 while still on the way).
+    let gathering = true, aligning = false, allHome = -1, alP = 0, nextGather = 0;
+    const AL_ALIGN = 1.4, AL_UP = 3.2, AL_HOLD = 1.8, AL_DOWN = 1.0;
+    function chooseExit(fc: Face) {
+      let e: Edge | null;
+      if (gathering) e = hopToward(fc.node, 'A');
+      else {
+        let opts = edgesAt(fc.node);
+        if (opts.length > 1) opts = opts.filter((x) => x !== fc.lastEdge);
+        e = pick(opts);
+      }
+      return e ? edgeFrom(e, fc.node) : null;
+    }
+    const revsFor = (id: string) => (id === 'A' ? rnd(1, 1.6) : rnd(2, 3)) * TAU;
+    function stepFace(fc: Face, d: number) {
+      const dist = fc.speed * d;
+      if (fc.mode === 'ring') {
+        const c = nodes[fc.node], step = dist / c.r;
+        const canLeave = fc.left <= 0 && !(gathering && fc.node === 'A');
+        if (canLeave && !fc.exit) fc.exit = chooseExit(fc);
+        if (fc.exit) {
+          const gap = fc.dir > 0 ? (((fc.exit.a0 - fc.ang) % TAU) + TAU) % TAU : (((fc.ang - fc.exit.a0) % TAU) + TAU) % TAU;
+          if (gap <= step) { fc.mode = 'edge'; fc.ed = fc.exit; fc.exit = null; fc.s = (step - gap) * c.r - dist; fc.lastEdge = fc.ed.e; }
+          else fc.ang += fc.dir * step;
+        } else { fc.ang += fc.dir * step; fc.left -= step; }
+        if (fc.mode === 'ring') { const p = ringPos(fc.node, fc.ang); fc.x = p.x; fc.y = p.y; return; }
+      }
+      fc.s += dist;
+      if (fc.s >= fc.ed.L) {
+        const over = fc.s - fc.ed.L, ed = fc.ed;
+        fc.mode = 'ring'; fc.node = ed.to; fc.ang = ed.a1; fc.dir = Math.random() < 0.5 ? 1 : -1;
+        fc.left = gathering ? (fc.node === 'A' ? Infinity : rnd(0, 0.25) * TAU) : revsFor(fc.node);
+        fc.ed = null;
+        fc.ang += (fc.dir * over) / nodes[fc.node].r;
+        const p = ringPos(fc.node, fc.ang); fc.x = p.x; fc.y = p.y;
+        return;
+      }
+      const q = edgePt(fc.ed, fc.s); fc.x = q.x; fc.y = q.y;
+    }
+    function startGather() {
+      gathering = true; allHome = -1;
+      faces.forEach((fc) => {
+        if (fc.mode === 'ring') fc.left = fc.node === 'A' ? Infinity : Math.min(fc.left, rnd(0, 0.5) * TAU);
+      });
+    }
+    function startAlign() {
+      aligning = true; alP = 0;
+      const n = faces.length, norm = (a: number) => ((a % TAU) + TAU) % TAU;
+      const sorted = faces.slice().sort((a, b) => norm(a.ang) - norm(b.ang));
+      let sx = 0, sy = 0;
+      sorted.forEach((f, k) => { const d = f.ang - (k * TAU) / n; sx += Math.cos(d); sy += Math.sin(d); });
+      const base = Math.atan2(sy, sx);
+      sorted.forEach((f, k) => {
+        const slot = base + (k * TAU) / n;
+        f.alOff = slot + ((((f.ang - slot) % TAU) + 3 * Math.PI) % TAU) - Math.PI;
+        f.alSlot = slot; f.dir = 1; f.exit = null;
+      });
+    }
+    function alignMult(a: number) {
+      if (a < AL_ALIGN) return 1;
+      a -= AL_ALIGN; if (a < AL_UP) return 1 + 5 * inOutSine(a / AL_UP);
+      a -= AL_UP; if (a < AL_HOLD) return 6;
+      a -= AL_HOLD; if (a < AL_DOWN) return 1 + 5 * (1 - out(a / AL_DOWN));
+      return 1;
+    }
+    function endGather() {
+      gathering = false; aligning = false; nextGather = now + rnd(40, 55);
+      faces.forEach((fc) => { fc.left = rnd(0.05, 0.8) * TAU; fc.exit = null; });
+    }
+
+    // The team starts home on the anthology, so the first thing a visitor
+    // sees is the gathering spin.
+    allHome = now; startAlign();
+
+    let last = 0, raf = 0, visible = false;
+    function frame(t: number) {
+      const dt = Math.min(0.05, (t - last) / 1000);
+      last = t; now += dt;
+
+      if (!gathering && now >= nextGather) startGather();
+      if (gathering) {
+        if (allHome < 0 && faces.every((f) => f.mode === 'ring' && f.node === 'A')) { allHome = now; startAlign(); }
+        if (allHome >= 0 && now - allHome > AL_ALIGN + AL_UP + AL_HOLD + AL_DOWN) endGather();
+      }
+
+      for (const k in nodes) {
+        const c = nodes[k];
+        c.by = Math.sin(now * c.sp + c.ph) * c.amp;
+        c.bx = Math.sin(now * c.sp * 0.71 + c.ph2) * c.ampx;
+        c.el.style.setProperty('--bx', c.bx.toFixed(2));
+        c.el.style.setProperty('--by', c.by.toFixed(2));
+      }
+      links.forEach((e) => {
+        updateLive(e);
+        e.path.setAttribute('d', pathD(e.live));
+        const q = e.live[e.labelAt], b = e.pts[e.labelAt];
+        e.pill.style.setProperty('--dx', (q.x - b.x).toFixed(2));
+        e.pill.style.setProperty('--dy', (q.y - b.y).toFixed(2));
+      });
+      legs.forEach((e) => {
+        updateLive(e);
+        e.path.setAttribute('d', pathD(e.live));
+        const a = e.live[0], z = e.live[e.live.length - 1];
+        e.d0.setAttribute('cx', a.x.toFixed(1)); e.d0.setAttribute('cy', a.y.toFixed(1));
+        e.d1.setAttribute('cx', z.x.toFixed(1)); e.d1.setAttribute('cy', z.y.toFixed(1));
+      });
+
+      faces.forEach((fc, i) => {
+        if (aligning) {
+          const al = now - allHome, ea = inOut(Math.min(1, al / AL_ALIGN));
+          if (i === 0) alP += (110 / nodes.A.r) * alignMult(al) * dt;
+          fc.ang = alP + lerp(fc.alOff, fc.alSlot, ea);
+          const p = ringPos('A', fc.ang); fc.x = p.x; fc.y = p.y;
+        } else stepFace(fc, dt);
+
+        // The ring color crossfades toward the nearest study's color.
+        let near: any = null, nd = 1e9;
+        for (const k in nodes) {
+          const c = nodes[k], d = Math.hypot(fc.x - c.cx - c.bx, fc.y - c.cy - c.by) - c.r;
+          if (d < nd) { nd = d; near = c; }
+        }
+        if (fc.to !== near) { fc.from = fc.cur.slice(); fc.to = near; fc.ft = 0; }
+        fc.ft = Math.min(1, fc.ft + dt / 2.2);
+        const e = inOutSine(fc.ft);
+        for (let ci = 0; ci < 3; ci++) fc.cur[ci] = fc.from[ci] + (near.rgb[ci] - fc.from[ci]) * e;
+        fc.el.style.borderColor = `rgb(${fc.cur.map(Math.round).join(',')})`;
+        fc.el.style.setProperty('--fx', fc.x.toFixed(2));
+        fc.el.style.setProperty('--fy', fc.y.toFixed(2));
+      });
+      raf = requestAnimationFrame(frame);
+    }
+
+    function sync() {
+      const run = visible && wide.matches && !still.matches;
+      if (run && !raf) raf = requestAnimationFrame((t) => { last = t; frame(t); });
+      if (!run && raf) { cancelAnimationFrame(raf); raf = 0; }
+    }
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(stage);
+    wide.addEventListener('change', sync);
+    still.addEventListener('change', sync);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-anthology-map]').forEach(init);
+</script>
