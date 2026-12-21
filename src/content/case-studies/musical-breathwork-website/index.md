@@ -11,7 +11,7 @@ clients: ["Musical Breathwork"]
 sectors: ["Wellness", "Education"]
 services: ["Website", "Design"]
 date: 2025-06-03
-next: "musical-breathwork-brand"
+unlisted: true
 created: "2024-07"
 clientUrl: "https://musicalbreathwork.com"
 # Hidden from listings and search until Brooke reviews the page.
