@@ -193,8 +193,16 @@ test('About tells the story, shows client words and logos', async ({ page }) => 
     'Proof is in the partnership.',
   ]);
   await expect(page.locator('.split-bar dt')).toHaveText(['Founding Creative', 'Traditional agency']);
-  const quotes = page.locator('.quote figcaption strong');
-  await expect(quotes).toHaveText(['Jon Ciotti', 'John Keen', 'DeAnna Miller', 'Paige Isovitsch', 'Brooke McPoyle']);
+  // The same bento as Home's testimonials, with different partners
+  const quotes = page.locator('.bento .tile__person strong');
+  await expect(quotes).toHaveText([
+    'Jordan P. Goldman, Esq.',
+    'Jon Ciotti',
+    'Paige Isovitsch',
+    'Jon Kneen',
+    'Barak Zitron',
+    'Patrick Scheri',
+  ]);
   await expect(page.getByRole('region', { name: "Brands we've worked with" })).toBeAttached();
   // No closing CTA: the footer's message form follows the logos directly.
   await expect(page.locator('main .cta, main .cta-strip')).toHaveCount(0);
