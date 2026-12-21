@@ -11,6 +11,7 @@ author: "Tyler Lukey"
 categories: ["Website"]
 cover: "./cover.webp"
 coverAlt: "Website design with skull"
+video: "/media/posts/death-by-homepage-5-costs-of-a-bad-website/header.mp4"
 ---
 
 Long gone are the days when having a simple, uninspired website translates to steady business growth. We’re not even going out on a limb when we say a generic website is a liability in today’s competitive business landscape. Modern businesses demand a user-first digital experience: a fast, credible, and customized website for both clients and internal teams.

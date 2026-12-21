@@ -11,6 +11,7 @@ author: "Jamie Lukey"
 categories: ["Branding", "Strategy"]
 cover: "./cover.webp"
 coverAlt: "A human hand shaking a glowing translucent robot hand"
+video: "/media/posts/the-missing-middle-ground-why-your-ai-needs-a-human-driven-creative-foundation/header.mp4"
 ---
 
 Sustainable growth begins with a solid foundation. In the creative world, that means a system of assets and strategies that work for every team member and every tool your team uses, including the AI ones.

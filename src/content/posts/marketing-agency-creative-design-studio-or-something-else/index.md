@@ -11,6 +11,7 @@ author: "Tyler Lukey"
 categories: ["Design", "Strategy"]
 cover: "./cover.webp"
 coverAlt: "Person on a mountaintop looking through binoculars with a beam of purple light"
+video: "/media/posts/marketing-agency-creative-design-studio-or-something-else/header.mp4"
 ---
 
 ## What to Actually Look For When You’re Hunting for Help.

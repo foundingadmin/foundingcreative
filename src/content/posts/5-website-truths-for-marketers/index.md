@@ -11,6 +11,7 @@ author: "Tyler Lukey"
 categories: ["Website"]
 cover: "./cover.webp"
 coverAlt: "Frustrated man sitting on chair looking at laptop with loading circle behind him"
+video: "/media/posts/5-website-truths-for-marketers/header.mp4"
 ---
 
 It’s a scenario every marketer is familiar with. That surefire, meticulously planned campaign the team poured weeks or months of effort, and every ounce of marketing know-how, into launches only to be undermined by website issues. Valuable conversions have been lost. Pointing fingers won’t recover missed leads or sales, nor will it protect you when the C-suite demands answers about the return on the budget you fought for, which ultimately fell short of marketing projections.

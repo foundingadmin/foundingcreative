@@ -11,6 +11,7 @@ author: "Josh Titus"
 categories: ["Website"]
 cover: "./cover.webp"
 coverAlt: "Glowing number 10 rising from an open laptop in a dark room"
+video: "/media/posts/10-key-factors-to-consider-when-choosing-the-best-web-design-company-for-your-business/header.mp4"
 ---
 
 To choose a web design company, look past the portfolio: pick the team that can explain the strategy behind its work, show results for businesses like yours, and support your site after launch. Then check the practical side before you sign: their process, who owns your domain and files, a mobile-first build, and how they’ll keep you in the loop.
