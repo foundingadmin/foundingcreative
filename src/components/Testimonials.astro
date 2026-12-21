@@ -13,27 +13,39 @@ import breathworkBackground from '../assets/home/testimonials/musical-breathwork
 import southLogo from '../assets/home/testimonials/82-south.jpg';
 
 // Partner testimonials as the live site's bento grid: holographic-edged
-// cards, photo-backed cards, a holographic card, and client logo tiles.
+// cards, photo-backed cards, a holographic card, and a client logo tile.
+// Home uses the default tiles; other pages pass their own `tiles`. The grid
+// has seven slots, a to g:
+//   a: wide, short quote      b: tall, long quote
+//   c: small, short quote     d: logo
+//   e: tall, long quote       f: wide, short quote    g: wide
 
-type Quote = {
+export type Slot = 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g';
+export type Quote = {
   kind: 'quote';
-  area: string;
+  area: Slot;
   style: 'edge' | 'photo' | 'holo';
   quote: string;
   name: string;
   role: string;
-  avatar: ImageMetadata;
+  /** Headshot (or logo). Without one, the person's initials show. */
+  avatar?: ImageMetadata;
   background?: ImageMetadata;
   /** Short quotes are set large in the display face. */
   display?: boolean;
   stars?: boolean;
 };
-type Logo = { kind: 'logo'; area: string; src: ImageMetadata; alt: string };
+export type Logo = { kind: 'logo'; area: Slot; src: ImageMetadata; alt: string };
+export type Tile = Quote | Logo;
 
-const tiles: (Quote | Logo)[] = [
+interface Props {
+  tiles?: Tile[];
+}
+
+const defaultTiles: Tile[] = [
   {
     kind: 'quote',
-    area: 'dean',
+    area: 'a',
     style: 'photo',
     quote: 'Very responsive, amazing skills, and super easy to work with! Highly recommended.',
     name: 'Dean Davasia',
@@ -44,7 +56,7 @@ const tiles: (Quote | Logo)[] = [
   },
   {
     kind: 'quote',
-    area: 'diana',
+    area: 'b',
     style: 'edge',
     quote:
       'Founding Creative is truly a wonderful partner who combines great creative along with a strategic team. Josh, Tyler, and the team not only are a creative powerhouse, but also think about the project and needs at hand as well as how the creative project has legs outside of the immediate need. If you need a dynamic partner who will bring great creative and can truly get to know you and your brand look no further than Founding Creative!',
@@ -55,7 +67,7 @@ const tiles: (Quote | Logo)[] = [
   },
   {
     kind: 'quote',
-    area: 'justin',
+    area: 'c',
     style: 'holo',
     quote: 'Truly incredible minds and humans here.',
     name: 'Justin Guld',
@@ -63,10 +75,10 @@ const tiles: (Quote | Logo)[] = [
     avatar: justin,
     display: true,
   },
-  { kind: 'logo', area: 'ten', src: tenLogo, alt: 'TEN, Transportation Equipment Network' },
+  { kind: 'logo', area: 'd', src: tenLogo, alt: 'TEN, Transportation Equipment Network' },
   {
     kind: 'quote',
-    area: 'eric',
+    area: 'e',
     style: 'edge',
     quote:
       "I've worked on two brand identity projects now with Founding Creative with technology startups. Josh and Tyler are creative, collaborative, honest, professional, and fast, and their output is exceptional. I would absolutely hire them again in a heartbeat.",
@@ -77,7 +89,7 @@ const tiles: (Quote | Logo)[] = [
   },
   {
     kind: 'quote',
-    area: 'brooke',
+    area: 'f',
     style: 'photo',
     quote: 'Their expertise and creativity brought our vision to life, resulting in a stunning website.',
     name: 'Brooke McPoyle',
@@ -88,7 +100,7 @@ const tiles: (Quote | Logo)[] = [
   },
   {
     kind: 'quote',
-    area: 'deanna',
+    area: 'g',
     style: 'holo',
     quote:
       'Working with Founding showed us what we had been missing in previous rebrands. [...] The end result was better than we imagined.',
@@ -97,6 +109,15 @@ const tiles: (Quote | Logo)[] = [
     avatar: southLogo,
   },
 ];
+
+const { tiles = defaultTiles } = Astro.props;
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter((word) => /^[A-Z]/.test(word))
+    .map((word) => word[0])
+    .slice(0, 2)
+    .join('');
 ---
 
 <ul class="bento" data-reveal-stagger>
@@ -123,7 +144,13 @@ const tiles: (Quote | Logo)[] = [
               <p>“{tile.quote}”</p>
             </blockquote>
             <figcaption class="tile__person">
-              <Img class="tile__avatar" src={tile.avatar} alt={tile.name} width={48} height={48} densities={[1, 2]} />
+              {tile.avatar ? (
+                <Img class="tile__avatar" src={tile.avatar} alt={tile.name} width={48} height={48} densities={[1, 2]} />
+              ) : (
+                <span class="tile__avatar tile__avatar--initials" aria-hidden="true">
+                  {initials(tile.name)}
+                </span>
+              )}
               <span>
                 <strong>{tile.name}</strong>
                 {tile.role}
@@ -141,10 +168,10 @@ const tiles: (Quote | Logo)[] = [
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-template-areas:
-      'dean dean diana diana'
-      'justin ten diana diana'
-      'eric eric brooke brooke'
-      'eric eric deanna deanna';
+      'a a b b'
+      'c d b b'
+      'e e f f'
+      'e e g g';
     gap: var(--space-md);
     margin: 0;
     padding: 0;
@@ -158,6 +185,9 @@ const tiles: (Quote | Logo)[] = [
     isolation: isolate;
     min-height: 12rem;
     border-radius: var(--radius-lg);
+    /* Dark cards set their own text color, so the bento reads the same on a
+       light section (About) as on a dark one (Home). */
+    color: var(--color-text);
     transition:
       transform 400ms var(--ease-out),
       box-shadow 400ms var(--ease-out);
@@ -312,23 +342,30 @@ const tiles: (Quote | Logo)[] = [
     background-color: var(--color-white);
   }
 
+  .tile .tile__person span.tile__avatar--initials {
+    display: grid;
+    place-items: center;
+    color: var(--color-black);
+    font-weight: var(--font-weight-bold);
+  }
+
   @media (max-width: 977px) {
     .bento {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-areas:
-        'diana diana'
-        'dean dean'
-        'justin ten'
-        'eric eric'
-        'brooke brooke'
-        'deanna deanna';
+        'b b'
+        'a a'
+        'c d'
+        'e e'
+        'f f'
+        'g g';
     }
   }
 
   @media (max-width: 599px) {
     .bento {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: 'diana' 'dean' 'justin' 'eric' 'brooke' 'deanna';
+      grid-template-areas: 'b' 'a' 'c' 'e' 'f' 'g';
     }
 
     .tile--logo {

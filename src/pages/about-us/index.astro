@@ -5,7 +5,8 @@ import StatCards from '../../components/StatCards.astro';
 import ClientLogos from '../../components/ClientLogos.astro';
 import Icon from '../../components/Icon.astro';
 import { team } from '../../data/team';
-import { testimonials } from '../../data/testimonials';
+import Testimonials from '../../components/Testimonials.astro';
+import { aboutTestimonials } from '../../data/testimonials';
 import { pages } from '../../data/seo';
 import HeroBackdrop from '../../components/HeroBackdrop.astro';
 import PhotoCollage from '../../components/PhotoCollage.astro';
@@ -246,31 +247,19 @@ const jsonLd = {
       </section>
     </div>
 
-    <!-- Client words, from the old WordPress testimonial pages -->
+    <!-- Client words: the same bento as Home's "Proof is better than a pitch",
+         with different partners (src/data/testimonials.ts) -->
     <section class="container section" aria-labelledby="testimonials-heading">
-      <div class="section__intro about-light__intro" data-reveal>
+      <div class="section__intro section__intro--center section__intro--wide about-light__intro">
         <h2 id="testimonials-heading">Proof is in the partnership.</h2>
         <p class="section__lead">Hear from the teams we build with.</p>
       </div>
-      <ul class="quotes" data-reveal-stagger>
-        {
-          testimonials.map((t) => (
-            <li class="quote">
-              <figure>
-                <blockquote>
-                  <p>“{t.quote}”</p>
-                </blockquote>
-                <figcaption>
-                  <strong>{t.name}</strong>
-                  <span>
-                    {t.role}, {t.company}
-                  </span>
-                </figcaption>
-              </figure>
-            </li>
-          ))
-        }
-      </ul>
+      <Testimonials tiles={aboutTestimonials} />
+      <p class="section__more">
+        <a class="button button--primary" href="https://www.trustpilot.com/review/foundingcreative.com">
+          View all testimonials<span class="visually-hidden"> on Trustpilot</span> <Icon name="arrow-up-right" size={16} />
+        </a>
+      </p>
     </section>
 
     <section class="about-light__logos" aria-label="Brands we've worked with">
@@ -665,41 +654,6 @@ const jsonLd = {
 
   .stats-panel__breakdown :global(.stats--band .stat__value) {
     font-size: var(--font-size-h3);
-  }
-
-  /* Client quotes: a masonry-ish set of cards */
-  .quotes {
-    columns: 3 18rem;
-    column-gap: var(--space-md);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .quote {
-    break-inside: avoid;
-    margin-bottom: var(--space-md);
-  }
-
-  .quote figure {
-    margin: 0;
-    padding: var(--space-lg);
-    border: 1px solid rgb(0 4 7 / 0.12);
-    border-radius: var(--radius-lg);
-    background-color: rgb(0 4 7 / 0.03);
-  }
-
-  .quote blockquote {
-    margin: 0 0 var(--space-md);
-  }
-
-  .quote figcaption {
-    display: grid;
-    font-size: var(--font-size-sm);
-  }
-
-  .quote figcaption span {
-    opacity: 0.8;
   }
 
   @media (max-width: 977px) {
