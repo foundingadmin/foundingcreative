@@ -2,6 +2,9 @@ name: CI
 
 on:
   pull_request:
+  # Builds on main only to fill the image cache that pull requests fall back to.
+  push:
+    branches: [main]
   # Vercel's GitHub integration reports each deployment back to GitHub.
   deployment_status:
 
@@ -13,7 +16,10 @@ jobs:
     name: Build and test (local)
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # A warm image cache builds in about a minute. The limit is a backstop
+    # for a cold cache (first run after a package-lock.json change), which
+    # re-encodes every image and takes 8 to 15 minutes on its own.
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -21,7 +27,29 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # Almost all build time is astro:assets encoding every image to AVIF
+      # and WebP. Astro caches the results in node_modules/.astro/assets,
+      # named by a hash of the source and its transform, so a restored
+      # entry is only reused when nothing about that image changed.
+      - name: Restore image cache
+        id: image-cache
+        uses: actions/cache/restore@v5
+        with:
+          path: node_modules/.astro/assets
+          # Key: the lockfile (an Astro or sharp upgrade may change encoder
+          # output, so it starts a fresh cache), then everything that picks
+          # images or their widths. Any change restores the newest cache with
+          # the same lockfile and saves a new one. Bump v1 to start over.
+          key: astro-images-v1-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**', 'astro.config.mjs') }}
+          restore-keys: astro-images-v1-${{ hashFiles('package-lock.json') }}-
       - run: npm run build
+      # Saved right after the build, so a failing test still keeps the cache.
+      - name: Save image cache
+        if: steps.image-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: node_modules/.astro/assets
+          key: ${{ steps.image-cache.outputs.cache-primary-key }}
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test
       - uses: actions/upload-artifact@v7
@@ -30,6 +58,41 @@ jobs:
           name: playwright-report-local
           path: playwright-report/
           retention-days: 14
+
+  # Pull requests can read caches saved on main but not each other's, so
+  # every merge to main rebuilds once to keep a warm cache for new PRs.
+  warm-image-cache:
+    name: Warm image cache
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Restore image cache
+        id: image-cache
+        uses: actions/cache/restore@v5
+        with:
+          path: node_modules/.astro/assets
+          # Key: the lockfile (an Astro or sharp upgrade may change encoder
+          # output, so it starts a fresh cache), then everything that picks
+          # images or their widths. Any change restores the newest cache with
+          # the same lockfile and saves a new one. Bump v1 to start over.
+          key: astro-images-v1-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**', 'astro.config.mjs') }}
+          restore-keys: astro-images-v1-${{ hashFiles('package-lock.json') }}-
+      - name: Build (fills the image cache)
+        if: steps.image-cache.outputs.cache-hit != 'true'
+        run: npm run build
+      - name: Save image cache
+        if: steps.image-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: node_modules/.astro/assets
+          key: ${{ steps.image-cache.outputs.cache-primary-key }}
 
   test-preview:
     name: Test Vercel preview
