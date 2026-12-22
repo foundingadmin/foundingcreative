@@ -170,14 +170,25 @@ test('BrandForge steps: off Home, once as cards under the hero on BrandForge', a
   for (const card of await band.locator('[data-process-card]').all()) await expect(card.locator('img')).toHaveAttribute('alt', /\S/);
 });
 
-test('service work slider steps through projects with its buttons', async ({ page }) => {
+test('service pages show three case study cards at once on desktop', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const id of ['website-services', 'branding-services', 'design-services', 'animation-services', 'event-services', 'custom']) {
+    await page.goto(`/services/${id}/`);
+    const cards = page.locator('#work-slider .case-card');
+    await expect(cards).toHaveCount(3);
+    const last = await cards.last().boundingBox();
+    expect(last!.x + last!.width).toBeLessThanOrEqual(1440);
+  }
+});
+
+test('service work slider scrolls with its buttons on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/services/website-services/');
-  const slider = page.locator('[data-work-slider]');
-  await expect(slider.locator('[data-work-current]')).toHaveText('01');
-  await expect(slider.getByRole('button', { name: 'Previous project' })).toBeDisabled();
-  await slider.getByRole('button', { name: 'Next project' }).click();
-  await expect(slider.locator('[data-work-current]')).toHaveText('02');
-  await expect(slider.getByRole('button', { name: 'Next project' })).toBeDisabled();
+  const slider = page.locator('.our-work__slider');
+  const prev = slider.getByRole('button', { name: 'Previous slides' });
+  await expect(prev).toBeDisabled();
+  await slider.getByRole('button', { name: 'Next slides' }).click();
+  await expect(prev).toBeEnabled();
 });
 
 test('About tells the story, shows client words and logos', async ({ page }) => {
