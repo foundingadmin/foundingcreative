@@ -61,22 +61,33 @@ const studies = only
     padding-block: var(--space-sm) var(--space-lg);
   }
 
-  /* The row fades to the page black at the window's right edge, so the next
-   * arrow sits on dark ground over any cover. Gone once the row reaches its
-   * end, so the last card shows in full. */
-  :global(.our-work__slider)::after {
-    content: '';
-    position: absolute;
-    inset-block: 0;
-    right: calc(50% - 50vw);
-    width: calc(50vw - 50% + var(--fade-width, 10rem));
-    background: linear-gradient(to right, transparent, var(--color-bg) var(--fade-width, 10rem));
-    pointer-events: none;
-    transition: opacity var(--transition-fast);
+  /* The row fades out before the window's right edge, so the next arrow sits
+   * on dark ground over any cover. A mask, not a painted fade, because service
+   * pages put a moving gradient behind it. The row starts at the container and
+   * ends at the window, so 100vw - 100% is the gutter past the container.
+   * Gone once the row reaches its end, so the last card shows in full. */
+  @property --row-fade {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: transparent;
   }
 
-  :global(.our-work__slider:has(.carousel__button--next:disabled))::after {
-    opacity: 0;
+  :global(.our-work__slider .carousel__track) {
+    mask-image: linear-gradient(
+      to left,
+      var(--row-fade) calc(100vw - 100%),
+      black calc(100vw - 100% + var(--fade-width, 10rem))
+    );
+    transition: --row-fade var(--transition-fast);
+  }
+
+  :global(.our-work__slider:has(.carousel__button--next:disabled) .carousel__track) {
+    --row-fade: black;
+  }
+
+  /* A mask would clip the focus ring */
+  :global(.our-work__slider .carousel__track:focus-visible) {
+    mask-image: none;
   }
 
   :global(.our-work__slider .carousel__controls) {
@@ -86,11 +97,6 @@ const studies = only
   @media (max-width: 977px) {
     :global(.our-work__slider) {
       --fade-width: 4rem;
-    }
-
-    /* The buttons sit under the slides here, clear of the fade */
-    :global(.our-work__slider)::after {
-      bottom: calc(2.5rem + var(--space-sm));
     }
   }
 </style>

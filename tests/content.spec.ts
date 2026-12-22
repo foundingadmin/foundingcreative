@@ -133,16 +133,16 @@ test('home says what we do up top, without client logos in the hero', async ({ p
   await expect(page.locator('.stats-panel .stat__value').nth(2)).toHaveAttribute('data-count', '3,000+');
 });
 
-test('service pages explain their process and link two relevant case studies', async ({ page }) => {
+test('service pages explain their process and link their relevant case studies', async ({ page }) => {
   for (const [path, studies] of [
-    ['/services/website-services/', ['/case-study/turntide-website/', '/case-study/atlfreight-website/']],
-    ['/services/branding-services/', ['/case-study/bell-bird-atm/', '/case-study/safezone-product-and-branding/']],
+    ['/services/website-services/', ['/case-study/turntide-website/', '/case-study/atlfreight-website/', '/case-study/82-south-website/']],
+    ['/services/branding-services/', ['/case-study/bell-bird-atm/', '/case-study/safezone-product-and-branding/', '/case-study/82-south-brand/']],
     ['/brandforge/', ['/case-study/bell-bird-atm/', '/case-study/safezone-product-and-branding/']],
   ] as const) {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 2, name: /How .* works/ })).toBeVisible();
     const work = page.locator('#work-slider > li');
-    await expect(work).toHaveCount(2);
+    await expect(work).toHaveCount(studies.length);
     for (const href of studies) await expect(work.locator(`a[href="${href}"]`).first()).toBeAttached();
   }
   await page.goto('/services/branding-services/');

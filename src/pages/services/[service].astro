@@ -5,7 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import FieldNotes from '../../components/FieldNotes.astro';
 import ClientLogos from '../../components/ClientLogos.astro';
 import BrandForgePromo from '../../components/BrandForgePromo.astro';
-import WorkSlider from '../../components/WorkSlider.astro';
+import OurWork from '../../components/OurWork.astro';
 import WipeSlider from '../../components/WipeSlider.astro';
 import { wipeSlide } from '../../lib/images';
 import Icon from '../../components/Icon.astro';
@@ -170,7 +170,7 @@ const jsonLd = [
 
     {data.showBrandForge && <BrandForgePromo />}
 
-    <WorkSlider only={data.work.caseStudies} heading={data.work.heading} intro={data.work.intro} />
+    <OurWork only={data.work.caseStudies} heading={data.work.heading} intro={data.work.intro} />
 
     {
       data.teams && (
