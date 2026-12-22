@@ -34,7 +34,7 @@ jobs:
       # entry is only reused when nothing about that image changed.
       - name: Restore image cache
         id: image-cache
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           path: node_modules/.astro/assets
           # Key: the lockfile (an Astro or sharp upgrade may change encoder
@@ -47,7 +47,7 @@ jobs:
       # Saved right after the build, so a failing test still keeps the cache.
       - name: Save image cache
         if: steps.image-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           path: node_modules/.astro/assets
           key: ${{ steps.image-cache.outputs.cache-primary-key }}
@@ -76,7 +76,7 @@ jobs:
       - run: npm ci
       - name: Restore image cache
         id: image-cache
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           path: node_modules/.astro/assets
           # Key: the lockfile (an Astro or sharp upgrade may change encoder
@@ -90,7 +90,7 @@ jobs:
         run: npm run build
       - name: Save image cache
         if: steps.image-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           path: node_modules/.astro/assets
           key: ${{ steps.image-cache.outputs.cache-primary-key }}
