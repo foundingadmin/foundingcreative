@@ -83,13 +83,23 @@ test('About team members link to their own LinkedIn profiles', async ({ page }) 
   );
 });
 
-test('line illustrations finish drawing in and stay hidden from screen readers', async ({ page }) => {
-  await page.goto('/contact-us/');
-  const art = page.locator('.line-art').first();
-  await expect(art.locator('svg')).toHaveAttribute('aria-hidden', 'true');
-  await expect(art).toHaveClass(/is-revealed/);
-  // Every piece ends fully visible.
-  await expect.poll(() => art.locator('[data-fill]').last().evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+test('hovering a case study card clears its tags and shows the client logo', async ({ page }) => {
+  for (const [path, list] of [
+    ['/case-studies/', '.work-grid'],
+    ['/services/website-services/', '#work-slider'],
+    ['/case-study/turntide-website/', '#work-slider'],
+    ['/', '#service-1-work'],
+  ]) {
+    await page.goto(path);
+    const card = page.locator(`${list} .case-card`).first();
+    const veil = card.locator('.case-card__veil');
+    await expect(veil).toHaveCSS('opacity', '0');
+    await card.hover();
+    await expect(veil).toHaveCSS('opacity', '1');
+    await expect(card.locator('.case-card__image')).toHaveCSS('filter', 'blur(4px)');
+    for (const tags of await card.locator('.case-card__tags').all()) await expect(tags).toHaveCSS('opacity', '0');
+    await expect.poll(() => veil.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
 });
 
 test('the process line fills as you scroll through the steps', async ({ page }) => {

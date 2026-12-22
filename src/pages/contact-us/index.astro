@@ -2,15 +2,15 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import HeroBackdrop from '../../components/HeroBackdrop.astro';
-import LineArt from '../../components/LineArt.astro';
+import Img from '../../components/Img.astro';
 import TeamFaces from '../../components/TeamFaces.astro';
 import Icon from '../../components/Icon.astro';
-import illustrationSvg from '../../assets/pages/contact-illustration.svg?raw';
+import teamPhoto from '../../assets/about/team-conversation.webp';
 import { letsTalkHref, linkedInHref } from '../../data/navigation';
 import { pages } from '../../data/seo';
 
 // Contact, laid out as on the live page: a centered title, the form on the
-// left and the conversation illustration on the right, here over the Field
+// left and a team photo on the right, here over the Field
 // Notes aurora with the form in a frosted card. The form itself is the shared
 // ContactForm, unchanged.
 
@@ -41,7 +41,15 @@ const jsonLd = {
         </div>
 
         <div class="contact__side">
-          <LineArt svg={illustrationSvg} class="contact__art" />
+          <div>
+            <Img
+              class="contact__photo"
+              src={teamPhoto}
+              alt="Three teammates sharing a laugh over coffee at a worktable"
+              widths={[480, 720, 1000]}
+              sizes="(max-width: 977px) 92vw, 440px"
+            />
+          </div>
           <ul class="contact__ways" data-reveal-stagger>
             <li>
               <span class="contact__icon"><Icon name="arrow-up-right" size={18} /></span>
@@ -107,9 +115,11 @@ const jsonLd = {
     gap: var(--space-xl);
   }
 
-  .contact :global(.contact__art) {
-    justify-self: center;
-    width: min(100%, 27.5rem);
+  .contact__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
   }
 
   .contact__ways {

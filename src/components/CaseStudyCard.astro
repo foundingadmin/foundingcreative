@@ -2,10 +2,13 @@
 import Img from './Img.astro';
 import Icon from './Icon.astro';
 import { caseStudyUrl, type CaseStudy } from '../lib/content';
+import { contrast, rgb } from '../lib/color';
 
 // Case study card, styled after the live site's "Our work" cards: the
 // project photo with sector and service tags over it, then the client, the
-// headline, a one-line summary, and "View case study".
+// headline, a one-line summary, and "View case study". On hover the tags
+// clear, the photo blurs under a veil in the study's color, and the client's
+// logo wipes in, like the cover on the case study page.
 
 interface Props {
   study: CaseStudy;
@@ -19,6 +22,13 @@ interface Props {
 const { study, headingLevel = 2, compact = false } = Astro.props;
 const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
 const { data } = study;
+
+// The veil: the study's accent when white reads well on it, else its dark
+// band color (Innovation Forum's orange and Genpact's blue are too bright).
+const theme = data.theme;
+const veil = theme && (contrast(rgb(theme.accent), [255, 255, 255]) >= 8 ? theme.accent : theme.dark);
+// Two logos in one lockup need more width, as on the case study page.
+const wideLogo = data.logo && data.logo.width / data.logo.height > 7;
 ---
 
 <article class="case-card">
@@ -30,6 +40,18 @@ const { data } = study;
       widths={[480, 960]}
       sizes="(max-width: 700px) 85vw, 360px"
     />
+    {
+      data.logo && (
+        <div class="case-card__veil" style={veil && `--card-veil: ${veil}`} aria-hidden="true">
+          <Img
+            class:list={['case-card__logo', wideLogo && 'case-card__logo--wide']}
+            src={data.logo}
+            alt={data.logoAlt ?? ''}
+            height={72}
+          />
+        </div>
+      )
+    }
     {
       !compact && data.sectors.length > 0 && (
         <ul class="case-card__tags" aria-label="Sectors">
@@ -104,12 +126,89 @@ const { data } = study;
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    transition: transform 600ms var(--ease-out);
+    transition:
+      transform 600ms var(--ease-out),
+      filter 600ms var(--ease-out);
   }
 
   .case-card:hover .case-card__image,
   .case-card:focus-within .case-card__image {
     transform: scale(1.05);
+  }
+
+  /* The study's color and logo over the photo, on hover or keyboard focus */
+  .case-card__veil {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: color-mix(in srgb, var(--card-veil, var(--color-night)) 80%, transparent);
+    opacity: 0;
+    transition: opacity 400ms var(--ease-out);
+  }
+
+  .case-card__logo {
+    width: auto;
+    max-width: 60%;
+    height: auto;
+    max-height: 4.5rem;
+  }
+
+  .case-card__logo--wide {
+    max-width: 84%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* The logo wipes in left to right, as on the case study cover */
+    .case-card__logo {
+      mask: linear-gradient(90deg, #000 0 40%, transparent 60% 100%) 100% 0 / 250% 100% no-repeat;
+      transform: translateX(-0.75rem);
+      transition:
+        mask-position 400ms var(--ease-out),
+        transform 400ms var(--ease-out);
+    }
+  }
+
+  /* Only where there is a real pointer: a tap goes straight to the page */
+  @media (hover: hover) {
+    .case-card:hover .case-card__veil {
+      opacity: 1;
+    }
+
+    .case-card:hover:has(.case-card__veil) .case-card__image {
+      filter: blur(4px);
+    }
+
+    .case-card:hover:has(.case-card__veil) .case-card__tags {
+      opacity: 0;
+    }
+
+    .case-card:hover .case-card__logo {
+      mask-position: 0 0;
+      transform: none;
+      transition-duration: 900ms;
+      transition-delay: 100ms;
+    }
+  }
+
+  .case-card:has(a:focus-visible) .case-card__veil {
+    opacity: 1;
+  }
+
+  .case-card:has(.case-card__veil):has(a:focus-visible) .case-card__image {
+    filter: blur(4px);
+  }
+
+  .case-card:has(.case-card__veil):has(a:focus-visible) .case-card__tags {
+    opacity: 0;
+  }
+
+  .case-card:has(a:focus-visible) .case-card__logo {
+    mask-position: 0 0;
+    transform: none;
+    transition-duration: 900ms;
+    transition-delay: 100ms;
   }
 
   /* Tags float over the photo: sectors top left, services bottom left */
@@ -123,6 +222,7 @@ const { data } = study;
     margin: 0;
     padding: 0;
     list-style: none;
+    transition: opacity 250ms var(--ease-out);
   }
 
   .case-card__tags--services {
