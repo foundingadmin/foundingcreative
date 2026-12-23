@@ -198,10 +198,10 @@ test('About tells the story, shows client words and logos', async ({ page }) => 
   expect(h2s.map((t) => t.trim())).toEqual([
     'Senior talent, start to finish.',
     'What we stand for',
-    'Built to fit your process',
     'Meet the team',
     'Our experience in numbers',
     'Proof is in the partnership.',
+    'Built to fit your process',
   ]);
   await expect(page.locator('.split-bar dt')).toHaveText(['Founding Creative', 'Traditional agency']);
   // The same bento as Home's testimonials, with different partners
@@ -215,7 +215,7 @@ test('About tells the story, shows client words and logos', async ({ page }) => 
     'Patrick Scheri',
   ]);
   await expect(page.getByRole('region', { name: "Brands we've worked with" })).toBeAttached();
-  // No closing CTA: the footer's message form follows the logos directly.
+  // No closing CTA: the footer's message form follows the engagement models.
   await expect(page.locator('main .cta, main .cta-strip')).toHaveCount(0);
 });
 

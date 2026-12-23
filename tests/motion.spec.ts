@@ -71,16 +71,38 @@ test('BrandForge shows its workshop slider and branding work', async ({ page }) 
   await expect(page.locator('.stat__value').first()).toHaveAttribute('data-count', '75%');
 });
 
-test('About team members link to their own LinkedIn profiles', async ({ page }) => {
+test('About team cards open a lightbox that links to their own LinkedIn', async ({ page }) => {
   await page.goto('/about-us/');
-  const links = page.locator('.person__linkedin');
-  await expect(links).toHaveCount(6);
-  const hrefs = await links.evaluateAll((els) => els.map((el) => el.getAttribute('href')));
+  await expect(page.locator('.person')).toHaveCount(6);
+  const hrefs = await page.locator('.bio__linkedin').evaluateAll((els) => els.map((el) => el.getAttribute('href')));
   expect(new Set(hrefs).size).toBe(6);
-  await expect(page.getByRole('link', { name: 'Tyler Lukey on LinkedIn' })).toHaveAttribute(
+
+  const opener = page.getByRole('button', { name: /^Tyler Lukey\s?: read bio$/ });
+  const dialog = page.getByRole('dialog', { name: 'Tyler Lukey' });
+  await expect(dialog).toBeHidden();
+
+  // Anywhere on the card opens it, the photo included.
+  const card = page.locator('.person', { has: opener });
+  await card.scrollIntoViewIfNeeded();
+  await card.click({ position: { x: 40, y: 40 } });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('img', { name: 'Tyler Lukey, Systems & Product Design' })).toBeVisible();
+  await expect(dialog.getByRole('link', { name: /^LinkedIn profile\s?: Tyler Lukey$/ })).toHaveAttribute(
     'href',
     'https://www.linkedin.com/in/tylerlukey/',
   );
+
+  // Escape, the close button and the backdrop all close it; focus goes back.
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(opener).toBeFocused();
+  await opener.press('Enter');
+  await dialog.getByRole('button', { name: 'Close' }).click();
+  await expect(dialog).toBeHidden();
+  await opener.press('Enter');
+  await expect(dialog).toBeVisible();
+  await page.mouse.click(5, 5);
+  await expect(dialog).toBeHidden();
 });
 
 test('hovering a case study card clears its tags and shows the client logo', async ({ page }) => {

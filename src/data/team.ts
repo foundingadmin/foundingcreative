@@ -18,8 +18,11 @@ export interface Person {
   role: string;
   photo: ImageMetadata;
   linkedin: string;
-  /** A short bio for the About page (one or two sentences). Shown when set. */
+  /** Bio paragraph for the About page lightbox, drawn only from the person's
+   * LinkedIn profile. Shown when set. */
   bio?: string;
+  /** A more personal note under the bio. Shown when set. */
+  personal?: string;
 }
 
 export const people = {
