@@ -1,0 +1,249 @@
+---
+// DRAFT. FTAI study 01, Corporate Rebrand Strategy: an outline in lorem ipsum
+// until the brief is written (docs/case-study-sop.md). Not linked from
+// anywhere, kept out of search (noindex in src/data/seo.ts, NOINDEX in
+// astro.config.mjs). It closes with the FTAI anthology map, which every FTAI
+// study shares.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AnthologyMap from '../../../components/AnthologyMap.astro';
+
+const lorem =
+  'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
+const loremShort = 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.';
+
+const challenge = ['Lorem ipsum dolor', 'Consectetur adipiscing', 'Sed do eiusmod'];
+const approach = ['Tempor incididunt', 'Ut labore et dolore', 'Magna aliqua'];
+const features = ['Feature section one', 'Feature section two', 'Feature section three'];
+const outcomes = [
+  { value: '00%', label: 'Lorem ipsum dolor sit' },
+  { value: '0x', label: 'Consectetur adipiscing' },
+  { value: '00', label: 'Sed do eiusmod tempor' },
+];
+---
+
+<BaseLayout>
+  <header class="draft-hero under-header">
+    <div class="container" data-intro>
+      <p class="draft-flag">Draft outline, placeholder copy</p>
+      <p class="draft-eyebrow">FTAI · Study 01</p>
+      <h1 class="draft-hero__title">Corporate Rebrand Strategy</h1>
+      <p class="draft-hero__sub">
+        One company built by four new brands. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+        tempor.
+      </p>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="draft-placeholder draft-placeholder--hero" aria-hidden="true">Hero image</div>
+  </div>
+
+  <section class="container section draft-lead" aria-label="Summary">
+    <p>{loremShort}</p>
+  </section>
+
+  <section class="container section" aria-labelledby="challenge-heading">
+    <h2 id="challenge-heading">The challenge</h2>
+    <ol class="draft-cards">
+      {
+        challenge.map((title) => (
+          <li>
+            <h3>{title}</h3>
+            <p>{lorem}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="container section" aria-labelledby="approach-heading">
+    <h2 id="approach-heading">Our approach</h2>
+    <ol class="draft-cards">
+      {
+        approach.map((title) => (
+          <li>
+            <h3>{title}</h3>
+            <p>{lorem}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  {
+    features.map((title, i) => (
+      <section class="container section draft-feature" aria-labelledby={`feature-${i}-heading`}>
+        <div>
+          <h2 id={`feature-${i}-heading`}>{title}</h2>
+          <p>{lorem} {loremShort}</p>
+        </div>
+        <div class="draft-placeholder" aria-hidden="true">
+          Image placeholder
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="container section" aria-labelledby="outcomes-heading">
+    <h2 id="outcomes-heading">Key outcomes</h2>
+    <dl class="draft-outcomes">
+      {
+        outcomes.map((o) => (
+          <div>
+            <dt>{o.label}</dt>
+            <dd>{o.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="container section" aria-label="Client quote">
+    <blockquote class="draft-quote">
+      <p>“{lorem}”</p>
+      <footer>Client Name, Job Title</footer>
+    </blockquote>
+  </section>
+
+  <AnthologyMap current="01" />
+</BaseLayout>
+
+<style>
+  .draft-hero {
+    padding-top: calc(var(--header-height) + var(--space-2xl));
+    padding-bottom: var(--space-xl);
+  }
+
+  .draft-flag {
+    display: inline-block;
+    margin: 0 0 var(--space-lg);
+    padding: var(--space-3xs) var(--space-sm);
+    border: 1px dashed var(--color-ftai-gold);
+    border-radius: var(--radius-pill);
+    color: var(--color-ftai-gold);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .draft-eyebrow {
+    margin: 0 0 var(--space-xs);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .draft-hero__title {
+    margin: 0 0 var(--space-md);
+    font-size: var(--font-size-h1);
+    line-height: var(--line-height-tight);
+  }
+
+  .draft-hero__sub {
+    max-width: 44rem;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-lg);
+  }
+
+  .draft-placeholder {
+    display: grid;
+    place-items: center;
+    min-height: 18rem;
+    border: 1px dashed var(--color-stroke);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    text-transform: uppercase;
+  }
+
+  .draft-placeholder--hero {
+    aspect-ratio: 16 / 9;
+  }
+
+  .draft-lead p {
+    max-width: 44rem;
+    margin: 0;
+    font-size: var(--font-size-h5);
+    line-height: var(--line-height-snug);
+  }
+
+  .draft-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-md);
+    margin: var(--space-xl) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .draft-cards li {
+    padding: var(--space-lg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    background: var(--color-surface);
+  }
+
+  .draft-cards h3 {
+    margin: 0 0 var(--space-xs);
+    font-size: var(--font-size-h6);
+  }
+
+  .draft-cards p,
+  .draft-feature p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .draft-feature {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  .draft-outcomes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--space-md);
+    margin: var(--space-xl) 0 0;
+  }
+
+  .draft-outcomes div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-2xs);
+  }
+
+  .draft-outcomes dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--font-size-h2);
+    line-height: var(--line-height-tight);
+  }
+
+  .draft-outcomes dt {
+    color: var(--color-text-muted);
+  }
+
+  .draft-quote {
+    max-width: 50rem;
+    margin: 0;
+  }
+
+  .draft-quote p {
+    margin: 0 0 var(--space-md);
+    font-family: var(--font-display);
+    font-size: var(--font-size-h4);
+    line-height: var(--line-height-snug);
+  }
+
+  .draft-quote footer {
+    color: var(--color-text-muted);
+  }
+</style>

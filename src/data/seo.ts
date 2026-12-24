@@ -147,6 +147,15 @@ export const pages: Record<string, PageSeo> = {
     image: brand4,
     imageAlt: 'Hand-drawn logo sketches on graph paper',
   },
+  // Draft, not linked from anywhere yet (the FTAI anthology, study 01).
+  '/case-study/ftai-corporate-rebrand-strategy/': {
+    title: 'FTAI Corporate Rebrand Strategy | Founding Creative',
+    description:
+      'Draft: how Founding Creative built the corporate rebrand strategy behind FTAI, one company built by four new brands.',
+    crumb: 'FTAI Corporate Rebrand Strategy',
+    parents: [{ name: 'Case Studies', path: '/case-studies/' }],
+    noindex: true,
+  },
   '/404/': {
     title: 'Page not found - Founding Creative',
     description:
