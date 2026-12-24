@@ -76,6 +76,8 @@ test('About team cards open a lightbox that links to their own LinkedIn', async 
   await expect(page.locator('.person')).toHaveCount(6);
   const hrefs = await page.locator('.bio__linkedin').evaluateAll((els) => els.map((el) => el.getAttribute('href')));
   expect(new Set(hrefs).size).toBe(6);
+  // Everyone has a bio.
+  await expect(page.locator('.bio', { has: page.locator('.bio__text') })).toHaveCount(6);
 
   const opener = page.getByRole('button', { name: /^Tyler Lukey\s?: read bio$/ });
   const dialog = page.getByRole('dialog', { name: 'Tyler Lukey' });
