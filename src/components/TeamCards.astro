@@ -1,0 +1,403 @@
+---
+import Img from './Img.astro';
+import Icon from './Icon.astro';
+import type { Person } from '../data/team';
+
+// The About page's team grid. Each card is one button that opens a lightbox
+// (a modal <dialog>, like the mobile menu) with the photo, name, title and
+// bio. Bios and personal notes live in src/data/team.ts.
+interface Props {
+  people: Person[];
+}
+
+const { people } = Astro.props;
+const dialogId = (person: Person) => `bio-${person.short.toLowerCase()}`;
+---
+
+<ul class="team" data-reveal-stagger>
+  {
+    people.map((person) => (
+      <li class="person">
+        <div class="person__photo">
+          <Img
+            src={person.photo}
+            alt={`${person.name}, ${person.role}`}
+            widths={[320, 640]}
+            sizes="(max-width: 600px) 80vw, 300px"
+          />
+          <span class="person__arrow" aria-hidden="true">
+            <Icon name="arrow-up-right" size={22} />
+          </span>
+          <span class="person__more" aria-hidden="true">
+            Meet {person.short}
+          </span>
+        </div>
+        <h3>
+          <button type="button" class="person__open" aria-haspopup="dialog" aria-controls={dialogId(person)}>
+            {person.name}<span class="visually-hidden">: read bio</span>
+          </button>
+        </h3>
+        <p>{person.role}</p>
+      </li>
+    ))
+  }
+</ul>
+
+{
+  people.map((person) => (
+    <dialog class="bio" id={dialogId(person)} aria-labelledby={`${dialogId(person)}-name`}>
+      <button type="button" class="bio__close" data-close>
+        <Icon name="x" size={24} />
+        <span class="visually-hidden">Close</span>
+      </button>
+      <div class="bio__layout">
+        <div class="bio__photo">
+          <Img
+            src={person.photo}
+            alt={`${person.name}, ${person.role}`}
+            widths={[320, 640]}
+            sizes="(max-width: 700px) 160px, 300px"
+          />
+        </div>
+        <div>
+          <h3 id={`${dialogId(person)}-name`} class="bio__name">
+            {person.name}
+          </h3>
+          <p class="bio__role">{person.role}</p>
+          {person.bio && <p class="bio__text">{person.bio}</p>}
+          {person.personal && <p class="bio__text">{person.personal}</p>}
+          <a class="bio__linkedin" href={person.linkedin}>
+            <Icon name="linkedin" size={18} />
+            <span>
+              LinkedIn profile<span class="visually-hidden">: {person.name}</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </dialog>
+  ))
+}
+
+<script>
+  for (const opener of document.querySelectorAll<HTMLButtonElement>('.person__open')) {
+    const dialog = document.getElementById(opener.getAttribute('aria-controls')!) as HTMLDialogElement;
+    opener.addEventListener('click', () => dialog.showModal());
+    dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
+    // Close on a click on the backdrop. Clicks on the panel's own empty space
+    // also target the dialog, so check the position.
+    dialog.addEventListener('click', (event) => {
+      const box = dialog.getBoundingClientRect();
+      const outside =
+        event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
+      if (event.target === dialog && outside) dialog.close();
+    });
+  }
+</script>
+
+<style>
+  .team {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-2xl) var(--space-xl);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+  }
+
+  .person {
+    position: relative;
+    width: 100%;
+    max-width: 18.75rem;
+    margin-inline: auto;
+  }
+
+  .person__photo {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-2xl);
+    transition:
+      transform 600ms var(--ease-out),
+      box-shadow 600ms var(--ease-out);
+  }
+
+  .person__photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    transition: transform 600ms var(--ease-out);
+  }
+
+  /* Darkens the foot of the photo so the label reads on any portrait */
+  .person__photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(0 4 7 / 0.75), transparent 55%);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+  }
+
+  .person__arrow {
+    position: absolute;
+    z-index: 1;
+    top: var(--space-sm);
+    right: var(--space-sm);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-white);
+    color: var(--color-night);
+    transition:
+      background-color var(--transition-fast),
+      opacity var(--transition-fast),
+      transform var(--transition-fast);
+  }
+
+  .person__more {
+    position: absolute;
+    z-index: 1;
+    bottom: var(--space-md);
+    left: var(--space-md);
+    color: var(--color-white);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    opacity: 0;
+    transform: translateY(0.5rem);
+    transition:
+      opacity var(--transition-fast),
+      transform var(--transition-fast);
+  }
+
+  /* With a mouse the arrow waits for the hover. Touch screens always show it,
+   * since nothing else there says the card opens. */
+  @media (hover: hover) {
+    .person__arrow {
+      opacity: 0;
+      transform: translate(-0.375rem, 0.375rem);
+    }
+  }
+
+  .person:is(:hover, :focus-within) .person__photo {
+    box-shadow: 0 1.5rem 3rem rgb(0 4 7 / 0.18);
+    transform: translateY(-4px);
+  }
+
+  .person:is(:hover, :focus-within) .person__photo img {
+    transform: scale(1.04);
+  }
+
+  .person:is(:hover, :focus-within) .person__more {
+    opacity: 1;
+    transform: none;
+  }
+
+  .person:is(:hover, :focus-within) .person__photo::after {
+    opacity: 1;
+  }
+
+  .person:is(:hover, :focus-within) .person__arrow {
+    background-color: var(--color-mint);
+    opacity: 1;
+    transform: none;
+  }
+
+  .person h3 {
+    margin: var(--space-md) 0 var(--space-3xs);
+    color: var(--color-night);
+    font-size: var(--font-size-h4);
+    font-weight: var(--font-weight-regular);
+  }
+
+  .person p {
+    margin: 0;
+    color: var(--color-neutral-dark);
+  }
+
+  .person__open {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: inherit;
+  }
+
+  /* The button covers the whole card */
+  .person__open::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    border-radius: var(--radius-2xl);
+    cursor: pointer;
+  }
+
+  :global(.has-cursor) .person__open::after {
+    cursor: none;
+  }
+
+  .person__open:focus-visible {
+    outline: none;
+  }
+
+  .person__open:focus-visible::after {
+    outline: var(--focus-ring-width) solid var(--color-mint-darker);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  /* ===== Lightbox ===== */
+  .bio {
+    width: min(100% - 2 * var(--container-gutter), 54rem);
+    max-width: none;
+    max-height: calc(100dvh - 2 * var(--space-md));
+    margin: auto;
+    padding: var(--space-xl);
+    overflow-y: auto;
+    border: 0;
+    border-radius: var(--radius-card);
+    background-color: var(--color-white);
+    color: var(--color-night);
+    /* The custom cursor sits below the top layer, so use the system one */
+    cursor: auto;
+  }
+
+  .bio::backdrop {
+    background-color: rgb(0 4 7 / 0.7);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  .bio[open] {
+    animation: bio-in 350ms var(--ease-out);
+  }
+
+  .bio[open]::backdrop {
+    animation: bio-fade 350ms var(--ease-out);
+  }
+
+  @keyframes bio-in {
+    from {
+      opacity: 0;
+      transform: translateY(1rem) scale(0.98);
+    }
+  }
+
+  @keyframes bio-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bio[open],
+    .bio[open]::backdrop {
+      animation: none;
+    }
+  }
+
+  .bio__close {
+    position: absolute;
+    top: var(--space-sm);
+    right: var(--space-sm);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-neutral-lightest);
+    color: var(--color-night);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+  }
+
+  .bio__close:hover {
+    background-color: var(--color-mint);
+  }
+
+  .bio :is(button, a):focus-visible {
+    outline-color: var(--color-mint-darker);
+  }
+
+  .bio__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 18.75rem) minmax(0, 1fr);
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  .bio__photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius-xl);
+  }
+
+  .bio__name {
+    margin: 0 var(--space-xl) var(--space-3xs) 0;
+    color: var(--color-night);
+    font-size: var(--font-size-h4);
+    font-weight: var(--font-weight-regular);
+  }
+
+  .bio__role {
+    margin: 0 0 var(--space-md);
+    color: var(--color-mint-darker);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .bio__text {
+    margin: 0 0 var(--space-sm);
+    color: var(--color-neutral-dark);
+  }
+
+  .bio__linkedin {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    margin-top: var(--space-2xs);
+    color: var(--color-night);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+  }
+
+  .bio__linkedin:hover {
+    color: var(--color-mint-darker);
+  }
+
+  /* ===== Small screens ===== */
+  @media (max-width: 977px) {
+    .team {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 700px) {
+    .bio {
+      padding: var(--space-lg) var(--space-md);
+    }
+
+    .bio__layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .bio__photo {
+      max-width: 10rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .team {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

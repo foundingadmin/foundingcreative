@@ -1,10 +1,10 @@
 ---
-import Img from '../../components/Img.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import StatCards from '../../components/StatCards.astro';
 import ClientLogos from '../../components/ClientLogos.astro';
 import Icon from '../../components/Icon.astro';
 import { team } from '../../data/team';
+import TeamCards from '../../components/TeamCards.astro';
 import Testimonials from '../../components/Testimonials.astro';
 import { aboutTestimonials } from '../../data/testimonials';
 import { pages } from '../../data/seo';
@@ -97,7 +97,7 @@ const jsonLd = {
     <PhotoCollage photos={aboutPhotos} />
   </section>
 
-  <!-- White band: intro, values, how we work, team, numbers, client words, logos -->
+  <!-- White band: intro, values, team, numbers, client words, logos, how we work -->
   <div class="about-light curve-top curve-bottom">
     <!-- Intro, with "The Founding difference" split from the Creative GTM deck -->
     <section class="container section story" aria-labelledby="intro-heading">
@@ -153,6 +153,48 @@ const jsonLd = {
       </dl>
     </section>
 
+    <section class="container section" aria-labelledby="team-heading">
+      <div class="section__intro about-light__intro">
+        <h2 id="team-heading">Meet the team</h2>
+      </div>
+      <TeamCards people={people} />
+    </section>
+
+    <!-- Our experience in numbers: the dark feature panel -->
+    <div class="container section">
+      <section class="stats-panel" aria-labelledby="stats-heading" data-reveal>
+        <h2 id="stats-heading">Our experience in numbers</h2>
+        <p class="stats-panel__year">{statsYear} at a glance</p>
+        <StatCards stats={stats} variant="band" />
+        {
+          breakdown.length > 0 && (
+            <div class="stats-panel__breakdown">
+              <StatCards stats={breakdown} variant="band" />
+            </div>
+          )
+        }
+      </section>
+    </div>
+
+    <!-- Client words: the same bento as Home's "Proof is better than a pitch",
+         with different partners (src/data/testimonials.ts) -->
+    <section class="container section" aria-labelledby="testimonials-heading">
+      <div class="section__intro section__intro--center section__intro--wide about-light__intro">
+        <h2 id="testimonials-heading">Proof is in the partnership.</h2>
+        <p class="section__lead">Hear from the teams we build with.</p>
+      </div>
+      <Testimonials tiles={aboutTestimonials} />
+      <p class="section__more">
+        <a class="button button--primary" href="https://www.trustpilot.com/review/foundingcreative.com">
+          View all testimonials<span class="visually-hidden"> on Trustpilot</span> <Icon name="arrow-up-right" size={16} />
+        </a>
+      </p>
+    </section>
+
+    <section class="about-light__logos" aria-label="Brands we've worked with">
+      <ClientLogos />
+    </section>
+
     <!-- How we work: the three engagement models -->
     <section class="engagement-band" aria-labelledby="engagement-heading">
       <div class="container section">
@@ -199,70 +241,6 @@ const jsonLd = {
           }
         </ul>
       </div>
-    </section>
-
-    <section class="container section" aria-labelledby="team-heading">
-      <div class="section__intro about-light__intro">
-        <h2 id="team-heading">Meet the team</h2>
-      </div>
-      <ul class="team" data-reveal-stagger>
-        {
-          people.map((person) => (
-            <li class="person">
-              <div class="person__photo">
-                <Img
-                  src={person.photo}
-                  alt={`${person.name}, ${person.role}`}
-                  widths={[320, 640]}
-                  sizes="(max-width: 600px) 80vw, 300px"
-                />
-                <a class="person__linkedin" href={person.linkedin}>
-                  <Icon name="linkedin" size={20} />
-                  <span class="visually-hidden">{person.name} on LinkedIn</span>
-                </a>
-              </div>
-              <h3>{person.name}</h3>
-              <p>{person.role}</p>
-              {person.bio && <p class="person__bio">{person.bio}</p>}
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-
-    <!-- Our experience in numbers: the dark feature panel -->
-    <div class="container section">
-      <section class="stats-panel" aria-labelledby="stats-heading" data-reveal>
-        <h2 id="stats-heading">Our experience in numbers</h2>
-        <p class="stats-panel__year">{statsYear} at a glance</p>
-        <StatCards stats={stats} variant="band" />
-        {
-          breakdown.length > 0 && (
-            <div class="stats-panel__breakdown">
-              <StatCards stats={breakdown} variant="band" />
-            </div>
-          )
-        }
-      </section>
-    </div>
-
-    <!-- Client words: the same bento as Home's "Proof is better than a pitch",
-         with different partners (src/data/testimonials.ts) -->
-    <section class="container section" aria-labelledby="testimonials-heading">
-      <div class="section__intro section__intro--center section__intro--wide about-light__intro">
-        <h2 id="testimonials-heading">Proof is in the partnership.</h2>
-        <p class="section__lead">Hear from the teams we build with.</p>
-      </div>
-      <Testimonials tiles={aboutTestimonials} />
-      <p class="section__more">
-        <a class="button button--primary" href="https://www.trustpilot.com/review/foundingcreative.com">
-          View all testimonials<span class="visually-hidden"> on Trustpilot</span> <Icon name="arrow-up-right" size={16} />
-        </a>
-      </p>
-    </section>
-
-    <section class="about-light__logos" aria-label="Brands we've worked with">
-      <ClientLogos />
     </section>
   </div>
 </BaseLayout>
@@ -318,89 +296,6 @@ const jsonLd = {
 
   .about-light .section__lead {
     margin-inline: auto;
-    color: var(--color-neutral-dark);
-  }
-
-  .team {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-2xl) var(--space-xl);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    text-align: center;
-  }
-
-  .person__photo {
-    position: relative;
-    max-width: 18.75rem;
-    margin-inline: auto;
-  }
-
-  .person__photo img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: var(--radius-2xl);
-    transition:
-      transform 600ms var(--ease-out),
-      box-shadow 600ms var(--ease-out);
-  }
-
-  .person:hover .person__photo img {
-    box-shadow: 0 1.5rem 3rem rgb(0 4 7 / 0.18);
-    transform: translateY(-4px);
-  }
-
-  /* The LinkedIn tab notched into the photo's corner, as on the live page.
-   * The two small curves either side make the white flow into the cut. */
-  .person__linkedin {
-    position: absolute;
-    top: 0;
-    right: 0;
-    display: grid;
-    place-items: center;
-    width: 3.25rem;
-    height: 3.25rem;
-    border-bottom-left-radius: var(--radius-lg);
-    background-color: var(--color-white);
-    color: var(--color-neutral);
-    transition: color var(--transition-fast);
-  }
-
-  .person__linkedin::before,
-  .person__linkedin::after {
-    content: '';
-    position: absolute;
-    width: var(--radius-lg);
-    height: var(--radius-lg);
-    background: radial-gradient(circle at 0 100%, transparent var(--radius-lg), var(--color-white) calc(var(--radius-lg) + 0.5px));
-  }
-
-  .person__linkedin::before {
-    top: 0;
-    right: 100%;
-  }
-
-  .person__linkedin::after {
-    top: 100%;
-    right: 0;
-  }
-
-  .person__linkedin:hover {
-    color: var(--color-night);
-  }
-
-  .person h3 {
-    margin: var(--space-md) 0 var(--space-3xs);
-    color: var(--color-night);
-    font-size: var(--font-size-h4);
-    font-weight: var(--font-weight-regular);
-  }
-
-  .person p {
-    margin: 0;
     color: var(--color-neutral-dark);
   }
 
@@ -482,12 +377,6 @@ const jsonLd = {
   /* 10% is too narrow for its label; the caption carries it */
   .split-bar--ours .split-bar__management {
     font-size: 0;
-  }
-
-  .person__bio {
-    margin-top: var(--space-2xs);
-    font-size: var(--font-size-sm);
-    opacity: 0.8;
   }
 
   /* ===== How we work: three engagement models, as light cards ===== */
@@ -717,17 +606,12 @@ const jsonLd = {
 
   /* ===== Small screens ===== */
   @media (max-width: 977px) {
-    .team {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
     .values {
       grid-template-columns: repeat(2, 1fr);
     }
   }
 
   @media (max-width: 600px) {
-    .team,
     .values {
       grid-template-columns: 1fr;
     }
