@@ -48,7 +48,7 @@ Image-led pages: big visuals carry the story and the copy stays short. A case st
 
 | Module (`type`) | What it does | Reads |
 | --- | --- | --- |
-| `statement` | One sentence, huge, on the client's primary color | `text` |
+| `statement` | One sentence, huge, on the client's primary color, under the white logo if `logo: true` | `text` |
 | `board` | Brand guide pages in a tilted grid that runs off both edges (always full width) | 4 to 9 page images |
 | `colors` | Tall swatches that rise into place, labeled with name, role, hex and RGB | `brandKit.colors` |
 | `logo` | The brand mark builds itself piece by piece (`brandKit.mark`, an SVG beside the entry); without one, the logo wipes in | `brandKit.mark` or `logo` |
@@ -58,7 +58,7 @@ Image-led pages: big visuals carry the story and the copy stays short. A case st
 | `scene` | A person using the real work, inside the 1500px frame; `concept: true` adds a "Concept" label | one image |
 | `device` | The full-page capture scrolls inside a laptop as the page scrolls | full-page capture |
 | `clip` | A short silent loop of the real site in use, over its poster; loads after the page and never plays under reduced motion | an MP4 in `public/media/`, a poster image |
-| `numbers` | The brand kit's stats, large, with a credit line | `brandKit.stats` |
+| `numbers` | The brand kit's stats, large, with a credit line; or, with `panels`, two to four numbered panels for a client's framework | `brandKit.stats` or `panels` |
 | `scope` | The long process list, collapsed | `steps` |
 | `conclusion` | Conclusion beside Key outcomes | paragraphs, outcomes |
 
@@ -70,7 +70,7 @@ Image-led pages: big visuals carry the story and the copy stays short. A case st
 
 **Brand board pages:** render the brand guide PDF to 1600px images and pick up to nine. Leave out any page with a known typo, a placeholder title or third-party logos.
 
-**Scenes:** `scripts/case-study-scene.mjs scene` has `laptop`, `laptop-phone`, `two-phones`, `two-laptops`, `laptop-over-shoulder`, `laptop-in-hands` and `phone-in-hand`; the person scenes take an optional `setting`. Screens are flat green, and the real screenshot is composited on. **Never show made-up people as the client's employees:** no generated crew, staff or team in the client's branding. People in a scene are anonymous visitors using the work. Save four variants per scene to `review/<client>/v3/` and wait for the owner's picks.
+**Scenes:** `scripts/case-study-scene.mjs scene` has `laptop`, `laptop-desk` (alone on a desk in warm side light, takes a `setting`), `laptop-phone`, `two-phones`, `two-laptops`, `laptop-over-shoulder`, `laptop-in-hands` and `phone-in-hand`; the person scenes take an optional `setting`. Screens are flat green, and the real screenshot is composited on. **Never show made-up people as the client's employees:** no generated crew, staff or team in the client's branding. People in a scene are anonymous visitors using the work. Save four variants per scene to `review/<client>/v3/` and wait for the owner's picks.
 
 **Layout:** headings and the points under a visual are centered. Neighboring modules on the same band color share one gap, so change color only where a new section starts. Don't show the client's own numbers (cities, countries, headcount) as stats: results are what our work did.
 
