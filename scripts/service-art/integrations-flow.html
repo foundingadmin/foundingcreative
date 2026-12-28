@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body { background: radial-gradient(circle at 78% 24%, #0d4a63, transparent 58%), radial-gradient(circle at 10% 90%, #142a4d, transparent 55%), #050b12; color: #fff; }
+svg.lines { inset: 0; }
+.form { left: 90px; top: 235px; width: 570px; height: 730px; background: #fff; color: #0b1420; border-radius: 34px; overflow: hidden; }
+.bar { height: 66px; background: #e9eef3; display: flex; gap: 14px; align-items: center; padding-left: 28px; } .bar b { width: 20px; height: 20px; border-radius: 50%; background: #b9c4cf; }
+.in { padding: 40px 44px; } .in h1 { font-size: 52px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 30px; }
+.f { height: 88px; border: 3px solid #cfd8e1; border-radius: 16px; font-size: 34px; line-height: 82px; padding-left: 26px; color: #4b5a69; margin-bottom: 22px; }
+.go { height: 96px; border-radius: 99px; background: #69eeff; font-size: 38px; font-weight: 800; line-height: 96px; text-align: center; margin-top: 34px; }
+.card { left: 900px; width: 610px; border-radius: 34px; background: rgb(255 255 255 / 0.09); border: 2px solid rgb(255 255 255 / 0.22); display: flex; align-items: center; gap: 34px; padding: 0 36px; }
+.tile { width: 128px; height: 128px; flex: none; border-radius: 28px; background: #fff; display: grid; place-items: center; } .tile img { width: 84px; }
+.card h2 { font-size: 44px; font-weight: 800; letter-spacing: -0.01em; } .card p { font-size: 33px; margin-top: 6px; color: #c3d3de; }
+.main { background: #0b3a55; border-color: #69eeff; box-shadow: 0 0 90px rgb(105 238 255 / 0.5); }
+</style>
+<svg class="abs lines" width="1600" height="1200" fill="none" stroke="#69eeff" stroke-width="7" stroke-linecap="round">
+<path d="M660 820 C800 820 760 270 890 270" /><path d="M660 820 C800 820 770 660 890 660" stroke-opacity=".7"/><path d="M660 820 C800 820 780 970 890 970" stroke-opacity=".7"/>
+<g fill="#69eeff" stroke="none"><circle cx="660" cy="820" r="17"/><circle cx="893" cy="270" r="17"/><circle cx="893" cy="660" r="14"/><circle cx="893" cy="970" r="14"/></g></svg>
+<div class="abs form shadow"><div class="bar"><b></b><b></b><b></b></div><div class="in"><h1>Request a quote</h1><div class="f">Name</div><div class="f">Work email</div><div class="f">Company</div><div class="go">Send</div></div></div>
+<div class="abs card main" style="top:90px;height:360px"><img src="../../src/assets/services/integrations/salesforce.webp" style="width:270px"><div><h2>New lead</h2><p>Created and routed to sales</p></div></div>
+<div class="abs card" style="top:540px;height:240px"><div class="tile"><img src="../../src/assets/services/integrations/hubspot.svg"></div><div><h2>HubSpot</h2><p>Follow-up email queued</p></div></div>
+<div class="abs card" style="top:850px;height:240px"><div class="tile"><img src="../../src/assets/services/integrations/google.svg"></div><div><h2>Google Analytics</h2><p>Conversion recorded</p></div></div>

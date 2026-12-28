@@ -99,6 +99,7 @@ At cutover, nothing needs to change in the code: once foundingcreative.com point
 - Every `<img>` has meaningful alt text, or `alt=""` only when purely decorative.
 - Render every image with `src/components/Img.astro`. It wraps `astro:assets`: raster images become `<Picture>` with AVIF and WebP, SVGs stay `<Image>`. Give it `widths` and `sizes` (or a fixed `width`/`height`) so the browser picks the right file. Raster images live in `src/assets/` or next to their content entry, never in `public/`.
 - Images below the fold lazy-load (the default). The one LCP image per page gets `loading="eager"` and `fetchpriority="high"`, and is passed to `BaseLayout` as `lcpImage` for a preload. Keep its widths and sizes in `src/lib/images.ts` so the preload and the `<Picture>` request the same file.
+- The composite images on the service pages (user journey, design system, integrations...) are laid out in HTML in `scripts/service-art/`. Edit one there and run `node scripts/service-art/render.mjs <name>`.
 - Content above the fold animates with `data-intro` (pure CSS), never `data-reveal` (waits for a script, delays LCP).
 - Background video sits over a poster image and only downloads after the page loads (`HeroBackdrop` `variant="video"`).
 - Links describe their destination ("See the Turntide case study", not "Learn more"). If the visible text has to stay short, add visually hidden text that names the destination.

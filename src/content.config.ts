@@ -217,6 +217,8 @@ const services = defineCollection({
                 what: z.string(),
                 how: z.string(),
                 image: pic,
+                // Logos under the write-up, like the tools we integrate with.
+                logos: z.array(z.object({ name: z.string(), src: image() })).optional(),
               }),
             )
             .min(1),

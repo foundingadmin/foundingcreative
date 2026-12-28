@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body { background: #0d1117; }
+.glow { inset: 0; background: radial-gradient(circle at 72% 75%, rgb(180 30 35 / 0.5), transparent 52%); }
+pre { left: 0; top: 0; padding: 60px 0 0 40px; font: 500 35px/60px 'Ubuntu Mono', 'SF Mono', Menlo, monospace; color: #e6edf3; counter-reset: l; }
+pre span.l { display: block; } pre span.l::before { counter-increment: l; content: counter(l); display: inline-block; width: 60px; margin-right: 40px; color: #4b5563; text-align: right; }
+i { font-style: normal; } .t { color: #7ee787; } .a { color: #79c0ff; } .s { color: #ffb4a2; } .k { color: #ff7b72; } .m { color: #8b949e; }
+.lap { width: 1290px; right: -60px; bottom: -70px; filter: drop-shadow(0 40px 60px rgb(0 0 0 / 0.7)); }
+</style>
+<pre class="abs"><span class="l"><i class="m">---</i></span><span class="l"><i class="k">import</i> Hero <i class="k">from</i> <i class="s">'./Hero.astro'</i>;</span><span class="l"><i class="k">import</i> Lanes <i class="k">from</i> <i class="s">'./Lanes.astro'</i>;</span><span class="l"><i class="k">const</i> <i class="a">stats</i> = <i class="k">await</i> getEntry(<i class="s">'fleet'</i>);</span><span class="l"><i class="m">---</i></span><span class="l">&lt;<i class="t">Layout</i> <i class="a">title</i>=<i class="s">"ATL Freight"</i>&gt;</span><span class="l">  &lt;<i class="t">Hero</i></span><span class="l">    <i class="a">heading</i>=<i class="s">"Built on service."</i></span><span class="l">    <i class="a">image</i>={handshake}</span><span class="l">    <i class="a">loading</i>=<i class="s">"eager"</i></span><span class="l">  /&gt;</span><span class="l">  &lt;<i class="t">Lanes</i></span><span class="l">    <i class="a">items</i>={stats}</span><span class="l">  /&gt;</span><span class="l">  &lt;<i class="t">Quote</i> /&gt;</span><span class="l">&lt;/<i class="t">Layout</i>&gt;</span><span class="l"></span><span class="l">&lt;<i class="t">style</i>&gt;</span></pre>
+<div class="abs glow"></div>
+<img class="abs lap" src="../../src/content/case-studies/atlfreight-website/image-5.webp">

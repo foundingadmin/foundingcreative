@@ -10,12 +10,14 @@ eyebrow: Brand identity design services
 title: Brand identity design, built on strategy
 intro: "Our brand identity design services start with strategy: positioning, naming, and messaging. Then we design the logo, visual identity, and guidelines as one system your whole team can use."
 heroImages:
-  - src: ../../assets/services/brand-strategy-laptop.webp
-    alt: Laptop showing a brand identity strategy framework and color wheel
-  - src: ../../assets/services/brand-workshop-laptop.webp
-    alt: Laptop with a brand workshop board of green sticky notes
-  - src: ../../assets/services/brand-workshop-blue-notes.webp
-    alt: Brand workshop board of blue sticky notes answering where the brand is going
+  - src: ../case-studies/82-south-brand/cover.jpg
+    alt: 82 South brand on a cap, road case, tumbler, stationery, and business cards
+  - src: ../case-studies/musical-breathwork-brand/cover.jpg
+    alt: Musical Breathwork mark in iridescent glass on deep purple
+  - src: ../../assets/services/millennial-law-brandmark-waterfront.webp
+    alt: Millennial Law brandmark over a South Florida waterfront
+  - src: ../case-studies/bell-bird-atm/cover.jpg
+    alt: Bell Bird ATM glowing green on a city plaza at dusk
 capabilitiesHeading: What's included in brand identity design
 capabilities:
   - title: Brand strategy
@@ -57,8 +59,8 @@ areas:
       what: "Brand strategy is the thinking that comes before any design: who you serve, what you stand for, and why someone should pick you over the alternative."
       how: "We run stakeholder interviews, a competitor audit, and audience research, then work through positioning and messaging with your team. You leave with a strategy everyone has agreed to before design starts."
       image:
-        src: ../../assets/services/strategy-room-whiteboard.webp
-        alt: Meeting room with brand strategy notes on a whiteboard wall
+        src: ../../assets/services/brand-strategy-82-south.webp
+        alt: 82 South brand strategy pages showing the strategic framework and pillar hierarchy
     - id: visual-identity
       label: Visual identity
       what: "Your visual identity is everything people see: the logo system, color, typography, imagery, and iconography that make you recognizable at a glance."
@@ -87,14 +89,14 @@ work:
 statement:
   lead: A logo can't fix a positioning problem.
   images:
-    - src: ../../assets/services/strategy-session-silhouettes.webp
-      alt: Three people silhouetted against a whiteboard of strategy sketches
-    - src: ../../assets/services/brand-strategy-book.webp
-      alt: Open brand strategy book with highlighted pages
-    - src: ../../assets/services/sticky-notes-glass-wall.webp
-      alt: Sticky notes from a strategy session on a glass wall
-    - src: ../../assets/services/strategy-room-whiteboard.webp
-      alt: Meeting room with brand strategy notes on a whiteboard wall
+    - src: ../case-studies/82-south-brand/tumbler.webp
+      alt: 82 South branded travel tumbler
+    - src: ../case-studies/82-south-brand/business-cards.webp
+      alt: 82 South business cards in purple and white
+    - src: ../case-studies/bell-bird-atm/scene-chris.jpg
+      alt: Person using a phone beside a glowing Bell Bird ATM
+    - src: ../case-studies/musical-breathwork-brand/mark-3d.webp
+      alt: Musical Breathwork mark in clear glass on a pink and blue gradient
   heading: Why brand identity design starts with strategy
   body:
     - We start with who you serve, what you stand for, and why you're different. Then we design an identity that says it the same way on every page, deck, and product, so your brand looks established and stays consistent as your team grows.

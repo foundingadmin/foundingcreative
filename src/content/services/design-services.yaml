@@ -10,12 +10,16 @@ eyebrow: Creative design pioneers
 title: Design services that carry your brand
 intro: Transforming concepts into visual narratives through quality design.
 heroImages:
-  - src: ../../assets/services/modl-mailer-bag.webp
-    alt: MODL branded mailer bag with the infinity logo
-  - src: ../../assets/services/modl-shopping-bags.webp
-    alt: MODL branded paper shopping bags
-  - src: ../../assets/services/modl-hoodie.webp
-    alt: MODL branded hoodie with an orange line pattern
+  - src: ../case-studies/82-south-brand/stationery.webp
+    alt: 82 South letterhead, envelopes, and pen in purple and lime
+  - src: ../case-studies/genpact-grow-event/image-19.webp
+    alt: Three Genpact Cora posters in blue, pink, and green
+  - src: ../case-studies/82-south-brand/powerpoint.webp
+    alt: 82 South presentation templates on a monitor, laptop, and tablet
+  - src: ../case-studies/innovation-forum-event/image-10.webp
+    alt: Mastercard Breakthrough printed agendas for day one and day two
+  - src: ../case-studies/innovation-forum-event/image-12.webp
+    alt: Mastercard Breakthrough attendee badge on an orange lanyard
 capabilities:
   - title: Brand and Identity
     items:
