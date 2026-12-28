@@ -4,7 +4,7 @@
 // screenshots (from scripts/capture-case-study.mjs) onto those screens.
 //
 //   node --env-file=.env.local scripts/case-study-scene.mjs scene <kind> <color> <out dir> [count] [setting]
-//       kind: laptop | laptop-phone | two-phones | two-laptops | laptop-over-shoulder | laptop-in-hands |
+//       kind: laptop | laptop-desk | laptop-phone | two-phones | two-laptops | laptop-over-shoulder | laptop-in-hands |
 //       phone-in-hand. Writes <kind>-scene-1.png ... -N.png and prints what
 //       the batch cost. `setting` (person scenes only) replaces the default
 //       trade show backdrop, e.g. "a bright South Florida real estate office".
@@ -38,6 +38,10 @@ const SCENES = {
     `Photoreal 3D studio product shot, 16:9. Two identical modern smartphones standing upright side by side with a small gap between them, each turned at a slight angle, floating just above the surface. Both phones are completely inside the frame with generous empty margin on every side; nothing is cropped and the phones do not overlap. Both screens are switched on and show one flat, uniform, pure chroma green (#00FF00) with no reflections, no glare, no gradients, no icons and no notch or camera cutout. The background and floor are a seamless solid ${color}. Soft, even studio light with gentle shadows. No text, no logos, no people, no other objects.`,
   laptop: (color) =>
     `Photoreal 3D studio product shot, 16:9. One modern silver laptop, open and facing the camera almost straight on, turned very slightly to the side. The whole laptop is inside the frame with generous empty margin on every side; nothing is cropped. The screen is switched on and shows one flat, uniform, pure chroma green (#00FF00) with no reflections, no glare, no gradients, no icons and no notch or camera cutout. The background and floor are a seamless solid ${color}. Soft, even studio light with gentle contact shadows. No text, no logos, no people, no other objects.`,
+  // A quiet, lived-in still life: the laptop alone on a desk, in warm side
+  // light. `setting` describes the room behind it.
+  'laptop-desk': (color, setting) =>
+    `Photoreal editorial photograph, 16:9. One modern laptop, open on a dark walnut desk, facing the camera almost straight on, turned very slightly to the side. The whole laptop is inside the frame with margin on every side; nothing is cropped and nothing stands in front of it. The screen is large in the frame, switched on, and shows one flat, uniform, pure chroma green (#00FF00) with no reflections, no glare, no gradients, no icons and no notch or camera cutout. Low, warm light rakes in from one side like an old master painting, with deep, soft shadows. Behind, softly out of focus: ${setting ?? 'a quiet, dark study'}, in ${color} tones. No people, no text, no logos, no book titles, no brand marks anywhere.`,
   // The case study hero (showcase v3): an over-the-shoulder shot of someone
   // using the real site where the client's customers are. Face never shown.
   'laptop-over-shoulder': (color, setting) =>

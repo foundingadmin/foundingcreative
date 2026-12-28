@@ -48,8 +48,9 @@ const caseStudies = defineCollection({
     const point = z.object({ title: z.string(), text: z.string() });
     const copy = { kicker: z.string().optional(), heading: z.string().optional(), text: z.string().optional(), points: z.array(point).max(4).optional() };
     const block = z.discriminatedUnion('type', [
-      // One sentence, huge, on the client's primary color.
-      z.object({ type: z.literal('statement'), text: z.string() }),
+      // One sentence, huge, on the client's primary color. `logo` puts the
+      // white client logo above it.
+      z.object({ type: z.literal('statement'), text: z.string(), logo: z.boolean().default(false) }),
       // Brand guide pages in a tilted, full-bleed grid.
       z.object({ type: z.literal('board'), ...copy, images: z.array(pic).min(4).max(9) }),
       // The brand kit's colors as tall swatches that rise into place.
@@ -87,8 +88,9 @@ const caseStudies = defineCollection({
       // A short silent loop of the real site in use, over its poster image.
       // `video` is a file in public/ ("/media/case-studies/<slug>/clip.mp4").
       z.object({ type: z.literal('clip'), ...copy, video: z.string().regex(/^\/media\/.+\.mp4$/), poster: pic }),
-      // The brand kit's stats, large, on the client's color.
-      z.object({ type: z.literal('numbers'), ...copy, credit: z.string().optional() }),
+      // The brand kit's stats, large, on the client's color. With `panels`,
+      // numbered panels instead (a client's own framework, step by step).
+      z.object({ type: z.literal('numbers'), ...copy, credit: z.string().optional(), panels: z.array(point).min(2).max(4).optional() }),
       // The long process list, collapsed.
       z.object({ type: z.literal('scope'), ...copy, label: z.string().default('See the full scope'), steps: z.array(z.string()).min(1) }),
       z.object({ type: z.literal('conclusion'), paragraphs: z.array(z.string()).min(1), outcomes: z.array(point).min(1), after: z.string().optional() }),

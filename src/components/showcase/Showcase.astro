@@ -96,6 +96,11 @@ const sizesFor = (count: number) =>
       return (
         <section class="case-band case-band--statement show show--statement" data-tone="accent">
           <div class="case-band__inner">
+            {block.logo && logo && (
+              <div class="show__statement-logo">
+                <Img src={logo} alt={logoAlt ?? ''} height={96} />
+              </div>
+            )}
             <p class="statement show__statement">{block.text}</p>
           </div>
         </section>
@@ -311,6 +316,28 @@ const sizesFor = (count: number) =>
       );
     }
 
+    if (block.type === 'numbers' && block.panels) {
+      return (
+        <section class="case-band show show--numbers" data-tone="accent">
+          <div class="case-band__inner">
+            {Header}
+            <ol class="show__panels" data-count={block.panels.length} data-reveal-stagger>
+              {block.panels.map((panel, i) => (
+                <li>
+                  <span class="show__panel-number" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <h3>{panel.title}</h3>
+                  <p>{panel.text}</p>
+                </li>
+              ))}
+            </ol>
+            {block.credit && <p class="show__credit">{block.credit}</p>}
+          </div>
+        </section>
+      );
+    }
+
     if (block.type === 'numbers' && kit?.stats.length) {
       return (
         <section class="case-band show show--numbers" data-tone="accent">
@@ -502,6 +529,20 @@ const sizesFor = (count: number) =>
   .show--statement .show__statement {
     max-width: 18ch;
     font-size: clamp(2.5rem, 1rem + 6.5vw, 7rem);
+  }
+
+  .show__statement-logo {
+    justify-self: center;
+    margin-bottom: var(--space-xl);
+  }
+
+  /* .show ahead of it outranks .case-story img (width: 100%) on the page */
+  .show .show__statement-logo :global(img) {
+    display: block;
+    margin-inline: auto;
+    width: clamp(7rem, 5rem + 8vw, 14rem);
+    height: auto;
+    border-radius: 0;
   }
 
   /* Brand board: guide pages in a tilted grid that runs off both edges */
@@ -927,6 +968,74 @@ const sizesFor = (count: number) =>
 
   .show__numbers dt {
     font-size: var(--font-size-lg);
+  }
+
+  /* Numbered panels, in place of the stats. .show ahead of them outranks
+   * .case-story ol, which draws its own numbers and cards on the page. */
+  .show .show__panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .show .show__panels li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    align-items: flex-start;
+    justify-content: flex-end;
+    min-height: clamp(9rem, 7rem + 8vw, 14rem);
+    margin: 0;
+    padding: var(--space-lg);
+    border-radius: var(--radius-xl);
+    background-color: var(--case-dark);
+    color: var(--color-white);
+    text-align: left;
+  }
+
+  .show--numbers.show .show__panels li:hover {
+    background-color: var(--case-dark);
+    transform: none;
+  }
+
+  .show .show__panels li::before {
+    content: none;
+  }
+
+  .show .show__panel-number {
+    position: absolute;
+    top: var(--space-md);
+    right: var(--space-lg);
+    font-family: var(--font-display);
+    font-size: var(--font-size-lg);
+    line-height: 1;
+    opacity: 0.75;
+  }
+
+  .show .show__panels h3 {
+    margin: 0;
+    color: var(--color-white);
+    font-size: clamp(2rem, 1.25rem + 3vw, 4rem);
+    line-height: 1.1;
+  }
+
+  .show .show__panels p {
+    margin: 0;
+    font-size: var(--font-size-lg);
+  }
+
+  @media (max-width: 700px) {
+    .show .show__panels {
+      grid-template-columns: 1fr;
+    }
+
+    .show .show__panels li {
+      min-height: 9rem;
+    }
   }
 
   .show__credit {
