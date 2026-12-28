@@ -124,9 +124,27 @@ test('every home service pill lands on a section of its service page', async ({ 
     await page.goto(href);
     const section = page.locator(`article#${href.split('#')[1]}`);
     await expect(section.getByRole('heading', { level: 3 })).toBeVisible();
-    await expect(section.locator('img')).toHaveAttribute('alt', /\S/);
+    await expect(section.locator('.area__media img')).toHaveAttribute('alt', /\S/);
     await expect(section).toBeInViewport();
   }
+});
+
+test('each home service has its own color, and case study cards hover white', async ({ page }) => {
+  await page.goto('/');
+  // Brand mint, web cyan, event lavender, design lemon: hero link and pinned phrase match
+  const colors = ['rgb(126, 248, 147)', 'rgb(105, 238, 255)', 'rgb(198, 162, 255)', 'rgb(255, 240, 138)'];
+  for (const [i, color] of colors.entries()) {
+    await expect(page.locator('.hero__lead a').nth(i)).toHaveCSS('color', color);
+    await expect(page.locator('.cycler__word').nth(i)).toHaveCSS('color', color);
+  }
+  const event = page.locator('[data-cycler-step="2"] .case-card').first();
+  await event.hover();
+  await expect(event).toHaveCSS('border-top-color', colors[2]);
+
+  await page.goto('/case-studies/');
+  const card = page.locator('.work-grid .case-card').first();
+  await card.hover();
+  await expect(card).toHaveCSS('border-top-color', 'rgb(255, 255, 255)');
 });
 
 test('the We build websites band stays off Home', async ({ page }) => {

@@ -9,6 +9,10 @@ import { contrast, rgb } from '../lib/color';
 // headline, a one-line summary, and "View case study". On hover the tags
 // clear, the photo blurs under a veil in the study's color, and the client's
 // logo wipes in, like the cover on the case study page.
+//
+// Colors are mint unless the page sets them on a parent: --card-accent (the
+// client name, border, glow, and arrow) or, for the hover border and glow
+// alone, --card-hover and --card-glow.
 
 interface Props {
   study: CaseStudy;
@@ -112,8 +116,8 @@ const wideLogo = data.logo && data.logo.width / data.logo.height > 7;
 
   .case-card:hover,
   .case-card:focus-within {
-    border-color: var(--color-mint);
-    box-shadow: var(--glow-mint);
+    border-color: var(--card-hover, var(--card-accent, var(--color-mint)));
+    box-shadow: var(--card-glow, var(--glow-mint));
     transform: translateY(-4px);
   }
 
@@ -272,8 +276,8 @@ const wideLogo = data.logo && data.logo.width / data.logo.height > 7;
 
   .case-card:hover .case-card__arrow,
   .case-card:focus-within .case-card__arrow {
-    border-color: var(--color-mint);
-    background-color: var(--color-mint);
+    border-color: var(--card-accent, var(--color-mint));
+    background-color: var(--card-accent, var(--color-mint));
     color: var(--color-black);
   }
 
@@ -292,7 +296,7 @@ const wideLogo = data.logo && data.logo.width / data.logo.height > 7;
 
   .case-card__client {
     margin: 0;
-    color: var(--color-mint);
+    color: var(--card-accent, var(--color-mint));
     font-size: var(--font-size-xs);
     font-weight: var(--font-weight-semibold);
     text-transform: uppercase;

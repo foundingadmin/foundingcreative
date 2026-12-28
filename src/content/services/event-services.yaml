@@ -10,18 +10,18 @@ eyebrow: Corporate Event Design
 title: Transforming spaces into memories
 intro: Crafting environments for unforgettable experiences.
 heroImages:
-  - src: ../../assets/services/genpact-grow-website-laptop.webp
-    alt: Laptop showing the Genpact GROW18 event website
-  - src: ../../assets/services/tata-interactive-wall.webp
-    alt: Man exploring the TCS Business 4.0 interactive wall
-  - src: ../../assets/services/genpact-grow-hallway.webp
+  - src: ../case-studies/innovation-forum-event/cover.jpg
+    alt: Attendees gathered at the Mastercard Breakthrough wall
+  - src: ../case-studies/genpact-grow-event/cover.jpg
     alt: Genpact GROW event hallway with branded walls and signage
-  - src: ../../assets/services/mastercard-breakthrough-stage.webp
-    alt: Mastercard Breakthrough stage backdrop design
-  - src: ../../assets/services/genpact-grow-mural.webp
-    alt: Genpact GROW18 event mural in a convention center
-  - src: ../../assets/services/mastercard-event-signage.webp
-    alt: Mastercard event wayfinding signs for general session, lunch, and breakouts
+  - src: ../case-studies/bank-apps/cover.jpg
+    alt: Attendee using a Bank of America touchscreen on a trade show floor
+  - src: ../case-studies/genpact-grow-event/image-20.webp
+    alt: GROW18 lettering and the Genpact mark on the venue entrance
+  - src: ../case-studies/innovation-forum-event/image-18.webp
+    alt: Mastercard Breakthrough archway leading to the breakout rooms
+  - src: ../case-studies/genpact-grow-event/image-22.webp
+    alt: GROW18 graphics wrapping a hotel staircase
 capabilities:
   - title: Corporate Event Design
     items:
@@ -90,8 +90,8 @@ areas:
       what: "A social media kit gives your team, speakers, and sponsors ready-made graphics to promote the event before, during, and after."
       how: "We build templates in the event's look for each channel, sized correctly, so anyone can post without starting from scratch."
       image:
-        src: ../../assets/services/mastercard-forum-attendees.webp
-        alt: Two attendees laughing at the Mastercard Innovation Forum
+        src: ../../assets/services/social-media-kit-breakthrough.webp
+        alt: Mastercard Breakthrough graphics laid out as a speaker post, an event post, and a phone story
     - id: promotional-materials
       label: Promotional materials
       what: "Promotional materials carry the event beyond the venue: invitations, agendas, giveaways, and branded merchandise."

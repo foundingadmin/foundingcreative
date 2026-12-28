@@ -39,15 +39,15 @@ test('service hero images wipe from one to the next', async ({ page }) => {
   const slider = page.getByRole('region', { name: 'Design Services examples' });
   const active = slider.locator('.wipe__slide.is-active');
   await expect(active).toHaveCount(1);
-  await expect(active).toHaveAttribute('aria-label', '1 of 3');
+  await expect(active).toHaveAttribute('aria-label', '1 of 5');
   await slider.getByRole('button', { name: 'Next image' }).click();
-  await expect(active).toHaveAttribute('aria-label', '2 of 3');
+  await expect(active).toHaveAttribute('aria-label', '2 of 5');
   await expect(slider.locator('[data-wipe-current]')).toHaveText('02');
   await expect(slider.getByRole('button', { name: 'Show image 2' })).toHaveAttribute('aria-current', 'true');
   // Back past the first image wraps around to the last.
   await slider.getByRole('button', { name: 'Previous image' }).click();
   await slider.getByRole('button', { name: 'Previous image' }).click();
-  await expect(active).toHaveAttribute('aria-label', '3 of 3');
+  await expect(active).toHaveAttribute('aria-label', '5 of 5');
   // Only the showing image is exposed to screen readers.
   await expect(slider.locator('.wipe__slide:not([aria-hidden])')).toHaveCount(1);
   const pause = slider.getByRole('button', { name: 'Pause slideshow' });

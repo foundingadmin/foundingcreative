@@ -185,7 +185,10 @@ const jsonLd = {
     font-weight: var(--font-weight-regular);
   }
 
+  /* White hover on the cards here: the page has enough mint already */
   .work-grid {
+    --card-hover: var(--color-white);
+    --card-glow: 0 0 1.5rem rgb(255 255 255 / 0.4);
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
     gap: var(--space-md);

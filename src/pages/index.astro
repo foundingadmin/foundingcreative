@@ -22,6 +22,7 @@ const pick = (ids: string[]) =>
 // more are written); the last is a smaller row with no case studies.
 // Each service's pills are the sections ("areas") of its service page, set
 // in src/content/services/*.yaml: the pill links to that section's anchor.
+// `accent` is the service's color, the same as its link in the hero.
 const servicePages = await getCollection('services');
 const pills = (path: string): { label: string; href?: string }[] =>
   (servicePages.find((page) => page.data.path === path)?.data.areas?.items ?? []).map((area) => ({
@@ -32,6 +33,7 @@ const pills = (path: string): { label: string; href?: string }[] =>
 const services = [
   {
     title: 'We shape brands',
+    accent: 'var(--color-service-brand)',
     words: 'shape brands',
     lead: "From core positioning to complete visual systems, let's craft strategic, cohesive brand identities that carry the business forward as it grows.",
     href: '/services/branding-services/',
@@ -41,6 +43,7 @@ const services = [
   },
   {
     title: 'We launch websites',
+    accent: 'var(--color-service-web)',
     words: 'launch websites',
     lead: "Custom, high-performing websites built to engage users, showcase your company's credibility, convert prospects to sales, and scale with ease.",
     href: '/services/website-services/',
@@ -50,6 +53,7 @@ const services = [
   },
   {
     title: 'We transform events',
+    accent: 'var(--color-service-event)',
     words: 'transform events',
     lead: 'Strategic event themes seamlessly executed across interactive displays and large-format graphics, turning ordinary moments into immersive, memorable brand experiences.',
     href: '/services/event-services/',
@@ -59,6 +63,7 @@ const services = [
   },
   {
     title: 'We design everything',
+    accent: 'var(--color-service-design)',
     words: 'design everything',
     lead: 'Consider us your on-call creative partner for any asset imaginable. We turn ambitious ideas into polished reality with impactful deliverables that keep your brand consistent across the board.',
     href: '/services/design-services/',
@@ -128,7 +133,7 @@ const values = [
           <span class="cycler__words">
             {
               services.map((service, i) => (
-                <span class:list={['cycler__word', { 'is-active': i === 0 }]} data-href={service.href}>
+                <span class:list={['cycler__word', { 'is-active': i === 0 }]} data-href={service.href} style={`--accent: ${service.accent}`}>
                   {service.words}
                   <Icon name="arrow-up-right" size={32} class="cycler__arrow" />
                 </span>
@@ -145,6 +150,7 @@ const values = [
             aria-labelledby={`service-${i}`}
             data-reveal
             data-cycler-step={i}
+            style={`--accent: ${service.accent}`}
           >
             <div class="service__text">
               <h3 id={`service-${i}`}>
@@ -287,19 +293,19 @@ const values = [
   }
 
   .hero__lead a:nth-of-type(1) {
-    color: var(--color-holo-cyan);
+    color: var(--color-service-brand);
   }
 
   .hero__lead a:nth-of-type(2) {
-    color: var(--color-holo-mint);
+    color: var(--color-service-web);
   }
 
   .hero__lead a:nth-of-type(3) {
-    color: var(--color-lavender);
+    color: var(--color-service-event);
   }
 
   .hero__lead a:nth-of-type(4) {
-    color: var(--color-holo-cyan);
+    color: var(--color-service-design);
   }
 
   .hero__actions {
@@ -345,24 +351,20 @@ const values = [
     display: grid;
   }
 
-  /* A small arrow at the top right of the phrase: white, mint on hover */
+  /* A small arrow at the top right of the phrase, in the service's color */
   .cycler__word :global(.cycler__arrow) {
     width: 0.32em;
     height: 0.32em;
     margin-left: 0.08em;
     vertical-align: 0.55em;
-    color: var(--color-white);
-    transition:
-      color 200ms var(--ease-out),
-      transform 200ms var(--ease-out);
+    transition: transform 200ms var(--ease-out);
   }
 
   .cycler__link:hover .cycler__word {
-    text-shadow: 0 0 0.3em color-mix(in srgb, var(--color-mint) 65%, transparent);
+    text-shadow: 0 0 0.3em color-mix(in srgb, var(--accent) 65%, transparent);
   }
 
   .cycler__link:hover :global(.cycler__arrow) {
-    color: var(--color-mint);
     transform: translate(0.06em, -0.06em);
   }
 
@@ -376,7 +378,7 @@ const values = [
 
   .cycler__word {
     grid-area: 1 / 1;
-    color: var(--color-mint);
+    color: var(--accent);
     opacity: 0;
     filter: blur(12px);
     transform: scale(0.92);
@@ -412,6 +414,8 @@ const values = [
   }
 
   .service {
+    --card-accent: var(--accent);
+    --card-glow: 0 0 1.5rem color-mix(in srgb, var(--accent) 45%, transparent);
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
     gap: var(--space-2xl);
@@ -445,18 +449,12 @@ const values = [
     width: 0.5em;
     height: 0.5em;
     vertical-align: 0.5em;
-    color: var(--color-white);
-    transition: color 200ms var(--ease-out);
+    color: var(--accent);
   }
 
   .service__title:hover,
   .service__title:focus-visible {
-    color: var(--color-mint);
-  }
-
-  .service__title:hover :global(.service__title-arrow),
-  .service__title:focus-visible :global(.service__title-arrow) {
-    color: var(--color-mint);
+    color: var(--accent);
   }
 
   /* The pinned line is the visible heading on wide screens; the H3 stays
@@ -517,8 +515,8 @@ const values = [
 
   a.service__tag:hover,
   a.service__tag:focus-visible {
-    border-color: var(--color-mint);
-    background-color: var(--color-mint);
+    border-color: var(--accent);
+    background-color: var(--accent);
     color: var(--color-black);
   }
 

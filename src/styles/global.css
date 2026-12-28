@@ -54,6 +54,14 @@
   --color-lavender-light: #dec9ff;
   --color-orchid: #e2a8ff; /* from the live site, used for form errors */
   --color-magenta: #ff7ad9; /* end of the holo glow cycle */
+  --color-lemon: #fff08a;
+
+  /* Color: one accent per service on the homepage (hero links, the pinned
+   * phrase, and each service's pills and case study cards) */
+  --color-service-brand: var(--color-mint);
+  --color-service-web: var(--color-holo-cyan);
+  --color-service-event: var(--color-lavender);
+  --color-service-design: var(--color-lemon);
 
   /* Color: the homepage hero's animated gradient, from the live site */
   --color-hero-indigo: #433fff;

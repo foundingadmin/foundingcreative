@@ -161,6 +161,16 @@ const jsonLd = [
                 <p class="area__what">{area.what}</p>
                 <p class="area__label">How we do it</p>
                 <p class="area__how">{area.how}</p>
+                {area.logos && (
+                  <ul class="area__logos" aria-label="Tools we integrate with">
+                    {area.logos.map((logo) => (
+                      <li>
+                        <Img src={logo.src} alt="" height={32} />
+                        {logo.name}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </article>
           ))}
@@ -458,6 +468,32 @@ const jsonLd = [
   .area__how {
     margin: 0;
     color: var(--color-text-muted);
+  }
+
+  /* The tools a service connects to: logo and name in a row of pills */
+  .area__logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin: var(--space-md) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .area__logos li {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-2xs) var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-chip);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .area__logos img {
+    width: auto;
+    height: 1.5rem;
+    margin-right: var(--space-xs); /* not gap: a <picture>'s sources would each add one */
   }
 
   /* ===== Teams (Website Services) ===== */

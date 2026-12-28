@@ -1,0 +1,5 @@
+@font-face { font-family: Mulish; src: local('Mulish'), local('Mulish Regular'); font-weight: 200 1000; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1600px; height: 1200px; overflow: hidden; position: relative; font-family: Manrope, sans-serif; }
+.abs { position: absolute; }
+.shadow { box-shadow: 0 50px 110px rgb(0 0 0 / 0.45), 0 12px 30px rgb(0 0 0 / 0.25); }
